@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASA RENT A CAR: COMPONENTES
+   ASA LOCADORA: COMPONENTES
 
    Nomenclatura: BEM com prefixo asa-.
    Estados de runtime NÃO viram classe modificadora: usam o atributo nativo
@@ -75,7 +75,9 @@
    que nenhum pareça empurrado; o preenchido continua sendo um só por tela
    (o "Continuar" das etapas). Preenche no hover e no toque. Vermelho sobre
    branco dá 4,7:1. Decisão de 05/10/2026 (site/DECISOES-REVISAO-FUNIL.md,
-   Q6 e Q20). */
+   Q6 e Q20), mantida pela M16 (21/10/2026) como EXCEÇÃO DE LISTA: só em
+   vitrine de cards em que cada card é uma ação. Rever com dado de
+   conversão. */
 .asa-btn--action-outline {
   background: transparent;
   color: var(--asa-action);
@@ -312,8 +314,8 @@
 
 /* ==========================================================================
    PLACA DE NÚMERO: prova social
-   O componente mais usado do sistema. Números canônicos: 4,7 (Google) e
-   9,4 (Reclame Aqui). Sempre em vírgula decimal, formato pt-BR, e sempre
+   O componente mais usado do sistema. Números canônicos: 4,7 (Google Recife),
+   4,9 (Google Fortaleza) e 9,3 (Reclame Aqui). Sempre em vírgula decimal, formato pt-BR, e sempre
    inteiros de uma vez, nunca contador animado, que remete a dashboard de
    software e não a reputação de gente.
    ========================================================================== */
@@ -482,7 +484,7 @@
 
 /* ==========================================================================
    ÍCONE DE PERFIL
-   Único uso de vermelho cheio fora da ação, comum à v3.1 (B2B): é o que
+   Único uso de vermelho cheio fora da ação: é o que
    garante reconhecimento no círculo de 40px da busca do Google.
    ========================================================================== */
 
@@ -779,14 +781,14 @@
 }
 
 /* Escolha de compra no funil (proteção, upgrade, proteção extra,
-   adicionais): o marcado é vermelho, a pedido da Asa (05/10/2026, Q6 e
-   Q20). O vermelho fica no controle e na borda do card; o foco é um
-   contorno preto afastado, para não se confundir com "escolhido". O anel
-   do controle desmarcado usa --asa-ink-3 (3:1 ou mais, WCAG 1.4.11). */
+   adicionais). M16 (21/10/2026): o marcado volta ao PRETO (#141517,
+   --asa-ink); vermelho é só ação. Em 05/10 (Q6 e Q20) o marcado tinha
+   ficado vermelho. O foco é um contorno preto afastado. O anel do
+   controle desmarcado usa --asa-ink-3 (3:1 ou mais, WCAG 1.4.11). */
 .asa-choice--accent .asa-choice__input { border-color: var(--asa-ink-3); }
-.asa-choice--accent .asa-choice__input:hover:not(:disabled) { border-color: var(--asa-action); }
-.asa-choice--accent .asa-choice__input[type="checkbox"]:checked { background: var(--asa-action); border-color: var(--asa-action); }
-.asa-choice--accent .asa-choice__input[type="radio"]:checked { border-color: var(--asa-action); }
+.asa-choice--accent .asa-choice__input:hover:not(:disabled) { border-color: var(--asa-ink); }
+.asa-choice--accent .asa-choice__input[type="checkbox"]:checked { background: var(--asa-ink); border-color: var(--asa-ink); }
+.asa-choice--accent .asa-choice__input[type="radio"]:checked { border-color: var(--asa-ink); }
 .asa-choice--accent .asa-choice__input:focus-visible { outline: 2px solid var(--asa-ink); outline-offset: 2px; }
 
 .asa-choice--card .asa-choice__price {
@@ -1033,8 +1035,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   DATEPICKER: calendário de intervalo dentro de um .asa-popover. A diária
-   de 27h só é vendável se a hora entrar na busca; ver .asa-timeselect,
+   DATEPICKER: calendário de intervalo dentro de um .asa-popover. A
+   tolerância de 3 horas na devolução só faz sentido se a hora entrar na
+   busca; ver .asa-timeselect,
    sempre ao lado, nunca sozinho.
    -------------------------------------------------------------------------- */
 .asa-datepicker__header {
@@ -3556,7 +3559,7 @@ a.asa-tabs__tab:hover { color: var(--asa-ink); }
 /* --------------------------------------------------------------------------
    PROVA
    A faixa preta, uma vez por página: as duas praças em foto grande com o
-   nome num chip preto, e abaixo as placas 4,7 · 9,4 ao lado de dois
+   nome num chip preto, e abaixo as placas 4,7 · 4,9 · 9,3 ao lado de dois
    depoimentos sem card. Usa .asa-numberplate--bare e .asa-testimonial--bare.
    -------------------------------------------------------------------------- */
 .asa-proof__places {
