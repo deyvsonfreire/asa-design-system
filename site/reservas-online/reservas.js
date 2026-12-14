@@ -59,7 +59,8 @@
     // A mesma conta das etapas seguintes (funil.js), com a proteção básica: o preço da vitrine é o que abre a etapa 2.
     c.cheio = dias ? F.calcular({ grupo: c, dias: dias, desconto: 0 }).total : 0;
     c.total = dias ? F.calcular({ grupo: c, dias: dias, desconto: desconto, codigo: codigo }).total : 0;
-    c.diaria = dias ? Math.round(c.total / dias * 100) / 100 : 0;
+    // O card mostra só a diária do grupo; proteção e taxa entram no resumo (decisão Q1, 05/10/2026).
+    c.diaria = Math.round(c.tarifa * (1 - desconto) * 100) / 100;
     c.malasMax = +c.malas.split('–')[1];
     c.malasOpt = c.malas === '1–2' ? ['ate2'] : c.malas === '3–4' ? ['3mais'] : ['ate2', '3mais'];
     c.motor = c.modelo.match(/\d\.\d( Turbo)?/) ? c.modelo.match(/\d\.\d( Turbo)?/)[0] : '';
@@ -78,8 +79,8 @@
   /* ---------- Filtros: estado e URL ---------- */
   var form = $('[data-form-filtros]');
   var sel = { cambio: [], lugares: [], malas: [], categoria: [] };
-  var precoMin = Math.floor(Math.min.apply(null, GRUPOS.map(function (c) { return c.total; })) / 10) * 10;
-  var precoMax = Math.ceil(Math.max.apply(null, GRUPOS.map(function (c) { return c.total; })) / 10) * 10;
+  var precoMin = Math.floor(Math.min.apply(null, GRUPOS.map(function (c) { return c.diaria; })) / 10) * 10;
+  var precoMax = Math.ceil(Math.max.apply(null, GRUPOS.map(function (c) { return c.diaria; })) / 10) * 10;
   var faixa = { min: precoMin, max: precoMax };
   var ordem = q.get('ordem') || 'recomendado';
   var ultimo = [];   // pilha de filtros aplicados, para "Tirar o último filtro"
@@ -93,7 +94,7 @@
     if (ignorar !== 'lugares' && sel.lugares.length && sel.lugares.indexOf(String(c.lugares)) === -1) return false;
     if (ignorar !== 'malas' && sel.malas.length && !c.malasOpt.some(function (m) { return sel.malas.indexOf(m) !== -1; })) return false;
     if (ignorar !== 'categoria' && sel.categoria.length && !c.cats.some(function (m) { return sel.categoria.indexOf(m) !== -1; })) return false;
-    if (ignorar !== 'preco' && (c.total < faixa.min || c.total > faixa.max)) return false;
+    if (ignorar !== 'preco' && (c.diaria < faixa.min || c.diaria > faixa.max)) return false;
     return true;
   }
   function casa(c, grupo, valor) {
@@ -141,37 +142,37 @@
   }
   // Endereço da foto; na versão offline, ASA_URL converte para o arquivo local.
   function foto(src) { return window.ASA_URL ? window.ASA_URL(src) : src; }
-  function card(c, primeiro) {
+  function card(c) {
     var alt = c.modelo + ', ' + c.cat.toLowerCase() + ' da frota Asa';
     // O selo vai sobre a foto, no canto baixo: acima do título ele seria sobretítulo.
-    var selo = c.selo && !c.esgotado ? '<span class="asa-tag asa-tag--outline site-vcard__badge">' + c.selo + '</span>' : '';
+    var selo = c.selo && !c.esgotado ? '<span class="asa-tag asa-tag--ink site-vcard__badge">' + c.selo + '</span>' : '';
     var preco;
     if (c.esgotado) {
       preco = '<div class="site-vcard__soldout"><span class="asa-tag asa-tag--neutral">Esgotado nesta data</span>' +
         '<p>Este grupo não tem carro livre para o seu período.</p>' +
         '<button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-abrir-busca>Mudar as datas</button></div>';
     } else {
-      var antes = desconto ? '<s class="site-vcard__old" aria-hidden="true">' + real(c.cheio) + '</s>' : '';
-      var aria = desconto ? ' aria-label="Antes ' + real(c.cheio) + ', agora ' + real(c.total) + '"' : '';
+      // Só a diária do grupo (Q1): proteção básica e taxa aparecem no resumo, e a linha avisa isso aqui.
+      var antes = desconto ? '<s class="site-vcard__old" aria-hidden="true">' + real(c.tarifa) + '</s>' : '';
+      var aria = desconto ? ' aria-label="Antes ' + real(c.tarifa) + ', agora ' + real(c.diaria) + ' por dia"' : '';
       preco = '<div class="asa-price site-vcard__price">' +
-        '<span class="asa-price__label">Total de ' + dias + (dias === 1 ? ' diária' : ' diárias') + '</span>' + antes +
-        '<span class="asa-price__value"' + aria + '>' + real(c.total) + '</span>' +
-        '<span class="asa-price__note">Preço final · proteção básica e taxa inclusas</span>' +
-        '<span class="asa-price__daily">Diária ' + real(c.diaria) + '</span>' +
-        (desconto ? '<span class="asa-price__installment">Com cupom ' + codigo + '</span>' : '') +
+        '<span class="asa-price__label">Diária' + (desconto ? ' com cupom ' + codigo : '') + '</span>' + antes +
+        '<span class="asa-price__value"' + aria + '>' + real(c.diaria) + '</span>' +
+        '<span class="asa-price__note">Proteção básica obrigatória e taxa de 12% entram no resumo</span>' +
         '</div>' +
         '<p class="asa-card-vehicle__policy">' + CHECK + 'Cancele grátis até 24h antes da retirada</p>' +
         '<div class="asa-card-vehicle__actions">' +
-        '<a class="asa-btn ' + (primeiro ? 'asa-btn--primary' : 'asa-btn--outline') + ' asa-btn--sm" href="' + proxima(c) + '" data-escolher>Escolher este carro</a>' +
+        // O card inteiro leva à etapa 2 (o link estica sobre ele); o botão é contorno vermelho em todos os cards (Q20).
+        '<a class="asa-btn asa-btn--action-outline asa-btn--sm site-vcard__cta" href="' + proxima(c) + '" data-escolher aria-label="Escolher o grupo ' + c.g + ', ' + esc(c.modelo) + ' ou similar, diária de ' + real(c.diaria) + '">Escolher este carro</a>' +
         '<button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-detalhes aria-haspopup="dialog">Ver detalhes<span class="site-sr"> do grupo ' + c.g + '</span></button>' +
         '</div>';
     }
-    return '<li><article class="asa-card asa-card-vehicle site-vcard"' + (c.esgotado ? ' data-esgotado' : '') + ' data-grupo="' + c.g + '">' +
+    return '<li><article class="asa-card asa-card-vehicle site-vcard"' + (c.esgotado ? ' data-esgotado' : '') + (c.selo && !c.esgotado ? ' data-destaque' : '') + ' data-grupo="' + c.g + '">' +
       '<div class="asa-cut site-vcard__media"><div class="asa-cut__media asa-photo site-foto site-foto--inteira" style="aspect-ratio:16/9">' +
       '<img src="' + foto(c.foto) + '" alt="' + esc(alt) + '" width="600" height="375" loading="lazy" decoding="async"></div>' + selo + '</div>' +
       '<div class="asa-card__body">' +
+      '<p class="site-vcard__top"><span class="asa-tag asa-tag--ink site-vcard__type">' + c.cat + '</span><span class="site-vcard__group">Grupo ' + c.g + '</span></p>' +
       '<h2 class="asa-card-vehicle__title">' + esc(c.modelo) + ' ou similar</h2>' +
-      '<span class="asa-card-vehicle__category">Grupo ' + c.g + ' · ' + c.cat + '</span>' +
       '<p class="asa-card-vehicle__specs">' + specs(c) + '</p>' + preco +
       '</div></article></li>';
   }
@@ -233,7 +234,7 @@
     });
     var a = ativos();
     $('[data-limpar]').hidden = !a;
-    $('[data-filtros-rotulo]').textContent = a ? 'Filtros (' + a + ')' : 'Filtros';
+    $$('[data-filtros-rotulo]').forEach(function (r) { r.textContent = a ? 'Filtros (' + a + ')' : 'Filtros'; });
     $('[data-preco-min-txt]').textContent = real(faixa.min);
     $('[data-preco-max-txt]').textContent = real(faixa.max);
   }
@@ -267,11 +268,9 @@
       return;
     }
 
-    var html = [], vermelho = false;
+    var html = [];
     lista.forEach(function (c, i) {
-      var primeiro = !vermelho && !c.esgotado;
-      if (primeiro) vermelho = true;
-      html.push(card(c, primeiro));
+      html.push(card(c));
       if (i === 2) html.push(DIARIA_27());
     });
     if (lista.length < 3) html.push(DIARIA_27());
@@ -443,7 +442,8 @@
 
   /* Filtros: no celular viram painel ancorado embaixo; no desktop, coluna. */
   var painel = $('[data-filtros]');
-  var desk = matchMedia('(min-width: 1024px)');
+  // Desde 05/10/2026 (Q7) os filtros são painel em qualquer largura: a vitrine ganha as 3 colunas.
+  var desk = { matches: false, addEventListener: function () {} };
   var supF = $('.asa-sheet__surface', painel);
   function modoFiltros() {
     if (desk.matches) {
@@ -458,12 +458,12 @@
   desk.addEventListener('change', modoFiltros);
   // O botão "Filtros" fica no pé só enquanto a lista está na tela: no rodapé
   // ele cobriria os links.
-  var btnFiltros = $('[data-abrir-filtros]');
+  var btnFiltros = $('.site-filters__open');
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { btnFiltros.classList.toggle('site-filters__open--fora', !es[0].isIntersecting); })
       .observe($('[data-vitrine]'));
   }
-  $('[data-abrir-filtros]').addEventListener('click', function (e) { abrir(painel, $('.site-filters__veil', painel), e.currentTarget); });
+  $$('[data-abrir-filtros]').forEach(function (b) { b.addEventListener('click', function (e) { abrir(painel, $('.site-filters__veil', painel), e.currentTarget); }); });
   $$('[data-fechar-filtros]', painel).forEach(function (b) {
     b.addEventListener('click', function () {
       fechar();

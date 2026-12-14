@@ -183,6 +183,243 @@
   function hour(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function at(days, h) { var d = new Date(); d.setDate(d.getDate() + days); d.setHours(h, 0, 0, 0); return d; }
 
+  /* ---------- Calendário da busca (asa-datepicker + asa-timeselect) ----------
+     Decisão Q21 (05/10/2026): o calendário do navegador não segue o sistema
+     (o iPhone e o Chrome desenham cada um o seu). Os dois campos
+     datetime-local viram dado escondido; no lugar entram, em cada campo, o
+     botão do dia e o seletor de hora (de 30 em 30 minutos, as 24 horas:
+     as lojas são 24h, mas a retirada e a devolução são agendadas). Um
+     calendário só marca o período: um clique na retirada, outro na
+     devolução. Desktop: 2 meses num popover; celular: 1 mês em tela cheia.
+     O valor continua no input original (o resto do site.js e a URL não
+     mudam) e cada escolha dispara "change" nele. */
+  var MES_LONGO = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var MES_CURTO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  var SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  var ICONE_CAL = '<svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+  function semHora(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+  function mesmoDia(a, b) { return a && b && a.toDateString() === b.toDateString(); }
+
+  function calendario(form) {
+    var campos = { ini: form.elements.retirada, fim: form.elements.devolucao };
+    var ui = {}, painel, modo = 'ini', mes, foco, aberto = false;
+    var naModal = !!form.closest('.asa-modal');
+    var largo = matchMedia('(min-width: 768px)');
+    var cel = matchMedia('(max-width: 639.98px)');
+
+    ['ini', 'fim'].forEach(function (k) {
+      var input = campos[k], id = input.id, nome = k === 'ini' ? 'retirada' : 'devolução';
+      var field = input.closest('.asa-field');
+      var box = document.createElement('div');
+      box.className = 'site-dt';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'site-dt__date';
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.setAttribute('aria-describedby', input.getAttribute('aria-describedby') || '');
+      var sel = document.createElement('select');
+      sel.className = 'asa-timeselect site-dt__time';
+      sel.setAttribute('aria-label', 'Hora da ' + nome);
+      for (var m = 0; m < 24 * 60; m += 30) sel.add(new Option(pad(Math.floor(m / 60)) + ':' + pad(m % 60)));
+      box.appendChild(b);
+      box.appendChild(sel);
+      input.type = 'hidden';
+      input.id = id + '-valor';
+      b.id = id;                       // o <label for> do campo passa a apontar o botão do dia
+      field.insertBefore(box, input);
+      // Quem pede foco no campo (erro, atalho para a busca) recebe o botão do dia.
+      input.focus = function (o) { b.focus(o); };
+      // O erro marca o input escondido; o botão repete a marca para o leitor de tela e a borda.
+      new MutationObserver(function () {
+        if (input.getAttribute('aria-invalid') === 'true') b.setAttribute('aria-invalid', 'true'); else b.removeAttribute('aria-invalid');
+      }).observe(input, { attributes: true, attributeFilter: ['aria-invalid'] });
+      b.addEventListener('click', function () { if (aberto && modo === k) fechar(); else abrir(k); });
+      sel.addEventListener('change', function () {
+        var d = parse(input.value) || new Date();
+        var h = sel.value.split(':');
+        d.setHours(+h[0], +h[1], 0, 0);
+        definir(k, d);
+      });
+      ui[k] = { b: b, sel: sel };
+    });
+
+    function definir(k, d) {
+      campos[k].value = toLocal(d);
+      campos[k].dispatchEvent(new Event('change', { bubbles: true }));
+      sync();
+    }
+    function sync() {
+      ['ini', 'fim'].forEach(function (k) {
+        var d = parse(campos[k].value);
+        if (!d) return;
+        ui[k].b.innerHTML = ICONE_CAL + '<span>' + SEMANA[d.getDay()] + ', ' + d.getDate() + ' ' + MES_CURTO[d.getMonth()] + '</span>';
+        var hh = hour(d);
+        if (![].some.call(ui[k].sel.options, function (o) { return o.value === hh; })) ui[k].sel.add(new Option(hh), 0);
+        ui[k].sel.value = hh;
+      });
+      if (aberto) desenhar();
+    }
+    // A dica das 27 horas e o "Alterar busca" mudam o valor por fora.
+    campos.ini.addEventListener('change', sync);
+    campos.fim.addEventListener('change', sync);
+
+    function resumoTxt() {
+      var p = parse(campos.ini.value), r = parse(campos.fim.value);
+      if (!p || !r || r <= p) return 'Escolha o dia da devolução.';
+      var dias = Math.max(1, Math.ceil((r - p - 3 * 3600 * 1000) / 864e5));
+      var lim = new Date(p.getTime() + dias * 864e5 + 3 * 3600 * 1000);
+      return '<b>' + dias + (dias === 1 ? ' diária' : ' diárias') + '</b> · devolva até ' + hour(lim) + ' do dia ' + day(lim) + ' sem custo extra';
+    }
+
+    function montarPainel() {
+      painel = document.createElement('div');
+      painel.className = 'site-cal' + (naModal ? ' site-cal--inline' : '');
+      painel.setAttribute('role', 'dialog');
+      painel.setAttribute('aria-label', 'Escolha as datas da reserva');
+      painel.hidden = true;
+      painel.innerHTML =
+        '<div class="site-cal__top"><p class="site-cal__modo" aria-live="polite"></p>' +
+        '<button class="asa-btn asa-btn--icon asa-btn--outline site-cal__x" type="button" aria-label="Fechar o calendário"><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>' +
+        '<div class="site-cal__nav"><button class="asa-btn asa-btn--icon asa-btn--outline" type="button" data-cal-mes="-1" aria-label="Mês anterior"><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>' +
+        '<button class="asa-btn asa-btn--icon asa-btn--outline" type="button" data-cal-mes="1" aria-label="Próximo mês"><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button></div>' +
+        '<div class="site-cal__meses"></div>' +
+        '<div class="site-cal__pe"><p class="site-cal__resumo"></p><button class="asa-btn asa-btn--ink site-cal__ok" type="button">Confirmar datas</button></div>';
+      // Fora de modal, o painel vive no <body>: o hero cria camada própria e cortaria ou cobriria o calendário.
+      if (naModal) { var linha = $('.asa-search__row', form); linha.parentNode.insertBefore(painel, linha.nextSibling); }
+      else document.body.appendChild(painel);
+      $('.site-cal__x', painel).addEventListener('click', function () { fechar(true); });
+      $('.site-cal__ok', painel).addEventListener('click', function () { fechar(true); });
+      $$('[data-cal-mes]', painel).forEach(function (b) {
+        b.addEventListener('click', function () { mes = new Date(mes.getFullYear(), mes.getMonth() + +b.dataset.calMes, 1); desenhar(); });
+      });
+      painel.addEventListener('keydown', teclado);
+      painel.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-dia]');
+        if (b && !b.disabled) escolher(new Date(+b.dataset.dia));
+      });
+    }
+
+    function desenhar() {
+      var hoje = semHora(new Date());
+      var p = parse(campos.ini.value), r = parse(campos.fim.value);
+      var pD = p && semHora(p), rD = r && semHora(r);
+      var qtos = largo.matches && !naModal ? 2 : 1, html = '';
+      for (var i = 0; i < qtos; i++) {
+        var m = new Date(mes.getFullYear(), mes.getMonth() + i, 1);
+        var nomeMes = MES_LONGO[m.getMonth()].charAt(0).toUpperCase() + MES_LONGO[m.getMonth()].slice(1);
+        html += '<div class="site-cal__mes"><p class="asa-datepicker__header">' + nomeMes + ' de ' + m.getFullYear() + '</p>' +
+          '<div class="asa-datepicker__grid" role="grid" aria-label="' + MES_LONGO[m.getMonth()] + ' de ' + m.getFullYear() + '">';
+        SEMANA.forEach(function (w) { html += '<span class="asa-datepicker__weekday" aria-hidden="true">' + w.charAt(0).toUpperCase() + '</span>'; });
+        for (var v = 0; v < m.getDay(); v++) html += '<span></span>';
+        var n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+        for (var d = 1; d <= n; d++) {
+          var dt = new Date(m.getFullYear(), m.getMonth(), d), t = dt.getTime();
+          var off = dt < hoje || (modo === 'fim' && pD && dt < pD);
+          var st = mesmoDia(dt, pD) ? 'start' : mesmoDia(dt, rD) ? 'end' : (pD && rD && dt > pD && dt < rD) ? 'in-range' : '';
+          var rot = SEMANA[dt.getDay()] + ', ' + d + ' de ' + MES_LONGO[dt.getMonth()] + (st === 'start' ? ', retirada' : st === 'end' ? ', devolução' : '');
+          html += '<button type="button" class="asa-datepicker__day" data-dia="' + t + '"' + (st ? ' data-state="' + st + '"' : '') +
+            (mesmoDia(dt, hoje) ? ' data-hoje' : '') + (off ? ' disabled' : '') + ' tabindex="' + (mesmoDia(dt, foco) ? 0 : -1) + '" aria-label="' + rot + '"' +
+            (st === 'start' || st === 'end' ? ' aria-pressed="true"' : '') + '>' + d + '</button>';
+        }
+        html += '</div></div>';
+      }
+      $('.site-cal__meses', painel).innerHTML = html;
+      $('.site-cal__modo', painel).textContent = modo === 'ini' ? 'Escolha o dia da retirada' : 'Agora, o dia da devolução';
+      $('.site-cal__resumo', painel).innerHTML = resumoTxt();
+      $('[data-cal-mes="-1"]', painel).disabled = mes <= new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+    }
+
+    function focarDia() {
+      var b = $('[data-dia="' + semHora(foco).getTime() + '"]', painel);
+      if (b) b.focus({ preventScroll: true });
+    }
+
+    function escolher(d) {
+      var p = parse(campos.ini.value), r = parse(campos.fim.value);
+      if (modo === 'ini' || (p && semHora(d) < semHora(p))) {
+        var novo = new Date(d); novo.setHours(p ? p.getHours() : 10, p ? p.getMinutes() : 0, 0, 0);
+        definir('ini', novo);
+        // A devolução que ficou antes da nova retirada anda junto, mantendo a hora.
+        if (!r || r <= novo) { var f = new Date(novo.getTime() + 864e5); if (r) f.setHours(r.getHours(), r.getMinutes()); definir('fim', f); }
+        modo = 'fim';
+        track('date_select', { campo: 'retirada', origem: form.dataset.origem || page });
+      } else {
+        var fim = new Date(d); fim.setHours(r ? r.getHours() : p.getHours(), r ? r.getMinutes() : p.getMinutes(), 0, 0);
+        if (fim <= p) fim = new Date(p.getTime() + 3600 * 1000);
+        definir('fim', fim);
+        track('date_select', { campo: 'devolucao', origem: form.dataset.origem || page });
+      }
+      foco = d;
+      desenhar();
+      focarDia();
+    }
+
+    function teclado(e) {
+      if (e.key === 'Escape') { e.preventDefault(); fechar(true); return; }
+      if (!e.target.matches('[data-dia]')) return;
+      var passo = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (e.key === 'PageUp' || e.key === 'PageDown') {
+        e.preventDefault();
+        foco = new Date(foco.getFullYear(), foco.getMonth() + (e.key === 'PageUp' ? -1 : 1), foco.getDate());
+      } else if (passo) {
+        e.preventDefault();
+        foco = new Date(foco.getFullYear(), foco.getMonth(), foco.getDate() + passo);
+      } else return;
+      var ult = new Date(mes.getFullYear(), mes.getMonth() + (largo.matches && !naModal ? 2 : 1), 0);
+      if (foco < mes || foco > ult) mes = new Date(foco.getFullYear(), foco.getMonth(), 1);
+      desenhar();
+      focarDia();
+    }
+
+    function fora(e) { if (aberto && !painel.contains(e.target) && !e.target.closest('.site-dt')) fechar(); }
+
+    // O popover é fixo na tela, preso à linha da busca: o hero corta o que passa da borda dele.
+    function posicionar() {
+      if (!aberto || naModal || cel.matches) { if (painel) painel.removeAttribute('style'); return; }
+      var r = ($('.asa-search__row', form) || form).getBoundingClientRect();
+      var w = Math.min(680, r.width, innerWidth - 32);
+      var x = Math.max(16, Math.min(r.left + (r.width - w) / 2, innerWidth - w - 16));
+      var y = r.bottom + 8;
+      // Sem espaço embaixo: abre por cima da linha.
+      if (y + painel.offsetHeight > innerHeight - 8 && r.top - painel.offsetHeight - 8 > 8) y = r.top - painel.offsetHeight - 8;
+      painel.style.cssText = 'position:fixed;top:' + y + 'px;left:' + x + 'px;width:' + w + 'px;right:auto;margin:0';
+    }
+    addEventListener('scroll', posicionar, { passive: true });
+    addEventListener('resize', posicionar);
+
+    function abrir(k) {
+      if (!painel) montarPainel();
+      modo = k;
+      foco = parse(campos[k].value) || new Date();
+      mes = new Date(foco.getFullYear(), foco.getMonth(), 1);
+      if (k === 'fim' && largo.matches && !naModal) {
+        var p = parse(campos.ini.value);
+        if (p && (p.getFullYear() * 12 + p.getMonth()) === (foco.getFullYear() * 12 + foco.getMonth()) - 1) mes = new Date(p.getFullYear(), p.getMonth(), 1);
+      }
+      painel.hidden = false;
+      aberto = true;
+      ui.ini.b.setAttribute('aria-expanded', k === 'ini'); ui.fim.b.setAttribute('aria-expanded', k === 'fim');
+      painel.dataset.campo = k;
+      if (cel.matches && !naModal) document.documentElement.classList.add('site-cal-aberto');
+      desenhar();
+      posicionar();
+      focarDia();
+      document.addEventListener('pointerdown', fora, true);
+    }
+    function fechar(devolver) {
+      if (!aberto) return;
+      aberto = false;
+      painel.hidden = true;
+      document.documentElement.classList.remove('site-cal-aberto');
+      ui.ini.b.setAttribute('aria-expanded', 'false'); ui.fim.b.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', fora, true);
+      if (devolver) ui[modo].b.focus();
+    }
+    largo.addEventListener('change', function () { if (aberto) { desenhar(); posicionar(); } });
+    sync();
+    form.calendario = { sync: sync, fechar: fechar };
+  }
+
   $$('[data-booking]').forEach(function (form) {
     form.noValidate = true;
     var pick = form.elements.retirada, ret = form.elements.devolucao, local = form.elements.local;
@@ -197,6 +434,7 @@
     if (!pick.value) pick.value = toLocal(at(1, 10));
     if (!ret.value) ret.value = toLocal(at(4, 10));
     ret.min = pick.value;
+    if (pick.type === 'datetime-local') calendario(form);
 
     var erros = [];
     function error(input, msg, tipo, link) {
@@ -267,6 +505,7 @@
         b.textContent = 'Ajustar para ' + hour(limite);
         b.addEventListener('click', function () {
           ret.value = toLocal(limite);
+          ret.dispatchEvent(new Event('change'));
           track('select_content', { content_type: 'ajuste_27h' });
           checar();
           ret.focus();

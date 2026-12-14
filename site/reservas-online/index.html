@@ -197,7 +197,7 @@
       <div class="site-drawer__foot">
         <p class="site-drawer__title">Balcão 24h nos dois aeroportos</p>
         <a class="asa-btn asa-btn--secondary asa-btn--block" href="tel:08000800015" data-lead="telefone">Ligar 0800 080 0015</a>
-        <a class="asa-btn asa-btn--link" href="https://wa.me/5508000800015" target="_blank" rel="noopener noreferrer" data-lead="whatsapp">Falar no WhatsApp<span class="site-sr"> (abre em nova aba)</span></a>
+        <a class="asa-btn asa-btn--whatsapp asa-btn--block" href="https://wa.me/5508000800015" target="_blank" rel="noopener noreferrer" data-lead="whatsapp"><svg class="asa-icon asa-icon--wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Falar no WhatsApp<span class="site-sr"> (abre em nova aba)</span></a>
         <!-- CONFIRMAR: horário do atendimento remoto pelo WhatsApp. A linha "Atendimento remoto pelo WhatsApp: {horário}." entra aqui quando houver. -->
       </div>
     </div>
@@ -238,9 +238,10 @@
       </div>
     </section>
 
-    <!-- VITRINE · branco · filtros à esquerda (no celular, painel "Filtros" ancorado embaixo), o cabeçalho da lista com contador, nota e
-         ordenação, os atalhos por categoria e os cards. Os cards são montados pelo reservas.js a partir dos dados do motor (aqui, de exemplo).
-         Só o primeiro card disponível leva botão vermelho; os outros, contorno (regra do botão vermelho único, 08 Fluxo de reserva). -->
+    <!-- VITRINE · branco · barra no topo (contador, nota, "Filtros" e ordenação), os atalhos por categoria e os cards em 3 colunas.
+         Os filtros abrem num painel em qualquer largura: lateral no desktop, ancorado embaixo no celular (decisão Q7, 05/10/2026).
+         Os cards são montados pelo reservas.js a partir dos dados do motor (aqui, de exemplo). Todos levam o mesmo botão de contorno
+         vermelho, que preenche no hover e no toque, e o card inteiro é clicável (Q20; desvio da regra do primeiro card de 08 Fluxo). -->
     <section class="asa-section asa-bg-white site-vitrine" aria-labelledby="vitrine-titulo">
       <div class="asa-container">
         <div class="site-vitrine__alert" data-expirada hidden>
@@ -266,7 +267,7 @@
             <div class="asa-sheet__surface site-filters__surface" aria-labelledby="filtros-titulo">
               <div class="asa-sheet__handle" aria-hidden="true"></div>
               <div class="site-filters__head">
-                <h2 class="site-filters__title" id="filtros-titulo">Filtrar</h2>
+                <h2 class="site-filters__title" id="filtros-titulo">Filtros</h2>
                 <button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-limpar hidden>Limpar filtros</button>
                 <button class="asa-btn asa-btn--icon asa-btn--outline site-filters__close" type="button" aria-label="Fechar filtros" data-fechar-filtros><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
               </div>
@@ -345,7 +346,7 @@
               </label>
             </fieldset>
                 <fieldset class="asa-filters__group site-filters__price">
-                  <legend class="asa-filters__group-title">Preço final do período</legend>
+                  <legend class="asa-filters__group-title">Diária</legend>
                   <p class="site-filters__range" aria-live="polite"><span data-preco-min-txt></span> a <span data-preco-max-txt></span></p>
                   <label class="site-range"><span>De</span><input type="range" name="pmin" step="10" data-preco-min></label>
                   <label class="site-range"><span>Até</span><input type="range" name="pmax" step="10" data-preco-max></label>
@@ -363,11 +364,12 @@
               <p class="asa-resultbar__count" data-contador aria-live="polite"></p>
               <span class="asa-rating site-resultbar__rating"><span class="asa-rating__value">4,7</span><span class="asa-rating__source">no Google</span></span>
               <!-- D4: a copy pede "{nota_google} no Google · {total_avaliacoes} avaliações"; fica o par 4,7 até a decisão sobre o número da API. -->
+              <button class="asa-btn asa-btn--outline asa-btn--sm site-resultbar__filters" type="button" data-abrir-filtros aria-haspopup="dialog" aria-controls="filtros"><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg><span data-filtros-rotulo>Filtros</span></button>
               <label class="asa-resultbar__sort" for="ordem">Ordenar por
                 <select class="asa-select" id="ordem" name="ordem" data-ordem>
                   <option value="recomendado">Recomendado</option>
-                  <option value="menor">Menor preço final</option>
-                  <option value="maior">Maior preço final</option>
+                  <option value="menor">Menor diária</option>
+                  <option value="maior">Maior diária</option>
                   <option value="lugares">Mais lugares</option>
                   <option value="malas">Mais porta-malas</option>
                 </select>
@@ -447,11 +449,6 @@
                 <p class="site-booking__coupon-msg" id="vt-cupom-msg" data-cupom-msg role="status" aria-live="polite"></p>
               </div>
             </details>
-            <div class="site-booking__lines">
-              <p data-diaria><b>Diária de 27 horas:</b> retirando às <span data-hora-retirada>10:00</span>, você devolve até as <span data-hora-limite>13:00</span> sem pagar outra diária. <a href="/diaria-27-horas">Como funciona</a></p>
-              <p>Cancele grátis até 24h antes da retirada.</p>
-              <p>Para retirar: a partir de 21 anos, CNH há 2 anos ou mais e cartão de crédito físico no nome de quem paga. <a href="/caucao-e-requisitos">Ver requisitos</a></p>
-            </div>
             <p class="site-booking__status" data-status role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -471,7 +468,7 @@
             <tbody data-det-tabela></tbody>
           </table>
           <p>O modelo é a referência do grupo. Você recebe este carro ou outro do mesmo grupo.</p>
-          <p>O preço final soma as diárias, a proteção básica e a taxa administrativa de 12% sobre diárias e proteção. Na próxima etapa você pode trocar de proteção e incluir adicionais.</p>
+          <p>O valor do card é a diária do grupo. A proteção básica é obrigatória e entra no resumo com a taxa administrativa de 12% sobre diárias e proteção. Na próxima etapa você escolhe a proteção e os adicionais.</p>
           <p><a href="/caucao-e-requisitos">O que você precisa para retirar</a></p>
         </div>
         <div class="asa-modal__footer">
@@ -495,7 +492,7 @@
           <p>0800 080 0015, no telefone e no WhatsApp.</p>
           <div class="site-footer__actions">
             <a class="asa-btn asa-btn--secondary" href="tel:08000800015" aria-label="Ligar para a Asa no 0800 080 0015" data-lead="telefone" data-telefone>Ligar</a>
-            <a class="asa-btn asa-btn--outline site-btn--on-dark" href="https://wa.me/5508000800015" target="_blank" rel="noopener noreferrer" data-lead="whatsapp">Falar no WhatsApp<span class="site-sr"> (abre em nova aba)</span></a>
+            <a class="asa-btn asa-btn--whatsapp" href="https://wa.me/5508000800015" target="_blank" rel="noopener noreferrer" data-lead="whatsapp"><svg class="asa-icon asa-icon--wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Falar no WhatsApp<span class="site-sr"> (abre em nova aba)</span></a>
           </div>
           <!-- CONFIRMAR: e-mail contato@asalocadora.com.br. Entra aqui quando confirmado. -->
         </div>
@@ -606,8 +603,8 @@
       </ul>
       <!-- CONFIRMAR: horário do atendimento remoto. A linha "Atendimento remoto: {horário}. Os balcões funcionam 24h." entra aqui. -->
     </div>
-    <button class="asa-btn asa-btn--secondary site-fab__btn" type="button" aria-expanded="false" aria-controls="fab-painel" aria-label="Falar com a Asa no WhatsApp">
-      <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <button class="asa-btn asa-btn--whatsapp site-fab__btn" type="button" aria-expanded="false" aria-controls="fab-painel" aria-label="Falar com a Asa no WhatsApp">
+      <svg class="asa-icon asa-icon--wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
       <span class="site-fab__label" aria-hidden="true">Fale no WhatsApp</span>
     </button>
   </div>

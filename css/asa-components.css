@@ -70,6 +70,40 @@
   color: var(--asa-ink);
 }
 
+/* Contorno vermelho. A ação repetida em lista (o "Escolher este carro" de
+   cada card da vitrine): a cor diz "é por aqui" em todos os cards, sem
+   que nenhum pareça empurrado; o preenchido continua sendo um só por tela
+   (o "Continuar" das etapas). Preenche no hover e no toque. Vermelho sobre
+   branco dá 4,7:1. Decisão de 05/10/2026 (site/DECISOES-REVISAO-FUNIL.md,
+   Q6 e Q20). */
+.asa-btn--action-outline {
+  background: transparent;
+  color: var(--asa-action);
+  border: 2px solid var(--asa-action);
+}
+
+.asa-btn--action-outline:hover:not(:disabled),
+.asa-btn--action-outline:active:not(:disabled) {
+  background: var(--asa-action);
+  color: var(--asa-on-action);
+}
+
+/* WhatsApp: o verde oficial com texto e logo em preto (branco sobre esse
+   verde dá 2:1 e reprova; preto dá ~9:1). Cor de terceiro, como a do Pix:
+   só no botão que abre o WhatsApp. Decisão de 05/10/2026 (Q5 e Q19). */
+.asa-btn--whatsapp {
+  background: #25D366;
+  color: var(--asa-black);
+  border: 0;
+}
+
+.asa-btn--whatsapp:hover:not(:disabled) {
+  background: #1EBE5A;
+  color: var(--asa-black);
+}
+
+.asa-btn--whatsapp .asa-icon--wa { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+
 /* Preto. O "Reservar" do cabeçalho: chama para a ação sem gastar o
    vermelho, que fica com o botão da busca da página. */
 .asa-btn--ink {
@@ -743,6 +777,17 @@
   border-color: var(--asa-ink);
   border-width: 2px;
 }
+
+/* Escolha de compra no funil (proteção, upgrade, proteção extra,
+   adicionais): o marcado é vermelho, a pedido da Asa (05/10/2026, Q6 e
+   Q20). O vermelho fica no controle e na borda do card; o foco é um
+   contorno preto afastado, para não se confundir com "escolhido". O anel
+   do controle desmarcado usa --asa-ink-3 (3:1 ou mais, WCAG 1.4.11). */
+.asa-choice--accent .asa-choice__input { border-color: var(--asa-ink-3); }
+.asa-choice--accent .asa-choice__input:hover:not(:disabled) { border-color: var(--asa-action); }
+.asa-choice--accent .asa-choice__input[type="checkbox"]:checked { background: var(--asa-action); border-color: var(--asa-action); }
+.asa-choice--accent .asa-choice__input[type="radio"]:checked { border-color: var(--asa-action); }
+.asa-choice--accent .asa-choice__input:focus-visible { outline: 2px solid var(--asa-ink); outline-offset: 2px; }
 
 .asa-choice--card .asa-choice__price {
   margin-left: auto;

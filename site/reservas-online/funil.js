@@ -57,8 +57,14 @@
   var PROTECOES = [
     { id: 'basica',    nome: 'Básica',             dia: 19.90, cta: 'Ficar com a Básica' },
     { id: 'terceiros', nome: 'Básica + Terceiros', dia: 39.90, cta: 'Escolher Básica + Terceiros', popular: true },
-    { id: 'completa',  nome: 'Completa',           dia: null,  cta: 'Escolher Completa' }
+    { id: 'completa',  nome: 'Completa',           dia: 59.90, cta: 'Escolher Completa' }
   ];
+  /* Valores e coberturas do site atual (05/10/2026), aprovados como
+     confirmados (DECISOES-REVISAO-FUNIL.md, Q8). A Básica + Terceiros vem
+     marcada (Q23). A proteção de vidros, pneus e retrovisores é à parte
+     (Q22) e entra na base da taxa, como as outras proteções. */
+  var PROTECAO_PADRAO = 'terceiros';
+  var VIDROS = { id: 'protecao_vidros', nome: 'Vidros, pneus e retrovisores', dia: 15.90 };
   var ADICIONAIS = {
     cadeira:     { id: 'cadeira_bebe',            nome: 'Cadeira de bebê',        dia: 29.90, max: 3 },
     condutor:    { id: 'condutor_adicional',      nome: 'Condutor adicional',     dia: 10.90 },
@@ -119,6 +125,7 @@
     s.cadeiras = Math.max(0, Math.min(ADICIONAIS.cadeira.max, parseInt(q.get('cadeiras'), 10) || 0));
     s.condutor = q.get('condutor') === '1';
     s.responsavel = q.get('responsavel') === '1';
+    s.vidros = q.get('vidros') === '1';
     return s;
   }
 
@@ -127,7 +134,7 @@
     var o = {
       local: s.local, retirada: s.ini && fmt.toLocal(s.ini), devolucao: s.fim && fmt.toLocal(s.fim), cupom: s.codigo,
       grupo: s.grupo && s.grupo.g, upgrade: s.upgrade ? '1' : '', protecao: s.protecao && s.protecao.id,
-      cadeiras: s.cadeiras || '', condutor: s.condutor ? '1' : '', responsavel: s.responsavel ? '1' : ''
+      cadeiras: s.cadeiras || '', condutor: s.condutor ? '1' : '', responsavel: s.responsavel ? '1' : '', vidros: s.vidros ? '1' : ''
     };
     Object.assign(o, muda || {});
     var q = new URLSearchParams();
@@ -164,13 +171,18 @@
     var diarias = round(c.tarifa * n);
     var up = s.upgrade ? round(UPGRADE_DIA * n) : 0;
     var protecao = prot.dia === null ? 0 : round(prot.dia * n);
-    var base = diarias + up + protecao;
+    var vidros = s.vidros ? round(VIDROS.dia * n) : 0;
+    var base = diarias + up + protecao + vidros;
     var taxa = round(base * TAXA);
     r.linhas.push({ rotulo: 'Diárias (' + n + ' × ' + fmt.real(c.tarifa) + ')', valor: diarias });
     r.items.push({ item_id: (s.upgrade || c).g, item_name: (s.upgrade || c).modelo, item_category: 'carro', price: round(c.tarifa + (s.upgrade ? UPGRADE_DIA : 0)), quantity: n });
     if (s.upgrade) r.linhas.push({ rotulo: 'Upgrade para o grupo ' + s.upgrade.g + ' (' + n + ' × ' + fmt.real(UPGRADE_DIA) + ')', valor: up });
     r.linhas.push({ rotulo: 'Proteção ' + prot.nome + (prot.dia === null ? '' : ' (' + n + ' × ' + fmt.real(prot.dia) + ')'), valor: prot.dia === null ? null : protecao });
     r.items.push({ item_id: 'protecao_' + prot.id, item_name: 'Proteção ' + prot.nome, item_category: 'protecao', price: prot.dia || 0, quantity: n });
+    if (s.vidros) {
+      r.linhas.push({ rotulo: VIDROS.nome + ' (' + n + ' × ' + fmt.real(VIDROS.dia) + ')', valor: vidros });
+      r.items.push({ item_id: VIDROS.id, item_name: VIDROS.nome, item_category: 'protecao', price: VIDROS.dia, quantity: n });
+    }
     var adicionais = 0;
     [['cadeira', s.cadeiras], ['condutor', s.condutor ? 1 : 0], ['responsavel', s.responsavel ? 1 : 0]].forEach(function (a) {
       if (!a[1]) return;
@@ -216,7 +228,7 @@
   function track(ev, p) { (window.asaTrack || function () {})(ev, p); }
 
   window.AsaFunil = {
-    GRUPOS: GRUPOS, PROTECOES: PROTECOES, ADICIONAIS: ADICIONAIS, LOCAIS: LOCAIS, CUPONS: CUPONS, TAXA: TAXA, UPGRADE_DIA: UPGRADE_DIA,
+    GRUPOS: GRUPOS, PROTECOES: PROTECOES, PROTECAO_PADRAO: PROTECAO_PADRAO, VIDROS: VIDROS, ADICIONAIS: ADICIONAIS, LOCAIS: LOCAIS, CUPONS: CUPONS, TAXA: TAXA, UPGRADE_DIA: UPGRADE_DIA,
     grupo: grupo, grupos: function () { return GRUPOS.map(function (c) { return grupo(c.g); }); },
     estado: estado, url: url, upgradeDe: upgradeDe, ganhos: ganhos, calcular: calcular, resumo: resumo,
     ler: ler, gravar: gravar, track: track, fmt: fmt, HORA: HORA, DIA: DIA

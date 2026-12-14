@@ -101,20 +101,22 @@
     });
   }
 
-  /* ---------- Proteção: nenhuma vem marcada ---------- */
+  /* ---------- Proteção: a Básica + Terceiros vem marcada (Q23) ----------
+     Cada card mostra só o valor por dia e o argumento; o total fica no resumo. */
+  if (!s.protecao) s.protecao = F.PROTECOES.filter(function (p) { return p.id === F.PROTECAO_PADRAO; })[0];
   function protecoes() {
     $$('input[name="protecao"]').forEach(function (r) {
       r.checked = !!s.protecao && s.protecao.id === r.value;
       r.closest('.site-prot').toggleAttribute('data-escolhida', r.checked);
     });
-    // Diferença no total da reserva, com a taxa de 12% sobre a proteção.
-    F.PROTECOES.forEach(function (p) {
-      var el = $('[data-delta="' + p.id + '"]');
-      if (p.id === 'basica') el.textContent = 'Incluída no preço final';
-      else if (p.dia === null) el.innerHTML = '<span class="site-pending">[CONFIRMAR: diferença no total]</span>';
-      else el.textContent = '+ ' + fmt.real(Math.round((p.dia - F.PROTECOES[0].dia) * s.dias * (1 + F.TAXA) * (1 - s.desconto) * 100) / 100) + ' no total da reserva';
-    });
+    $('input[name="vidros"]').checked = s.vidros;
   }
+  $('input[name="vidros"]').addEventListener('change', function (e) {
+    s.vidros = e.target.checked;
+    var v = F.VIDROS;
+    track(s.vidros ? 'add_to_cart' : 'remove_from_cart', carrinho([{ item_id: v.id, item_name: v.nome, item_category: 'protecao', price: v.dia, quantity: s.dias }]));
+    mudou();
+  });
   function carrinho(items) {
     var v = items.reduce(function (t, i) { return t + i.price * i.quantity; }, 0);
     return { currency: 'BRL', value: Math.round(v * 100) / 100, items: items };
@@ -146,6 +148,7 @@
   var MAX = F.ADICIONAIS.cadeira.max;
   function adicionais() {
     $('[data-qty-valor]').textContent = s.cadeiras;
+    $('[data-qty-valor]').closest('.site-extra').toggleAttribute('data-escolhido', s.cadeiras > 0);
     $('[data-qty="-1"]').disabled = s.cadeiras === 0;
     $('input[name="condutor"]').checked = s.condutor;
     $('input[name="responsavel"]').checked = s.responsavel;
