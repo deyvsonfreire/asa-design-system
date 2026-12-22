@@ -19,7 +19,7 @@ As regras oficiais (diretrizes de atendimento v2.4, em `Documentos Consolidados`
 | D1, R13 | Pagar na retirada: cancela sem custo. Reserva paga: multa de 30% (48h ou mais), 40% (24 a 48h) ou 70% (menos de 24h ou não comparecimento) | CN07, RN09 |
 | D4, H2 | Google 4,7 em Recife e 4,9 em Fortaleza; Reclame Aqui 9,3 | Números oficiais |
 | D11 | "Mais um dia, até 15%" não é desconto oficial e fica fora do site | S33 |
-| D14 | Taxa de 12% sobre tudo, depois do desconto | CN03, RN31 |
+| D14 | Taxa de 12% sobre tudo, no valor cheio, sem o desconto | CN03, RN125 |
 | E4 | Encarregado de dados: Deyvson Freire | G19 |
 | R1, P4 | A diária conta da abertura do contrato, no fuso da loja; passou das 3 horas de tolerância, nova diária | CN11, RN50 |
 | R3 | Lavagem de carro sujo: de R$ 44,90 a R$ 250 | CN12 |

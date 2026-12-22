@@ -10,7 +10,7 @@ Os textos do site foram alinhados às regras oficiais (`Documentos Consolidados`
 
 - **Q11 e Q23, superadas:** a proteção que vem marcada é a **Básica** (RN07), não a Básica + Terceiros.
 - **Q16, superada no texto:** "cancelamento grátis" saiu. O texto é "Pague na retirada e cancele sem custo" (RN09).
-- **Item 7 (D1 e D14), resolvido:** a reserva paga antes tem multa de 30%, 40% ou 70%, conforme a antecedência; a taxa de 12% incide sobre tudo, depois do desconto (CN07, CN03, RN31).
+- **Item 7 (D1 e D14), resolvido:** a reserva paga antes tem multa de 30%, 40% ou 70%, conforme a antecedência; a taxa de 12% incide sobre tudo, no valor cheio, sem o desconto (CN07, CN03, RN125).
 - **Q24, superada (S33):** a oferta "mais um dia, até 15%" não está entre os descontos oficiais e fica fora do site, por decisão do marketing em 22/12/2026. No lugar entrou o pagamento antecipado, 15% nas diárias (CN09).
 - **Devolução em outra loja:** é possível entre Recife e Fortaleza, pedida à central, com taxa de retorno (S32). O campo na busca segue de fora, como evolução de layout.
 - **Pagamento (S31):** o site cobra no cartão online ou no Pix, com 15% nas diárias, ou o cliente paga na retirada.

@@ -70,7 +70,7 @@
     condutor:    { id: 'condutor_adicional',      nome: 'Condutor adicional',     dia: 10.90 },
     responsavel: { id: 'responsavel_financeiro',  nome: 'Responsável financeiro', dia: 14.90 }
   };
-  var TAXA = 0.12;                 // sobre tudo, depois do desconto (CN03, RN31)
+  var TAXA = 0.12;                 // sobre o valor cheio, sem o desconto (CN03, RN125)
   var ANTECIPADO = 0.15;           // só sobre as diárias, para quem paga na reserva (CN09)
   var CUPONS = { BEMVINDOASA: 0.15 };
 
@@ -166,10 +166,10 @@
   }
 
   /* ---------- A conta ----------
-     Diárias (+ upgrade), proteções e adicionais somam o subtotal. O desconto
-     sai primeiro e a taxa de 12% incide sobre o que sobra (RN31, RN111, CN03).
-     Dois descontos, que não somam (CN10): o cupom de 1ª locação, 15% sobre
-     toda a locação (RN35), e o pagamento antecipado, 15% só sobre as diárias
+     Diárias (+ upgrade), proteções e adicionais somam o subtotal. A
+     taxa de 12% incide sobre ele, sem o desconto, como o Sankhya faz (RN125,
+     CN03). Dois descontos, que não somam (CN10): o cupom de 1ª locação, 15%
+     sobre toda a locação, com a taxa (RN35, RN125), e o pagamento antecipado, 15% só sobre as diárias
      (CN09, RN34). Vale o maior. Sem proteção escolhida, a conta usa a Básica. */
   function calcular(s) {
     var c = s.grupo, n = s.dias;
@@ -198,16 +198,16 @@
       r.items.push({ item_id: ad.id, item_name: ad.nome, item_category: 'adicional', price: ad.dia, quantity: n * a[1] });
     });
     var subtotal = round(diarias + up + protecao + vidros + adicionais);
-    var cupom = s.desconto ? round(subtotal * s.desconto) : 0;
+    var taxa = round(subtotal * TAXA);
+    var cupom = s.desconto ? round((subtotal + taxa) * s.desconto) : 0;
     var antecipado = s.antecipado ? round((diarias + up) * ANTECIPADO) : 0;
     var desconto = Math.max(cupom, antecipado);
     r.descontoRotulo = !desconto ? '' : cupom >= antecipado ? 'Cupom ' + s.codigo + ' (15%)' : 'Pagamento antecipado (15% nas diárias)';
-    if (desconto) r.linhas.push({ rotulo: r.descontoRotulo, valor: -desconto });
-    var taxa = round((subtotal - desconto) * TAXA);
     r.linhas.push({ rotulo: 'Taxa administrativa (12%)', valor: taxa, forte: true });
+    if (desconto) r.linhas.push({ rotulo: r.descontoRotulo, valor: -desconto });
     r.taxa = taxa;
     r.desconto = desconto;
-    r.total = round(subtotal - desconto + taxa);
+    r.total = round(subtotal + taxa - desconto);
     return r;
   }
 
