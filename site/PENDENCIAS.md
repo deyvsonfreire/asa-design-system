@@ -18,7 +18,7 @@ As regras oficiais (diretrizes de atendimento v2.3, em `Documentos Consolidados`
 |---|---|---|
 | D1, R13 | Pagar na retirada: cancela sem custo. Reserva paga: multa de 30% (48h ou mais), 40% (24 a 48h) ou 70% (menos de 24h ou não comparecimento) | CN07, RN09 |
 | D4, H2 | Google 4,7 em Recife e 4,9 em Fortaleza; Reclame Aqui 9,3 | Números oficiais |
-| D11 | "Mais um dia, até 15%" não é desconto oficial; saiu dos textos, à espera do marketing | §2.1 |
+| D11 | "Mais um dia, até 15%" não é desconto oficial e fica fora do site | S33 |
 | D14 | Taxa de 12% sobre tudo, depois do desconto | CN03, RN31 |
 | E4 | Encarregado de dados: Deyvson Freire | G19 |
 | R1, P4 | A diária conta da abertura do contrato, no fuso da loja; passou das 3 horas de tolerância, nova diária | CN11, RN50 |
@@ -37,7 +37,6 @@ As regras oficiais (diretrizes de atendimento v2.3, em `Documentos Consolidados`
 | N2 | **Minha reserva:** o botão de cancelar só aparece com mais de 24 horas de antecedência. A regra permite cancelar depois disso, com multa de 70% se a reserva foi paga. Hoje a tela manda falar com a equipe | Marketing e TI |
 | N3 | Campo de devolução em outra loja na busca (layout) | Marketing |
 | N4 | Tirar a página de Investidores do que é publicado (G17). Os links já saíram | Marketing |
-| N5 | A oferta "mais um dia" volta como desconto oficial? | Marketing |
 
 ---
 
