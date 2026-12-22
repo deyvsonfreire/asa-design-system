@@ -25,8 +25,8 @@
     var fim = new Date(ini.getTime() + 3 * F.DIA);
     return {
       localizador: 'REC-7K4P2Q', pagamento: { cartao: 'credito_online', pix: 'pix_online', retirada: 'pagar_retirada' }[tipo] || 'credito_online',
-      busca: 'local=REC&retirada=' + fmt.toLocal(ini) + '&devolucao=' + fmt.toLocal(fim) + '&grupo=B&protecao=basica&cadeiras=1&titular=1',
-      primeiroNome: 'Ana', email: 'ana@exemplo.com.br', condutor: 'Ana Exemplo da Silva', cpfMeio: '456', adicional: '', responsavel: '', titular: 'Carlos Exemplo da Silva', ajusteTarifa: 0, exemplo: true
+      busca: 'local=REC&retirada=' + fmt.toLocal(ini) + '&devolucao=' + fmt.toLocal(fim) + '&grupo=B&protecao=basica&cadeiras=1&responsavel=1',
+      primeiroNome: 'Ana', email: 'ana@exemplo.com.br', condutor: 'Ana Exemplo da Silva', cpfMeio: '456', adicional: '', responsavel: 'Carlos Exemplo da Silva', ajusteTarifa: 0, exemplo: true
     };
   }
 
@@ -122,7 +122,6 @@
       ['Condutor', fmt.esc(r.condutor) + ' · CPF ***.' + r.cpfMeio + '.***-**']
     ];
     if (r.adicional) linhas.push(['Condutor adicional', fmt.esc(r.adicional)]);
-    if (r.titular) linhas.push(['Titular da locação', fmt.esc(r.titular) + ' · dono do cartão, precisa estar no balcão']);
     if (r.responsavel) linhas.push(['Responsável financeiro', fmt.esc(r.responsavel) + ' · precisa estar no balcão']);
     linhas.push(['Proteção', s.protecao.nome]);
     linhas.push(['Adicionais', ad.length ? ad.join(', ') : 'Nenhum']);
@@ -140,11 +139,11 @@
     $('[data-email]').textContent = r.email;
     $('[data-email-errado]').href = 'https://wa.me/5508000800015?text=' + encodeURIComponent('Olá! Fiz a reserva ' + r.localizador + ' e digitei o e-mail errado.');
     $('[data-caucao]').textContent = 'de ' + fmt.real(F.caucao((s.upgrade || s.grupo).g)) + ' (valor de referência do grupo)';
-    if (r.titular || r.responsavel) {
+    if (r.responsavel) {
       var av = $('[data-resp-aviso]');
       av.hidden = false;
-      av.innerHTML = r.titular && !r.exemplo ? '<b>Você é o titular da locação: vá ao balcão na retirada, com documento e seu cartão.</b>'
-        : '<b>' + fmt.esc((r.titular || r.responsavel).split(/\s+/)[0]) + ' precisa ir ao balcão com você.</b>';
+      av.innerHTML = r.souResponsavel ? '<b>Você é o responsável financeiro: vá ao balcão na retirada, com documento e seu cartão.</b>'
+        : '<b>' + fmt.esc(r.responsavel.split(/\s+/)[0]) + ' precisa ir ao balcão com você.</b>';
     }
     montarVoucher(s, conta, r.pagamento === 'pix_online' && !F.ler('asa-pix-pago-' + r.localizador) ? 'Aguardando o Pix' : STATUS[r.pagamento]);
 

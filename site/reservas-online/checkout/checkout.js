@@ -33,7 +33,7 @@
       $('[data-etapa]').hidden = true;
       $('[data-barra]').hidden = true;
       $('[data-expirada]').hidden = false;
-      if (s.busca) $('[data-refazer]').href = F.url('/reservas-online', s, { grupo: '', upgrade: '', protecao: '', cadeiras: '', condutor: '', responsavel: '', titular: '' });
+      if (s.busca) $('[data-refazer]').href = F.url('/reservas-online', s, { grupo: '', upgrade: '', protecao: '', cadeiras: '', condutor: '', responsavel: '' });
       return;
     }
     form = $('[data-checkout]');
@@ -41,7 +41,7 @@
   });
 
   function links() {
-    $$('[data-editar="carro"]').forEach(function (a) { a.href = F.url('/reservas-online', s, { grupo: '', upgrade: '', protecao: '', cadeiras: '', condutor: '', responsavel: '', titular: '' }); });
+    $$('[data-editar="carro"]').forEach(function (a) { a.href = F.url('/reservas-online', s, { grupo: '', upgrade: '', protecao: '', cadeiras: '', condutor: '', responsavel: '' }); });
     $$('[data-editar="adicionais"]').forEach(function (a) { a.href = F.url('/reservas-online/adicionais', s); });
   }
 
@@ -219,15 +219,14 @@
     var meu = outra && dono && dono.value === 'meu';
     $('[data-outra]').hidden = !outra;
     $('[data-meu-alerta]').hidden = !meu;
-    // "Meu": quem reserva é o titular, sem custo, e quem dirige vira condutor adicional (RN89, RN102). Desligar volta ao que a etapa 2 tinha.
-    var antes = s.titular + '|' + s.responsavel;
-    s.titular = !!meu;
-    s.responsavel = !meu && respDaEtapa2;
-    $('[data-responsavel]').hidden = !(s.titular || s.responsavel);
+    // "Meu" põe o responsável financeiro na reserva (e de volta na etapa 2); desligar volta ao que a etapa 2 tinha (RN103).
+    var antes = s.responsavel;
+    s.responsavel = !!meu || respDaEtapa2;
+    $('[data-responsavel]').hidden = !s.responsavel;
     $('#resp-titulo').innerHTML = meu ? 'Seus <em>dados</em>' : 'Quem paga a <em>caução</em>';
-    $('[data-resp-lead]').textContent = meu ? 'Você é o titular da locação: precisa estar no balcão na retirada, com documento e o cartão de crédito físico no seu nome.'
+    $('[data-resp-lead]').textContent = meu ? 'Você é o responsável financeiro: precisa estar no balcão na retirada, com documento e o cartão de crédito físico no seu nome.'
       : 'O dono do cartão precisa estar no balcão na retirada, com o cartão de crédito físico no nome dele.';
-    if (antes !== s.titular + '|' + s.responsavel) { salvarUrl(); resumo(true); }
+    if (antes !== s.responsavel) { salvarUrl(); resumo(true); }
   }
 
   /* ---------- Guardar e repor (sem o cartão) ---------- */
@@ -335,7 +334,7 @@
       primeiroNome: (meu ? val('rf-nome') : val('co-nome')).split(/\s+/)[0],
       email: meu ? val('rf-email') : val('co-email'),
       condutor: val('co-nome'), cpfMeio: cpf.slice(3, 6),
-      adicional: ativo('ad-nome') ? val('ad-nome') : '', responsavel: s.responsavel ? val('rf-nome') : '', titular: s.titular ? val('rf-nome') : '',
+      adicional: ativo('ad-nome') ? val('ad-nome') : '', responsavel: s.responsavel ? val('rf-nome') : '', souResponsavel: !!meu,
       criada: new Date().toISOString()
     });
     try { sessionStorage.removeItem(CHAVE); } catch (e) { /* segue */ }
@@ -379,7 +378,7 @@
       r.addEventListener('change', function () {
         mostrar('dono', '');
         quemPaga();
-        track('checkout_option', { booking_for: 'other', card_owner: r.value === 'meu' ? 'titular' : 'condutor' });
+        track('checkout_option', { booking_for: 'other', card_owner: r.value === 'meu' ? 'responsavel_financeiro' : 'condutor' });
       });
     });
     $('[data-meu-manter]').addEventListener('click', function () { $('#rf-nome').focus(); });

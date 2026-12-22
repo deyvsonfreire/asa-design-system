@@ -12,7 +12,7 @@ Os códigos entre parênteses (C7, J1, O1...) são os de `novo-site/copy-v2/00c-
 
 ## 0. Respondido em 22/12/2026 e o que sobrou
 
-As regras oficiais (diretrizes de atendimento v2.3, em `Documentos Consolidados`) responderam os itens abaixo, e os textos já seguem a resposta. As linhas originais ficam nas seções seguintes só como histórico.
+As regras oficiais (diretrizes de atendimento v2.4, em `Documentos Consolidados`) responderam os itens abaixo, e os textos já seguem a resposta. As linhas originais ficam nas seções seguintes só como histórico.
 
 | Item | Resposta | Base |
 |---|---|---|
@@ -27,7 +27,10 @@ As regras oficiais (diretrizes de atendimento v2.3, em `Documentos Consolidados`
 | R11 | Boletim de ocorrência em até 6 horas; protocolo em até 3 dias úteis | Contrato |
 | R14 | Prorrogação no balcão, com o carro, até a data prevista | AT14 |
 | R15 | Outra loja: Recife e Fortaleza, pela central, com taxa de retorno | S32 |
-| R5 da vitrine | O card mostra a diária do grupo, sem proteção e taxa | RN06 |
+| R5 da vitrine | O card mostra a diária do grupo, sem proteção e taxa, nas duas versões: antecipado (em destaque) e na retirada | RN06, RN107 |
+| F1, em parte | Cupom BEMVINDOASA: primeira locação do CPF em qualquer canal, só pessoa física; vale no site e na central, não no balcão; reserva para outra pessoa conta o CPF de quem dirige | RN109 |
+| V9, em parte | Dono do cartão que não dirige é o responsável financeiro e vai ao balcão. A regra do cartão PJ segue aberta | RN103 |
+| Dinheiro | O balcão aceita, mas o site não divulga | RN117 |
 
 **Pendências que nasceram desta revisão:**
 
@@ -37,6 +40,8 @@ As regras oficiais (diretrizes de atendimento v2.3, em `Documentos Consolidados`
 | N2 | **Minha reserva:** o botão de cancelar só aparece com mais de 24 horas de antecedência. A regra permite cancelar depois disso, com multa de 70% se a reserva foi paga. Hoje a tela manda falar com a equipe | Marketing e TI |
 | N3 | Campo de devolução em outra loja na busca (layout) | Marketing |
 | N4 | Tirar a página de Investidores do que é publicado (G17). Os links já saíram | Marketing |
+| N5 | Card com as duas diárias, a do antecipado em destaque (RN107): layout. Hoje aparece só a diária cheia | Marketing |
+| N6 | Selos por praça com o dado de contratos do Sankhya (RN108) | Marketing |
 
 ---
 

@@ -262,7 +262,7 @@
                   <fieldset class="site-radios" aria-describedby="dono-erro">
                     <legend class="asa-field__label" id="dono-titulo">De quem é o cartão de crédito da caução?</legend>
                     <label class="asa-choice"><input class="asa-choice__input" type="radio" name="dono" value="condutor"><span class="asa-choice__text"><span class="asa-choice__title">Do condutor.</span><span class="asa-choice__note">Ele paga e leva o cartão dele.</span></span></label>
-                    <label class="asa-choice"><input class="asa-choice__input" type="radio" name="dono" value="meu"><span class="asa-choice__text"><span class="asa-choice__title">Meu.</span><span class="asa-choice__note">Você será o titular da locação.</span></span></label>
+                    <label class="asa-choice"><input class="asa-choice__input" type="radio" name="dono" value="meu"><span class="asa-choice__text"><span class="asa-choice__title">Meu.</span><span class="asa-choice__note">Você será o responsável financeiro.</span></span></label>
                     <p class="asa-field__error" id="dono-erro" hidden><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></p>
                   </fieldset>
                   <div data-meu-alerta hidden>
@@ -270,7 +270,7 @@
                       <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                       <div class="asa-alert__body">
                         <span class="asa-alert__title">Você precisa ir ao balcão na retirada</span>
-                        <span class="asa-alert__text">Com documento e seu cartão de crédito físico. Você entra como titular da locação, sem adicional por isso. Quem dirige entra como condutor adicional (R$ 10,90 por dia, mais a taxa), que já aparece no resumo.</span>
+                        <span class="asa-alert__text">Com documento e seu cartão de crédito físico. Você entra como responsável financeiro. O adicional (R$ 14,90 por dia, mais a taxa) já aparece no resumo.</span>
                         <span class="site-alert__links"><button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-meu-manter>Entendi, manter</button><button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-meu-mudar>Voltar e mudar</button></span>
                       </div>
                     </div>
@@ -356,7 +356,7 @@
                 <h2 id="resp-titulo" class="site-checkout__h">Quem paga a <em>caução</em></h2>
                 <p class="site-funnel__lead" data-resp-lead>O dono do cartão precisa estar no balcão na retirada, com o cartão de crédito físico no nome dele.</p>
               <div class="asa-field">
-                <label class="asa-field__label" for="rf-nome">Nome completo, como na CNH</label>
+                <label class="asa-field__label" for="rf-nome">Nome completo, como no documento</label>
                 <input class="asa-input" type="text" id="rf-nome" name="rf-nome" aria-describedby="rf-nome-erro" autocomplete="off">
                 <p class="asa-field__error" id="rf-nome-erro" hidden><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></p>
               </div>
@@ -437,7 +437,7 @@
                     <span class="asa-choice__text"><span class="asa-choice__title">Pagar na retirada</span></span>
                   </label>
                   <div class="site-pay__body" data-pay-corpo="pagar_retirada" hidden>
-              <p>No balcão, você paga com cartão de crédito ou débito, Pix ou dinheiro. O cancelamento não tem custo. A caução continua no cartão de crédito físico.</p>
+              <p>No balcão, você paga com cartão de crédito ou débito, ou Pix. O cancelamento não tem custo. A caução continua no cartão de crédito físico.</p>
                   </div>
                 </div>
                 </div>
@@ -571,7 +571,7 @@
         </address>
         <div>
           <b>Formas de pagamento</b>
-          Cartão de crédito · Cartão de débito · Pix · Dinheiro<br>
+          Cartão de crédito · Cartão de débito · Pix<br>
           A caução é feita em cartão de crédito físico.
         </div>
       </div>

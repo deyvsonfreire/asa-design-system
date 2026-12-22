@@ -6,7 +6,7 @@ Rodadas de perguntas feitas depois da comparação com o site atual (código-fon
 
 ## O que mudou em 22/12/2026
 
-Os textos do site foram alinhados às regras oficiais (`Documentos Consolidados`, diretrizes de atendimento v2.3). Onde este arquivo disser outra coisa, vale a lista abaixo.
+Os textos do site foram alinhados às regras oficiais (`Documentos Consolidados`, diretrizes de atendimento v2.4). Onde este arquivo disser outra coisa, vale a lista abaixo.
 
 - **Q11 e Q23, superadas:** a proteção que vem marcada é a **Básica** (RN07), não a Básica + Terceiros.
 - **Q16, superada no texto:** "cancelamento grátis" saiu. O texto é "Pague na retirada e cancele sem custo" (RN09).
@@ -14,7 +14,11 @@ Os textos do site foram alinhados às regras oficiais (`Documentos Consolidados`
 - **Q24, superada (S33):** a oferta "mais um dia, até 15%" não está entre os descontos oficiais e fica fora do site, por decisão do marketing em 22/12/2026. No lugar entrou o pagamento antecipado, 15% nas diárias (CN09).
 - **Devolução em outra loja:** é possível entre Recife e Fortaleza, pedida à central, com taxa de retorno (S32). O campo na busca segue de fora, como evolução de layout.
 - **Pagamento (S31):** o site cobra no cartão online ou no Pix, com 15% nas diárias, ou o cliente paga na retirada.
-- **Dono do cartão que não dirige (RN102):** é o titular da locação, sem adicional; quem dirige vira condutor adicional. No funil, é o parâmetro `titular=1`.
+- **Dono do cartão que não dirige (RN103):** entra como responsável financeiro, com o adicional de R$ 14,90 por dia mais a taxa; quem dirige é o titular da locação. No funil, é o parâmetro `responsavel=1`. A regra anterior (RN102, parâmetro `titular=1`) foi cancelada em 22/12/2026.
+- **Q1, ajustada (RN107):** o card mostra as duas diárias, a do antecipado em destaque e a de quem paga na retirada, com o aviso de proteção e taxa. **O layout ainda não foi feito.**
+- **Dinheiro (RN117):** o balcão aceita, mas o site não divulga. Saiu do rodapé e dos textos.
+- **Cupom BEMVINDOASA (RN109):** primeira locação do CPF em qualquer canal, só pessoa física, no site e na central.
+- **Selos (RN108):** "Preferido do público" e "Mais escolhido" vêm do grupo com mais contratos em 12 meses, por praça. Falta extrair o dado.
 
 ## Decisões anteriores às rodadas
 

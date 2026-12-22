@@ -132,7 +132,6 @@
     s.cadeiras = Math.max(0, Math.min(ADICIONAIS.cadeira.max, parseInt(q.get('cadeiras'), 10) || 0));
     s.condutor = q.get('condutor') === '1';
     s.responsavel = q.get('responsavel') === '1';
-    s.titular = q.get('titular') === '1';   // o dono do cartão não dirige
     s.vidros = q.get('vidros') === '1';
     return s;
   }
@@ -142,7 +141,7 @@
     var o = {
       local: s.local, retirada: s.ini && fmt.toLocal(s.ini), devolucao: s.fim && fmt.toLocal(s.fim), cupom: s.codigo,
       grupo: s.grupo && s.grupo.g, upgrade: s.upgrade ? '1' : '', protecao: s.protecao && s.protecao.id,
-      cadeiras: s.cadeiras || '', condutor: s.condutor ? '1' : '', responsavel: s.responsavel ? '1' : '', titular: s.titular ? '1' : '', vidros: s.vidros ? '1' : ''
+      cadeiras: s.cadeiras || '', condutor: s.condutor ? '1' : '', responsavel: s.responsavel ? '1' : '', vidros: s.vidros ? '1' : ''
     };
     Object.assign(o, muda || {});
     var q = new URLSearchParams();
@@ -168,7 +167,7 @@
 
   /* ---------- A conta ----------
      Diárias (+ upgrade), proteções e adicionais somam o subtotal. O desconto
-     sai primeiro e a taxa de 12% incide sobre o que sobra (RN31, CN03).
+     sai primeiro e a taxa de 12% incide sobre o que sobra (RN31, RN111, CN03).
      Dois descontos, que não somam (CN10): o cupom de 1ª locação, 15% sobre
      toda a locação (RN35), e o pagamento antecipado, 15% só sobre as diárias
      (CN09, RN34). Vale o maior. Sem proteção escolhida, a conta usa a Básica. */
@@ -190,8 +189,8 @@
       r.items.push({ item_id: VIDROS.id, item_name: VIDROS.nome, item_category: 'protecao', price: VIDROS.dia, quantity: n });
     }
     var adicionais = 0;
-    // Cartão de quem não dirige: o dono é o titular, sem custo, e quem dirige conta como condutor adicional (RN89, RN102).
-    [['cadeira', s.cadeiras], ['condutor', (s.condutor ? 1 : 0) + (s.titular ? 1 : 0)], ['responsavel', s.responsavel ? 1 : 0]].forEach(function (a) {
+    // Quem dirige é o titular; o dono do cartão que não dirige entra como responsável financeiro, com o adicional (RN103).
+    [['cadeira', s.cadeiras], ['condutor', s.condutor ? 1 : 0], ['responsavel', s.responsavel ? 1 : 0]].forEach(function (a) {
       if (!a[1]) return;
       var ad = ADICIONAIS[a[0]], v = round(ad.dia * n * a[1]);
       adicionais += v;
