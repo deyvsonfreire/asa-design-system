@@ -158,9 +158,9 @@
       preco = '<div class="asa-price site-vcard__price">' +
         '<span class="asa-price__label">Diária' + (desconto ? ' com cupom ' + codigo : '') + '</span>' + antes +
         '<span class="asa-price__value"' + aria + '>' + real(c.diaria) + '</span>' +
-        '<span class="asa-price__note">Proteção básica obrigatória e taxa de 12% entram no resumo</span>' +
+        '<span class="asa-price__note">Proteção Básica obrigatória e taxa de 12% entram no resumo</span>' +
         '</div>' +
-        '<p class="asa-card-vehicle__policy">' + CHECK + 'Cancele grátis até 24h antes da retirada</p>' +
+        '<p class="asa-card-vehicle__policy">' + CHECK + 'Pague na retirada e cancele sem custo</p>' +
         '<div class="asa-card-vehicle__actions">' +
         // O card inteiro leva à etapa 2 (o link estica sobre ele); o botão é contorno vermelho em todos os cards (Q20).
         '<a class="asa-btn asa-btn--action-outline asa-btn--sm site-vcard__cta" href="' + proxima(c) + '" data-escolher aria-label="Escolher o grupo ' + c.g + ', ' + esc(c.modelo) + ' ou similar, diária de ' + real(c.diaria) + '">Escolher este carro</a>' +

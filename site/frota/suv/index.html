@@ -105,7 +105,7 @@
   </div>
 
   <header class="asa-navbar site-navbar">
-    <a class="asa-navbar__brand" href="/" aria-label="Asa Rent a Car, página inicial">
+    <a class="asa-navbar__brand" href="/" aria-label="Asa Locadora, página inicial">
       <img src="/assets/img/lockup.png" alt="" width="961" height="371">
     </a>
 
@@ -193,7 +193,7 @@
   <div class="asa-navdrawer" id="menu-celular" data-state="closed">
     <div class="asa-navdrawer__surface" role="dialog" aria-modal="true" aria-label="Menu" inert>
       <div class="asa-navdrawer__header">
-        <img src="/assets/img/lockup.png" alt="Asa Rent a Car" width="961" height="371" style="height:22px;width:auto">
+        <img src="/assets/img/lockup.png" alt="Asa Locadora" width="961" height="371" style="height:22px;width:auto">
         <button class="asa-btn asa-btn--icon asa-btn--outline" type="button" aria-label="Fechar menu" data-drawer-fechar>
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -254,7 +254,7 @@
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <div class="asa-alert__body">
             <span class="asa-alert__title">Rascunho para revisão</span>
-            <span class="asa-alert__text">Preços de exemplo do protótipo: sem datas, o "a partir de" é de 1 diária; ao mudar as datas na busca, cada card mostra o total do período e o que estiver esgotado. Estados: ?estado=carregando, erro e esgotado. Onde a foto aparece como briefing, falta a foto própria. A tração dos SUVs, a regra de uso fora de estrada e a caução esperam confirmação. Detalhes em site/PENDENCIAS.md.</span>
+            <span class="asa-alert__text">Preços de exemplo do protótipo: os cards mostram a diária do grupo e, com datas na busca, o que estiver esgotado. Estados: ?estado=carregando, erro e esgotado. Onde a foto aparece como briefing, falta a foto própria. A tração dos SUVs, a regra de uso fora de estrada e a caução esperam confirmação. Detalhes em site/PENDENCIAS.md.</span>
           </div>
         </div>
         <nav aria-label="Trilha">
@@ -271,13 +271,13 @@
           <p class="asa-lead">Chevrolet Tracker, Jeep Compass ou Jeep Commander de 7 lugares. Os três com câmbio automático, ar-condicionado e quilometragem livre, saindo do balcão 24h no desembarque.</p>
           <p class="site-hero__proof">
             <span class="asa-rating"><span class="asa-rating__value">4,7</span><span class="asa-rating__source">no Google</span></span>
-            <span class="asa-rating"><span class="asa-rating__value">9,4</span><span class="asa-rating__source">no Reclame Aqui</span></span>
+            <span class="asa-rating"><span class="asa-rating__value">9,3</span><span class="asa-rating__source">no Reclame Aqui</span></span>
           </p>
-          <!-- D4: a copy pede "{nota_google} no Google · {total_avaliacoes} avaliações"; as notas seguem o par 4,7 e 9,4 até a decisão. -->
+          <!-- D4: a copy pede "{nota_google} no Google · {total_avaliacoes} avaliações"; as notas seguem o par 4,7 e 9,3 até a decisão. -->
         </div>
         <div class="asa-hero__search">
           <div class="site-hero-price" data-preco-desde data-grupos="G+,J+,I+">
-            <div class="asa-price"><span class="asa-price__label">A partir de</span><span class="asa-price__note">Veja o preço final para as suas datas.</span></div>
+            <div class="asa-price"><span class="asa-price__label">A partir de</span><span class="asa-price__note">Veja o preço para as suas datas.</span></div>
           </div>
           <p class="site-hero-price__pending"><span class="site-pending">[CONFIRMAR: período de referência do "a partir de" sem datas (no protótipo, 1 diária)]</span></p>
           <form class="asa-search site-booking" action="/reservas-online" method="get" data-booking data-filtro="categoria=suv" data-categoria="suv" data-origem="frota_suv" id="reservar" aria-label="Buscar carros disponíveis">
@@ -336,7 +336,7 @@
                 <span class="asa-card-vehicle__category">Grupo G+ · SUV</span>
                 <p class="asa-card-vehicle__specs">5 lugares · 4 portas · 2 a 3 malas · automático · ar-condicionado</p>
                 <p class="site-fcard__text">A porta de entrada para quem quer SUV. Motor 1.0 turbo e o mesmo espaço de bagagem dos outros dois.</p>
-                <div class="asa-price site-vcard__price" data-preco="G+"><span class="asa-price__note">Veja o preço final para as suas datas.</span></div>
+                <div class="asa-price site-vcard__price" data-preco="G+"><span class="asa-price__note">Veja o preço para as suas datas.</span></div>
                 <div class="asa-card-vehicle__actions">
                   <a class="asa-btn asa-btn--outline asa-btn--sm" href="#reservar" data-reservar-grupo="G+">Reservar grupo G+</a>
                 </div>
@@ -351,7 +351,7 @@
                 <span class="asa-card-vehicle__category">Grupo J+ · SUV</span>
                 <p class="asa-card-vehicle__specs">5 lugares · 4 portas · 2 a 3 malas · automático · ar-condicionado</p>
                 <p class="site-fcard__text">Jeep com motor 1.3 e 5 lugares. Para quem quer um Jeep na viagem e não precisa de 7 lugares.</p>
-                <div class="asa-price site-vcard__price" data-preco="J+"><span class="asa-price__note">Veja o preço final para as suas datas.</span></div>
+                <div class="asa-price site-vcard__price" data-preco="J+"><span class="asa-price__note">Veja o preço para as suas datas.</span></div>
                 <div class="asa-card-vehicle__actions">
                   <a class="asa-btn asa-btn--outline asa-btn--sm" href="#reservar" data-reservar-grupo="J+">Reservar grupo J+</a>
                 </div>
@@ -366,7 +366,7 @@
                 <span class="asa-card-vehicle__category">Grupo I+ · SUV</span>
                 <p class="asa-card-vehicle__specs"><b>7 lugares</b> · 4 portas · 2 a 3 malas · automático · ar-condicionado</p>
                 <p class="site-fcard__text">Dos três SUVs, é o que tem 7 lugares. Com todos os bancos ocupados, sobra menos espaço para mala. <span class="site-pending">[CONFIRMAR: capacidade de malas com a 3ª fileira em uso]</span></p>
-                <div class="asa-price site-vcard__price" data-preco="I+"><span class="asa-price__note">Veja o preço final para as suas datas.</span></div>
+                <div class="asa-price site-vcard__price" data-preco="I+"><span class="asa-price__note">Veja o preço para as suas datas.</span></div>
                 <div class="asa-card-vehicle__actions">
                   <a class="asa-btn asa-btn--outline asa-btn--sm" href="#reservar" data-reservar-grupo="I+">Reservar grupo I+</a>
                 </div>
@@ -437,7 +437,7 @@
             <a href="/aluguel-de-carros/jericoacoara">Carro para Jericoacoara</a>
           </li>
           <li>
-            <div class="asa-cut"><div class="site-foto asa-cut__media asa-photo" style="aspect-ratio:16/10" data-foto="B03"><img src="/site/img/lojas/loja-asa-aeroporto-fortaleza.webp" alt="Loja da Asa Rent a Car no Aeroporto de Fortaleza, com o letreiro iluminado, totens de autoatendimento, sofá amarelo e uma tela com a foto de Fortaleza" width="1086" height="1448" loading="lazy" style="object-position:50% 20%" decoding="async"><!-- foto B03: Imagem do retrofit da loja de Fortaleza, enviada pela Asa (Imagem da própria Asa). Briefing original: [ foto · balcão da Asa na Área de Locadoras do Aeroporto de Fortaleza, com a sinalização visível ] --></div></div>
+            <div class="asa-cut"><div class="site-foto asa-cut__media asa-photo" style="aspect-ratio:16/10" data-foto="B03"><img src="/site/img/lojas/loja-asa-aeroporto-fortaleza.webp" alt="Loja da Asa Locadora no Aeroporto de Fortaleza, com o letreiro iluminado, totens de autoatendimento, sofá amarelo e uma tela com a foto de Fortaleza" width="1086" height="1448" loading="lazy" style="object-position:50% 20%" decoding="async"><!-- foto B03: Imagem do retrofit da loja de Fortaleza, enviada pela Asa (Imagem da própria Asa). Briefing original: [ foto · balcão da Asa na Área de Locadoras do Aeroporto de Fortaleza, com a sinalização visível ] --></div></div>
             <h3>Chegada e agenda na capital</h3>
             <p>Retirada no desembarque de Fortaleza, na Área de Locadoras.</p>
             <a href="/aluguel-de-carros/aeroporto-fortaleza">Aluguel de carro no Aeroporto de Fortaleza</a>
@@ -478,15 +478,15 @@
             <h2 id="levar-titulo">Leve isto para retirar o <em>SUV</em></h2>
             <div class="asa-alert asa-alert--warn">
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-          <div class="asa-alert__body"><span class="asa-alert__title">Leve o cartão de crédito físico</span><span class="asa-alert__text">A caução é uma pré-autorização no cartão de crédito físico do condutor ou do responsável financeiro. Carteira digital e cartão virtual não servem.</span></div>
+          <div class="asa-alert__body"><span class="asa-alert__title">Leve o cartão de crédito físico</span><span class="asa-alert__text">A caução é uma pré-autorização no cartão de crédito físico do titular da locação. Carteira digital e cartão virtual não servem.</span></div>
         </div>
-            <p>A caução pode variar por categoria. <span class="site-pending">[CONFIRMAR: valor da caução dos SUVs]</span></p>
+            <p>A caução de referência dos SUVs é de R$ 1.800, com proteção.</p>
             <a href="/caucao-e-requisitos">Ver requisitos e caução</a>
           </div>
           <ul class="site-checklist">
-            <li><b>CNH de quem vai dirigir</b>, emitida há pelo menos 2 anos.</li>
+            <li><b>CNH de quem vai dirigir</b>, emitida há pelo menos 2 anos e válida até a devolução.</li>
             <li>Condutor com <b>21 anos ou mais</b>.</li>
-            <li><b>Cartão de crédito físico</b> no nome do condutor ou do responsável financeiro da reserva, para a pré-autorização (caução).</li>
+            <li><b>Cartão de crédito físico</b> no nome do titular da locação, para a pré-autorização (caução).</li>
             <li>Se for revezar o volante na estrada, inclua o <b>condutor adicional</b> na reserva. Ele também apresenta a CNH na retirada.</li>
           </ul>
         </div>
@@ -540,8 +540,8 @@
     <section class="asa-section asa-section--short asa-bg-surface" aria-labelledby="fim-titulo" data-fim>
       <div class="asa-container asa-closing">
         <div class="asa-closing__copy">
-          <h2 id="fim-titulo">Veja o preço final do SUV para as suas <em>datas</em></h2>
-          <p class="asa-lead">Proteção básica e taxa já somadas no valor. Cancelamento grátis até 24 horas antes da retirada.</p>
+          <h2 id="fim-titulo">Veja o preço do SUV para as suas <em>datas</em></h2>
+          <p class="asa-lead">A Proteção Básica e a taxa de 12% entram no resumo. Na reserva para pagar na retirada, o cancelamento não tem custo.</p>
         </div>
         <div class="asa-closing__actions">
           <a class="asa-btn asa-btn--primary" href="#reservar" data-ir-busca data-cta-categoria="suv" data-placement="fechamento">Reservar SUV</a>
@@ -561,7 +561,7 @@
     <div class="asa-footer__inner">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <img src="/assets/img/lockup-branco.png" alt="Asa Rent a Car" width="961" height="371" loading="lazy" decoding="async">
+          <img src="/assets/img/lockup-branco.png" alt="Asa Locadora" width="961" height="371" loading="lazy" decoding="async">
           <p>Alugando mobilidade para quem busca liberdade. Frota nova, atendimento humanizado e diária de 27 horas. Em Recife e Fortaleza desde 2004.</p>
         </div>
         <div class="site-footer__contact">
@@ -623,7 +623,6 @@
           <a class="asa-footer__link" href="/ofertas">Ofertas</a>
           <a class="asa-footer__link" href="/blog">Blog</a>
           <a class="asa-footer__link" href="/contato">Contato</a>
-          <a class="asa-footer__link" href="/relacoes-com-investidores">Relações com investidores</a>
           <a class="asa-footer__link" href="/acessibilidade">Acessibilidade</a>
         </details>
       </div>
@@ -655,7 +654,7 @@
       <div class="asa-footer__bottom">
         <!-- CONFIRMAR: razão social e CNPJ. Há dois valores em conflito; nenhum é publicado até a confirmação. -->
         <ul class="asa-footer__legal">
-          <li>© 2026 Asa Rent a Car</li>
+          <li>© 2026 Asa Locadora</li>
           <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
           <li><a href="/politica-de-termos-e-condicoes">Termos e condições</a></li>
           <!-- "Configurar cookies" entra aqui junto com o banner de cookies (asa-consent). -->

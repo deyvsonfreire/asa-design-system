@@ -4,6 +4,18 @@ Rodadas de perguntas feitas depois da comparação com o site atual (código-fon
 
 **Premissa:** o site novo não retrocede. Do site atual entra conteúdo (proteções, adicionais, upgrade, pop-ups de venda), nunca o estilo.
 
+## O que mudou em 22/12/2026
+
+Os textos do site foram alinhados às regras oficiais (`Documentos Consolidados`, diretrizes de atendimento v2.3). Onde este arquivo disser outra coisa, vale a lista abaixo.
+
+- **Q11 e Q23, superadas:** a proteção que vem marcada é a **Básica** (RN07), não a Básica + Terceiros.
+- **Q16, superada no texto:** "cancelamento grátis" saiu. O texto é "Pague na retirada e cancele sem custo" (RN09).
+- **Item 7 (D1 e D14), resolvido:** a reserva paga antes tem multa de 30%, 40% ou 70%, conforme a antecedência; a taxa de 12% incide sobre tudo, depois do desconto (CN07, CN03, RN31).
+- **Q24, suspensa:** a oferta "mais um dia, até 15%" não está entre os descontos oficiais e saiu dos textos, à espera do marketing. No lugar entrou o pagamento antecipado, 15% nas diárias (CN09).
+- **Devolução em outra loja:** é possível entre Recife e Fortaleza, pedida à central, com taxa de retorno (S32). O campo na busca segue de fora, como evolução de layout.
+- **Pagamento (S31):** o site cobra no cartão online ou no Pix, com 15% nas diárias, ou o cliente paga na retirada.
+- **Dono do cartão que não dirige (RN102):** é o titular da locação, sem adicional; quem dirige vira condutor adicional. No funil, é o parâmetro `titular=1`.
+
 ## Decisões anteriores às rodadas
 
 - A home com carrossel vira a home principal; a home atual fica guardada como página de teste, sem indexação.

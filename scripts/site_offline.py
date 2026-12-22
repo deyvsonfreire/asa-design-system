@@ -19,7 +19,7 @@ Esta versão mostra o site como ficaria no ar, sem as notas do protótipo:
   - saem os marcadores [CONFIRMAR], [VERIFICAR] e [REVISÃO JURÍDICA]; a regra
     dos termos de hoje fica como texto normal;
   - "[preço do motor]" e "[diária do motor]" viram preços de exemplo, com a
-    tarifa do protótipo (funil.js), a proteção básica e a taxa de 12%;
+    tarifa do protótipo (funil.js): só a diária, como nos cards (RN06);
   - a proteção Completa ganha um valor de exemplo, para o funil fechar a conta;
   - a foto que ainda é briefing vira um painel neutro com a asa, sem a legenda.
 As notas continuam na versão de desenvolvimento (site/), que é a oficial.
@@ -90,7 +90,6 @@ ATTR = re.compile(r'(\s(?:href|src|action|data-[a-z-]*href|data-src))="(/(?!/)[^
 FUNIL = open(os.path.join(SITE, "reservas-online", "funil.js"), encoding="utf-8").read()
 GRUPOS = [dict(g=m.group(1), cambio=m.group(2), cats=re.findall(r"'([a-z0-9-]+)'", m.group(3)), tarifa=float(m.group(4)))
           for m in re.finditer(r"\{ g: '([A-Z]\+?)',.*?cambio: '(\w+)'.*?cats: \[([^\]]*)\],\s*tarifa: (\d+)", FUNIL)]
-BASICA, TAXA = 19.90, 0.12
 CAT = {"sedan": "seda"}
 
 
@@ -99,7 +98,7 @@ def real(v):
 
 
 def preco_exemplo(trecho):
-    """Preço de 1 diária com a proteção básica e a taxa, do grupo do card."""
+    """Diária do grupo do card, sem proteção nem taxa."""
     g = re.search(r"grupo ([A-Z]\+?)(?![A-Za-z])", re.sub(r"<[^>]+>", " ", trecho))
     if g:
         ts = [x["tarifa"] for x in GRUPOS if x["g"] == g.group(1)]
@@ -107,7 +106,7 @@ def preco_exemplo(trecho):
         cat = re.search(r'data-item-cat="([a-z0-9-]+)"', trecho)
         cat = CAT.get(cat.group(1), cat.group(1)) if cat else ""
         ts = [x["tarifa"] for x in GRUPOS if cat in x["cats"] or (cat == "automatico" and x["cambio"] == "Automático")]
-    return real((min(ts) + BASICA) * (1 + TAXA)) if ts else None
+    return real(min(ts)) if ts else None
 
 
 PEND = re.compile(r'<(span|p)([^>]*\bclass="site-(?:article__)?pending"[^>]*)>((?:(?!<span\b|</span>|<p\b|</p>).)*?)</\1>', re.S)

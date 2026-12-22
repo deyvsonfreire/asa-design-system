@@ -95,7 +95,7 @@
     var fim = new Date(ini.getTime() + 3 * F.DIA);
     return {
       localizador: 'REC-7K4P2Q', cpf: '52998224725', status: st === 'proxima' ? 'confirmada' : st, pagamento: st === 'pix' ? 'pix_online' : 'credito_online',
-      busca: 'local=REC&retirada=' + fmt.toLocal(ini) + '&devolucao=' + fmt.toLocal(fim) + '&grupo=B&protecao=terceiros',
+      busca: 'local=REC&retirada=' + fmt.toLocal(ini) + '&devolucao=' + fmt.toLocal(fim) + '&grupo=B&protecao=basica',
       condutor: 'Ana Exemplo da Silva', cpfMeio: '982'
     };
   }
@@ -114,6 +114,7 @@
   function painel(r) {
     var s = F.estado('?' + r.busca);
     if (r.ajusteTarifa) s.grupo.tarifa += r.ajusteTarifa;
+    s.antecipado = F.antecipado(r.pagamento);
     var conta = F.calcular(s), c = s.upgrade || s.grupo, L = F.LOCAIS[s.local];
     var st = STATUS[r.status];
     var antes = s.ini > new Date();
@@ -143,7 +144,7 @@
       acoes.push('<p class="site-booking-card__row"><a class="site-booking-card__link" href="/reservas-online/confirmacao' + (r.cpf ? '?exemplo=cartao' : '') + '" data-acao="voucher">Ver o voucher</a> <span class="site-pending">[CONFIRMAR: PDF do voucher]</span></p>');
       acoes.push('<p class="site-booking-card__row"><a class="site-booking-card__link" href="' + waAlterar + '" target="_blank" rel="noopener noreferrer" data-acao="alterar">Pedir alteração de data ou carro<span class="site-sr"> (abre em nova aba)</span></a> <span class="site-pending">[CONFIRMAR: alteração pelo site]</span></p>');
       if (horas > 24) acoes.push('<button class="asa-btn asa-btn--link site-booking-card__link" type="button" data-acao="cancelar_iniciar" aria-haspopup="dialog" aria-controls="cancelar-modal">Cancelar reserva</button>');
-      else acoes.push('<p class="site-booking-card__late">Faltam menos de 24 horas para a retirada. Para cancelar agora, fale com a equipe. <a href="' + waTarde + '" target="_blank" rel="noopener noreferrer" data-acao="whatsapp">Falar no WhatsApp<span class="site-sr"> (abre em nova aba)</span></a> <span class="site-pending">[CONFIRMAR: cancelamento com menos de 24h e no-show]</span></p>');
+      else acoes.push('<p class="site-booking-card__late">Faltam menos de 24 horas para a retirada. Para cancelar agora, fale com a equipe. ' + (s.antecipado ? 'Nesta reserva, já paga, a multa é de 70%.' : 'Nesta reserva, o cancelamento não tem custo.') + ' <a href="' + waTarde + '" target="_blank" rel="noopener noreferrer" data-acao="whatsapp">Falar no WhatsApp<span class="site-sr"> (abre em nova aba)</span></a></p>');
     } else if (r.status === 'pix') {
       acoes.push('<a class="asa-btn asa-btn--primary" href="/reservas-online/confirmacao' + (r.cpf ? '?exemplo=pix' : '') + '" data-acao="pagar_pix">Ver código Pix</a>');
     }

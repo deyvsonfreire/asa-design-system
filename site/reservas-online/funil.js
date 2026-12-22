@@ -60,18 +60,25 @@
     { id: 'completa',  nome: 'Completa',           dia: 59.90, cta: 'Escolher Completa' }
   ];
   /* Valores e coberturas do site atual (05/10/2026), aprovados como
-     confirmados (DECISOES-REVISAO-FUNIL.md, Q8). A Básica + Terceiros vem
-     marcada (Q23). A proteção de vidros, pneus e retrovisores é à parte
+     confirmados (DECISOES-REVISAO-FUNIL.md, Q8). A Básica vem marcada
+     (RN07, 15/12/2026; substitui a Q23). A proteção de vidros, pneus e retrovisores é à parte
      (Q22) e entra na base da taxa, como as outras proteções. */
-  var PROTECAO_PADRAO = 'terceiros';
+  var PROTECAO_PADRAO = 'basica';
   var VIDROS = { id: 'protecao_vidros', nome: 'Vidros, pneus e retrovisores', dia: 15.90 };
   var ADICIONAIS = {
     cadeira:     { id: 'cadeira_bebe',            nome: 'Cadeira de bebê',        dia: 29.90, max: 3 },
     condutor:    { id: 'condutor_adicional',      nome: 'Condutor adicional',     dia: 10.90 },
     responsavel: { id: 'responsavel_financeiro',  nome: 'Responsável financeiro', dia: 14.90 }
   };
-  var TAXA = 0.12;                 // sobre diárias e proteção
+  var TAXA = 0.12;                 // sobre tudo, depois do desconto (CN03, RN31)
+  var ANTECIPADO = 0.15;           // só sobre as diárias, para quem paga na reserva (CN09)
   var CUPONS = { BEMVINDOASA: 0.15 };
+
+  /* Caução de referência por grupo, em locação com proteção (diretrizes de
+     atendimento v2.2, §2); o valor cobrado é confirmado no contrato. */
+  var CAUCAO = { 'A': 800, 'B': 800, 'B+': 800, 'C+': 800, 'D': 800, 'D+': 800, 'H': 1000, 'E+': 1200 };
+  function caucao(g) { return CAUCAO[g] || 1800; }
+  function antecipado(pagamento) { return pagamento === 'credito_online' || pagamento === 'pix_online'; }
 
   var LOCAIS = {
     REC: { nome: 'Aeroporto do Recife', curto: 'no Aeroporto do Recife', cidade: 'Recife', balcao: 'Portão A5 de Desembarque, com o carro no pátio do aeroporto.',
@@ -125,6 +132,7 @@
     s.cadeiras = Math.max(0, Math.min(ADICIONAIS.cadeira.max, parseInt(q.get('cadeiras'), 10) || 0));
     s.condutor = q.get('condutor') === '1';
     s.responsavel = q.get('responsavel') === '1';
+    s.titular = q.get('titular') === '1';   // o dono do cartão não dirige
     s.vidros = q.get('vidros') === '1';
     return s;
   }
@@ -134,7 +142,7 @@
     var o = {
       local: s.local, retirada: s.ini && fmt.toLocal(s.ini), devolucao: s.fim && fmt.toLocal(s.fim), cupom: s.codigo,
       grupo: s.grupo && s.grupo.g, upgrade: s.upgrade ? '1' : '', protecao: s.protecao && s.protecao.id,
-      cadeiras: s.cadeiras || '', condutor: s.condutor ? '1' : '', responsavel: s.responsavel ? '1' : '', vidros: s.vidros ? '1' : ''
+      cadeiras: s.cadeiras || '', condutor: s.condutor ? '1' : '', responsavel: s.responsavel ? '1' : '', titular: s.titular ? '1' : '', vidros: s.vidros ? '1' : ''
     };
     Object.assign(o, muda || {});
     var q = new URLSearchParams();
@@ -159,11 +167,11 @@
   }
 
   /* ---------- A conta ----------
-     Diárias (+ upgrade) e proteção somam a base; a taxa de 12% incide sobre
-     ela; adicionais entram sem taxa (a fonte diz "diárias + proteção"; C2);
-     o cupom desconta sobre base + taxa, como na vitrine. Com a proteção
-     ainda não escolhida, a conta usa a Básica, que já está no preço que a
-     pessoa viu na vitrine. */
+     Diárias (+ upgrade), proteções e adicionais somam o subtotal. O desconto
+     sai primeiro e a taxa de 12% incide sobre o que sobra (RN31, CN03).
+     Dois descontos, que não somam (CN10): o cupom de 1ª locação, 15% sobre
+     toda a locação (RN35), e o pagamento antecipado, 15% só sobre as diárias
+     (CN09, RN34). Vale o maior. Sem proteção escolhida, a conta usa a Básica. */
   function calcular(s) {
     var c = s.grupo, n = s.dias;
     var prot = s.protecao || PROTECOES[0];
@@ -172,8 +180,6 @@
     var up = s.upgrade ? round(UPGRADE_DIA * n) : 0;
     var protecao = prot.dia === null ? 0 : round(prot.dia * n);
     var vidros = s.vidros ? round(VIDROS.dia * n) : 0;
-    var base = diarias + up + protecao + vidros;
-    var taxa = round(base * TAXA);
     r.linhas.push({ rotulo: 'Diárias (' + n + ' × ' + fmt.real(c.tarifa) + ')', valor: diarias });
     r.items.push({ item_id: (s.upgrade || c).g, item_name: (s.upgrade || c).modelo, item_category: 'carro', price: round(c.tarifa + (s.upgrade ? UPGRADE_DIA : 0)), quantity: n });
     if (s.upgrade) r.linhas.push({ rotulo: 'Upgrade para o grupo ' + s.upgrade.g + ' (' + n + ' × ' + fmt.real(UPGRADE_DIA) + ')', valor: up });
@@ -184,19 +190,25 @@
       r.items.push({ item_id: VIDROS.id, item_name: VIDROS.nome, item_category: 'protecao', price: VIDROS.dia, quantity: n });
     }
     var adicionais = 0;
-    [['cadeira', s.cadeiras], ['condutor', s.condutor ? 1 : 0], ['responsavel', s.responsavel ? 1 : 0]].forEach(function (a) {
+    // Cartão de quem não dirige: o dono é o titular, sem custo, e quem dirige conta como condutor adicional (RN89, RN102).
+    [['cadeira', s.cadeiras], ['condutor', (s.condutor ? 1 : 0) + (s.titular ? 1 : 0)], ['responsavel', s.responsavel ? 1 : 0]].forEach(function (a) {
       if (!a[1]) return;
       var ad = ADICIONAIS[a[0]], v = round(ad.dia * n * a[1]);
       adicionais += v;
       r.linhas.push({ rotulo: ad.nome + (a[1] > 1 ? ' × ' + a[1] : '') + ' (' + n + ' × ' + fmt.real(ad.dia) + ')', valor: v });
       r.items.push({ item_id: ad.id, item_name: ad.nome, item_category: 'adicional', price: ad.dia, quantity: n * a[1] });
     });
-    r.linhas.push({ rotulo: 'Taxa administrativa (12% sobre diárias e proteção)', valor: taxa, forte: true });
-    var desconto = s.desconto ? round((base + taxa) * s.desconto) : 0;
-    if (desconto) r.linhas.push({ rotulo: 'Cupom ' + s.codigo, valor: -desconto });
+    var subtotal = round(diarias + up + protecao + vidros + adicionais);
+    var cupom = s.desconto ? round(subtotal * s.desconto) : 0;
+    var antecipado = s.antecipado ? round((diarias + up) * ANTECIPADO) : 0;
+    var desconto = Math.max(cupom, antecipado);
+    r.descontoRotulo = !desconto ? '' : cupom >= antecipado ? 'Cupom ' + s.codigo + ' (15%)' : 'Pagamento antecipado (15% nas diárias)';
+    if (desconto) r.linhas.push({ rotulo: r.descontoRotulo, valor: -desconto });
+    var taxa = round((subtotal - desconto) * TAXA);
+    r.linhas.push({ rotulo: 'Taxa administrativa (12%)', valor: taxa, forte: true });
     r.taxa = taxa;
     r.desconto = desconto;
-    r.total = round(base + taxa + adicionais - desconto);
+    r.total = round(subtotal - desconto + taxa);
     return r;
   }
 
@@ -215,9 +227,9 @@
       '<p class="site-sum__car"><b>Grupo ' + c.g + ' · ' + fmt.esc(c.modelo) + ' ou similar</b>' + (s.upgrade ? '<span>Upgrade do grupo ' + s.grupo.g + '</span>' : '') + '</p>' +
       linhas +
       '<div class="asa-summary__row asa-summary__row--total"><span>Preço final</span><span class="site-sum__total" data-total>' + total + '</span></div>' +
-      '<p class="site-sum__note">Preço final · proteção e taxa inclusas</p>' +
-      (opts.caucao === false ? '' : '<p class="site-sum__deposit">Na retirada, fica uma pré-autorização de <span class="site-pending">[CONFIRMAR: valor da caução por grupo e proteção]</span> no cartão de crédito físico de quem paga. O valor é estornado por inteiro depois da devolução e da vistoria.</p>') +
-      '<p class="site-sum__cancel">Cancele grátis até 24h antes da retirada</p>' +
+      '<p class="site-sum__note">Total com proteção, adicionais e taxa</p>' +
+      (opts.caucao === false ? '' : '<p class="site-sum__deposit">Na retirada, fica uma pré-autorização de ' + fmt.real(caucao(c.g)) + ' (valor de referência do grupo) no cartão de crédito físico de quem paga. O valor é desbloqueado na devolução.</p>') +
+      '<p class="site-sum__cancel">' + (s.antecipado ? 'Reserva paga antes: o cancelamento tem multa de 30% a 70%, conforme a antecedência.' : 'Na reserva para pagar na retirada, o cancelamento não tem custo.') + '</p>' +
       (opts.prova ? '<p class="site-sum__proof"><b>4,7 no Google</b> · balcões de Recife e Fortaleza</p>' : '');
   }
 
@@ -228,7 +240,7 @@
   function track(ev, p) { (window.asaTrack || function () {})(ev, p); }
 
   window.AsaFunil = {
-    GRUPOS: GRUPOS, PROTECOES: PROTECOES, PROTECAO_PADRAO: PROTECAO_PADRAO, VIDROS: VIDROS, ADICIONAIS: ADICIONAIS, LOCAIS: LOCAIS, CUPONS: CUPONS, TAXA: TAXA, UPGRADE_DIA: UPGRADE_DIA,
+    GRUPOS: GRUPOS, PROTECOES: PROTECOES, PROTECAO_PADRAO: PROTECAO_PADRAO, VIDROS: VIDROS, ADICIONAIS: ADICIONAIS, LOCAIS: LOCAIS, CUPONS: CUPONS, TAXA: TAXA, ANTECIPADO: ANTECIPADO, caucao: caucao, antecipado: antecipado, UPGRADE_DIA: UPGRADE_DIA,
     grupo: grupo, grupos: function () { return GRUPOS.map(function (c) { return grupo(c.g); }); },
     estado: estado, url: url, upgradeDe: upgradeDe, ganhos: ganhos, calcular: calcular, resumo: resumo,
     ler: ler, gravar: gravar, track: track, fmt: fmt, HORA: HORA, DIA: DIA

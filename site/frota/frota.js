@@ -1,15 +1,14 @@
 /* ==========================================================================
    FROTA · o hub (/frota) e as seis páginas de categoria.
    Preço, disponibilidade e os atalhos para a reserva. A frota e a conta
-   são as de funil.js (diária + proteção básica + taxa de 12%), as mesmas
-   da vitrine e das etapas da reserva.
+   são as de funil.js. O card mostra só a diária do grupo; proteção e taxa
+   entram no resumo (RN06), como na vitrine da reserva.
 
    Dois modos:
-   - Sem datas: cada card mostra o "a partir de" de 1 diária (período de
-     referência a confirmar) e "Reservar grupo X" leva à busca do topo com
+   - Sem datas: cada card mostra a diária do grupo e "Reservar grupo X" leva à busca do topo com
      o grupo escolhido; a busca segue então direto para a etapa 2.
    - Com datas (a pessoa mudou a retirada ou a devolução na busca, ou a URL
-     trouxe local, retirada e devolução): o total do período, a diária e o
+     trouxe local, retirada e devolução): a diária, o número de diárias e o
      esgotado; "Reservar grupo X" vai direto para a etapa 2.
 
    Protótipo: ?estado=carregando | erro | esgotado mostra os outros estados.
@@ -48,8 +47,7 @@
   /* ---------- Conta ---------- */
   function conta(g, dias) {
     var c = F.grupo(g);
-    var total = F.calcular({ grupo: c, dias: dias }).total;
-    return { c: c, total: total, diaria: Math.round(total / dias * 100) / 100 };
+    return { c: c, diaria: c.tarifa, dias: dias };
   }
   function esgotado(g) {
     if (!datas) return false;
@@ -85,16 +83,16 @@
       return '<span class="asa-skeleton asa-skeleton--text" style="width:40%"></span><span class="asa-skeleton asa-skeleton--title" style="width:60%"></span>' +
         '<span class="asa-skeleton asa-skeleton--text" style="width:80%"></span>';
     }
-    if (estado === 'erro') return '<span class="asa-price__note">Veja o preço final para as suas datas.</span>';
+    if (estado === 'erro') return '<span class="asa-price__note">Veja o preço para as suas datas.</span>';
     if (!datas) {
       var r = conta(g, 1);
-      return '<span class="asa-price__label">A partir de</span><span class="asa-price__value">' + real(r.total) + '</span>' +
-        '<span class="asa-price__note">Preço final de 1 diária · proteção básica e taxa inclusas</span>';
+      return '<span class="asa-price__label">Diária a partir de</span><span class="asa-price__value">' + real(r.diaria) + '</span>' +
+        '<span class="asa-price__note">Proteção Básica e taxa de 12% entram no resumo</span>';
     }
     if (esgotado(g)) return htmlEsgotado(g);
     var t = conta(g, datas.dias);
-    return '<span class="asa-price__label">Total de ' + plural(datas.dias) + '</span><span class="asa-price__value">' + real(t.total) + '</span>' +
-      '<span class="asa-price__note">Preço final · proteção básica e taxa inclusas</span><span class="asa-price__daily">Diária ' + real(t.diaria) + '</span>';
+    return '<span class="asa-price__label">Diária</span><span class="asa-price__value">' + real(t.diaria) + '</span>' +
+      '<span class="asa-price__note">' + plural(datas.dias) + ' · Proteção Básica e taxa de 12% entram no resumo</span>';
   }
   function altDe(g) {
     var card = document.getElementById(anchor(g));
@@ -117,7 +115,7 @@
         (estado === 'esgotado' ? '' : '<button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-parecidos="' + g + '">Ver grupos parecidos</button>');
     }
     var t = conta(g, datas.dias);
-    return '<b>' + real(t.total) + '</b><span>' + plural(datas.dias) + '</span>';
+    return '<b>' + real(t.diaria) + '</b><span>por dia · ' + plural(datas.dias) + '</span>';
   }
 
   function desenhar() {
@@ -152,7 +150,7 @@
     var dias = datas ? datas.dias : 1;
     var vivos = gruposDesde.filter(function (g) { return !esgotado(g); });
     if (!vivos.length) return null;
-    return Math.min.apply(null, vivos.map(function (g) { return conta(g, dias).total; }));
+    return Math.min.apply(null, vivos.map(function (g) { return conta(g, dias).diaria; }));
   }
   function desenharDesde() {
     var m = estado === 'carregando' || estado === 'erro' ? null : menor();
@@ -160,10 +158,10 @@
       var rot = esc($('.asa-price__label', desde) ? $('.asa-price__label', desde).textContent : 'A partir de');
       var html;
       if (estado === 'carregando') html = '<span class="asa-price__label">' + rot + '</span><span class="asa-skeleton asa-skeleton--title" style="width:180px"></span>';
-      else if (estado === 'erro') html = '<span class="asa-price__label">' + rot + '</span><span class="asa-price__note">Veja o preço final para as suas datas.</span>';
+      else if (estado === 'erro') html = '<span class="asa-price__label">' + rot + '</span><span class="asa-price__note">Veja o preço para as suas datas.</span>';
       else if (m === null) html = '<span class="asa-price__note">Esgotado nas suas datas. Tente outras datas.</span>';
       else html = '<span class="asa-price__label">' + rot + '</span><span class="asa-price__value">' + real(m) + '</span>' +
-        '<span class="asa-price__note">' + (datas ? 'Total de ' + plural(datas.dias) : 'Preço final de 1 diária') + ' · proteção básica e taxa inclusas</span>';
+        '<span class="asa-price__note">' + 'Por dia · Proteção Básica e taxa de 12% entram no resumo</span>';
       $('.asa-price', desde).innerHTML = html;
     }
     if (barraPreco) barraPreco.textContent = m === null ? 'Veja o preço' : 'a partir de ' + real(m);
@@ -176,11 +174,11 @@
     if (estado === 'carregando') { status.textContent = $('[data-frota-alerta]').dataset.msgCarregando; return; }
     if (!datas || estado === 'erro') {
       status.innerHTML = $('[data-preco-desde]') || $('[data-grupo-card]')
-        ? 'Preços a partir de 1 diária. <a href="#reservar" data-ir-datas>Informe as datas</a> para ver o total do seu período.'
-        : '<a href="#reservar" data-ir-datas>Informe as datas</a> para ver o preço final de cada grupo no seu período.';
+        ? 'Os preços são por dia. <a href="#reservar" data-ir-datas>Informe as datas</a> para ver os carros livres no seu período.'
+        : '<a href="#reservar" data-ir-datas>Informe as datas</a> para ver a diária de cada grupo no seu período.';
       return;
     }
-    status.innerHTML = 'Preço final para ' + plural(datas.dias) + ' ' + (L ? L.curto : '') + ': retirada ' + F.fmt.dataCurta(datas.ini) + ' às ' + F.fmt.hora(datas.ini) +
+    status.innerHTML = 'Diária para ' + plural(datas.dias) + ' ' + (L ? L.curto : '') + ': retirada ' + F.fmt.dataCurta(datas.ini) + ' às ' + F.fmt.hora(datas.ini) +
       ', devolução ' + F.fmt.dataCurta(datas.fim) + ' às ' + F.fmt.hora(datas.fim) + '. <a href="#reservar" data-ir-datas>Mudar datas</a>';
   }
 
@@ -235,7 +233,7 @@
   function item(g, i) {
     var c = F.grupo(g);
     var it = { item_id: g, item_name: c.modelo, item_category: c.cat, item_variant: c.cambio, index: i, currency: 'BRL' };
-    if (datas && !esgotado(g) && !estado) it.price = conta(g, datas.dias).total;
+    if (datas && !esgotado(g) && !estado) it.price = conta(g, datas.dias).diaria;
     return it;
   }
   function escolher(g) {

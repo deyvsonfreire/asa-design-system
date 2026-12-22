@@ -33,7 +33,7 @@
       $('[data-etapa]').hidden = true;
       $('[data-barra]').hidden = true;
       $('[data-expirada]').hidden = false;
-      if (s.busca) $('[data-refazer]').href = F.url('/reservas-online', s, { grupo: '', upgrade: '', protecao: '', cadeiras: '', condutor: '', responsavel: '' });
+      if (s.busca) $('[data-refazer]').href = F.url('/reservas-online', s, { grupo: '', upgrade: '', protecao: '', cadeiras: '', condutor: '', responsavel: '', titular: '' });
       return;
     }
     form = $('[data-checkout]');
@@ -41,7 +41,7 @@
   });
 
   function links() {
-    $$('[data-editar="carro"]').forEach(function (a) { a.href = F.url('/reservas-online', s, { grupo: '', upgrade: '', protecao: '', cadeiras: '', condutor: '', responsavel: '' }); });
+    $$('[data-editar="carro"]').forEach(function (a) { a.href = F.url('/reservas-online', s, { grupo: '', upgrade: '', protecao: '', cadeiras: '', condutor: '', responsavel: '', titular: '' }); });
     $$('[data-editar="adicionais"]').forEach(function (a) { a.href = F.url('/reservas-online/adicionais', s); });
   }
 
@@ -50,7 +50,10 @@
   anuncio.className = 'site-sr';
   anuncio.setAttribute('role', 'status');
   function resumo(avisar) {
+    s.antecipado = F.antecipado(pagamento());   // pagar agora dá 15% nas diárias (CN09)
     conta = F.calcular(s);
+    parcelas();
+    $('[data-caucao]').textContent = fmt.real(F.caucao((s.upgrade || s.grupo).g));
     var el = $('[data-resumo]');
     el.removeAttribute('aria-live');
     el.innerHTML = F.resumo(s, conta, { prova: true });
@@ -59,6 +62,13 @@
     rotulo();
   }
   function pagamento() { var r = $('input[name="pagamento"]:checked', form); return r ? r.value : ''; }
+  /* Até 6x, parcela mínima de R$ 100 (CN08). */
+  function parcelas() {
+    var sel = $('#ca-parc'), max = Math.max(1, Math.min(6, Math.floor(conta.total / 100))), era = Math.min(+sel.value || 1, max), h = '';
+    for (var i = 1; i <= max; i++) h += '<option value="' + i + '">' + (i === 1 ? 'À vista' : 'Em ' + i + 'x') + '</option>';
+    sel.innerHTML = h;
+    sel.value = String(era);
+  }
   function rotulo() {
     var p = pagamento(), t = p === 'credito_online' ? 'Pagar ' + fmt.real(conta.total) + ' e reservar' : p === 'pix_online' ? 'Gerar Pix e reservar' : 'Confirmar reserva';
     $('[data-enviar-rotulo]').textContent = t;
@@ -113,7 +123,7 @@
       if (!digitos(val(id))) return ['Informe o CPF.', 'vazio'];
       if (!cpfOk(val(id))) return ['Este CPF não é válido. Confira os números.', 'cpf'];
       var outros = ['co-cpf', 'ad-cpf', 'rf-cpf'].filter(function (o) { return o !== id && ativo(o) && digitos(val(o)) === digitos(val(id)); });
-      if (outros.length && id !== 'co-cpf') return [id === 'ad-cpf' ? 'O condutor adicional precisa ser outra pessoa, com CPF próprio.' : 'O responsável financeiro precisa ser outra pessoa, com CPF próprio.', 'cpf_repetido'];
+      if (outros.length && id !== 'co-cpf') return [id === 'ad-cpf' ? 'O condutor adicional precisa ser outra pessoa, com CPF próprio.' : 'Quem paga precisa ser outra pessoa, com CPF próprio.', 'cpf_repetido'];
       return '';
     },
     nasc: function (id) {
@@ -209,14 +219,15 @@
     var meu = outra && dono && dono.value === 'meu';
     $('[data-outra]').hidden = !outra;
     $('[data-meu-alerta]').hidden = !meu;
-    // "Meu" põe o responsável financeiro na reserva (e de volta na etapa 2); desligar volta ao que a etapa 2 tinha.
-    var antes = s.responsavel;
-    s.responsavel = meu || respDaEtapa2;
-    $('[data-responsavel]').hidden = !s.responsavel;
+    // "Meu": quem reserva é o titular, sem custo, e quem dirige vira condutor adicional (RN89, RN102). Desligar volta ao que a etapa 2 tinha.
+    var antes = s.titular + '|' + s.responsavel;
+    s.titular = !!meu;
+    s.responsavel = !meu && respDaEtapa2;
+    $('[data-responsavel]').hidden = !(s.titular || s.responsavel);
     $('#resp-titulo').innerHTML = meu ? 'Seus <em>dados</em>' : 'Quem paga a <em>caução</em>';
-    $('[data-resp-lead]').textContent = meu ? 'Você é o responsável financeiro: precisa estar no balcão na retirada, com o cartão de crédito físico no seu nome.'
+    $('[data-resp-lead]').textContent = meu ? 'Você é o titular da locação: precisa estar no balcão na retirada, com documento e o cartão de crédito físico no seu nome.'
       : 'O dono do cartão precisa estar no balcão na retirada, com o cartão de crédito físico no nome dele.';
-    if (antes !== s.responsavel) { salvarUrl(); resumo(true); }
+    if (antes !== s.titular + '|' + s.responsavel) { salvarUrl(); resumo(true); }
   }
 
   /* ---------- Guardar e repor (sem o cartão) ---------- */
@@ -324,7 +335,7 @@
       primeiroNome: (meu ? val('rf-nome') : val('co-nome')).split(/\s+/)[0],
       email: meu ? val('rf-email') : val('co-email'),
       condutor: val('co-nome'), cpfMeio: cpf.slice(3, 6),
-      adicional: ativo('ad-nome') ? val('ad-nome') : '', responsavel: s.responsavel ? val('rf-nome') : '', souResponsavel: !!meu,
+      adicional: ativo('ad-nome') ? val('ad-nome') : '', responsavel: s.responsavel ? val('rf-nome') : '', titular: s.titular ? val('rf-nome') : '',
       criada: new Date().toISOString()
     });
     try { sessionStorage.removeItem(CHAVE); } catch (e) { /* segue */ }
@@ -368,7 +379,7 @@
       r.addEventListener('change', function () {
         mostrar('dono', '');
         quemPaga();
-        track('checkout_option', { booking_for: 'other', card_owner: r.value === 'meu' ? 'responsavel_financeiro' : 'condutor' });
+        track('checkout_option', { booking_for: 'other', card_owner: r.value === 'meu' ? 'titular' : 'condutor' });
       });
     });
     $('[data-meu-manter]').addEventListener('click', function () { $('#rf-nome').focus(); });
@@ -382,7 +393,7 @@
       r.addEventListener('change', function () {
         $$('[data-pay-corpo]', form).forEach(function (c) { c.hidden = c.dataset.payCorpo !== r.value; });
         mostrar('pagamento', '');
-        rotulo();
+        resumo(true);
         track('add_payment_info', { payment_type: r.value, currency: 'BRL', value: conta.total, items: conta.items });
       });
     });

@@ -10,6 +10,37 @@ Os códigos entre parênteses (C7, J1, O1...) são os de `novo-site/copy-v2/00c-
 
 ---
 
+## 0. Respondido em 22/12/2026 e o que sobrou
+
+As regras oficiais (diretrizes de atendimento v2.3, em `Documentos Consolidados`) responderam os itens abaixo, e os textos já seguem a resposta. As linhas originais ficam nas seções seguintes só como histórico.
+
+| Item | Resposta | Base |
+|---|---|---|
+| D1, R13 | Pagar na retirada: cancela sem custo. Reserva paga: multa de 30% (48h ou mais), 40% (24 a 48h) ou 70% (menos de 24h ou não comparecimento) | CN07, RN09 |
+| D4, H2 | Google 4,7 em Recife e 4,9 em Fortaleza; Reclame Aqui 9,3 | Números oficiais |
+| D11 | "Mais um dia, até 15%" não é desconto oficial; saiu dos textos, à espera do marketing | §2.1 |
+| D14 | Taxa de 12% sobre tudo, depois do desconto | CN03, RN31 |
+| E4 | Encarregado de dados: Deyvson Freire | G19 |
+| R1, P4 | A diária conta da abertura do contrato, no fuso da loja; passou das 3 horas de tolerância, nova diária | CN11, RN50 |
+| R3 | Lavagem de carro sujo: de R$ 44,90 a R$ 250 | CN12 |
+| R5 | Caução desbloqueada na devolução; o banco pode levar até 30 dias | A01 |
+| R11 | Boletim de ocorrência em até 6 horas; protocolo em até 3 dias úteis | Contrato |
+| R14 | Prorrogação no balcão, com o carro, até a data prevista | AT14 |
+| R15 | Outra loja: Recife e Fortaleza, pela central, com taxa de retorno | S32 |
+| R5 da vitrine | O card mostra a diária do grupo, sem proteção e taxa | RN06 |
+
+**Pendências que nasceram desta revisão:**
+
+| # | O que falta | Quem responde |
+|---|---|---|
+| N1 | Gateway, prazo do Pix, juros do parcelamento e como o pagamento entra na reserva do Sankhya (S31) | TI e Financeiro |
+| N2 | **Minha reserva:** o botão de cancelar só aparece com mais de 24 horas de antecedência. A regra permite cancelar depois disso, com multa de 70% se a reserva foi paga. Hoje a tela manda falar com a equipe | Marketing e TI |
+| N3 | Campo de devolução em outra loja na busca (layout) | Marketing |
+| N4 | Tirar a página de Investidores do que é publicado (G17). Os links já saíram | Marketing |
+| N5 | A oferta "mais um dia" volta como desconto oficial? | Marketing |
+
+---
+
 ## 1. Decisões que travam o texto
 
 Cada uma tem duas versões possíveis, e as duas não podem conviver no site.

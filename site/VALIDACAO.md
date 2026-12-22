@@ -1,5 +1,7 @@
 # Validação do site
 
+> **22/12/2026, depois do alinhamento dos textos às regras oficiais:** 50 páginas, nenhuma falha nova. As contagens abaixo são anteriores a essa revisão; rode `scripts/validar_site.py` para as atuais.
+
 Gerado por `scripts/validar_site.py`. 47 páginas, 44 copys conferidas.
 
 **Resultado:** APROVADO · 0 falha(s) · 22 aviso(s)

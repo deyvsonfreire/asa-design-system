@@ -532,7 +532,7 @@
         if (!codigo) { aplicado = ''; setMsg('erro', 'Digite o código do cupom.'); campo.focus(); return; }
         var status = CUPONS[codigo] || 'invalido';
         track('coupon_apply', { coupon: codigo, status: status });
-        if (status === 'valido') { aplicado = codigo; setMsg('ok', form.dataset.cupomOk || 'Cupom aplicado. O desconto já está no preço final.'); }
+        if (status === 'valido') { aplicado = codigo; setMsg('ok', form.dataset.cupomOk || 'Cupom aplicado. O desconto aparece no resumo da reserva.'); }
         else if (status === 'expirado') { aplicado = ''; setMsg('erro', 'Esse cupom não está mais valendo. Veja as ofertas ativas na página de ofertas.'); }
         else { aplicado = ''; setMsg('erro', 'Não encontramos esse código. Confira se foi digitado sem espaços.'); }
       };

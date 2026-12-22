@@ -82,7 +82,7 @@
   </div>
 
   <header class="asa-navbar site-navbar">
-    <a class="asa-navbar__brand" href="/" aria-label="Asa Rent a Car, página inicial">
+    <a class="asa-navbar__brand" href="/" aria-label="Asa Locadora, página inicial">
       <img src="/assets/img/lockup.png" alt="" width="961" height="371">
     </a>
 
@@ -170,7 +170,7 @@
   <div class="asa-navdrawer" id="menu-celular" data-state="closed">
     <div class="asa-navdrawer__surface" role="dialog" aria-modal="true" aria-label="Menu" inert>
       <div class="asa-navdrawer__header">
-        <img src="/assets/img/lockup.png" alt="Asa Rent a Car" width="961" height="371" style="height:22px;width:auto">
+        <img src="/assets/img/lockup.png" alt="Asa Locadora" width="961" height="371" style="height:22px;width:auto">
         <button class="asa-btn asa-btn--icon asa-btn--outline" type="button" aria-label="Fechar menu" data-drawer-fechar>
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -229,7 +229,7 @@
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <div class="asa-alert__body">
             <span class="asa-alert__title">Rascunho para revisão</span>
-            <span class="asa-alert__text">A base de cálculo, a validade, o acúmulo e a forma de conferir a primeira locação ainda não foram confirmados; cada ponto aparece em laranja. O depoimento depende da política de uso das avaliações. Para ver o estado de cupom pausado, abra com ?pausado. Detalhes em site/PENDENCIAS.md.</span>
+            <span class="asa-alert__text">A validade e a forma de conferir a primeira locação ainda não foram confirmadas; cada ponto aparece em laranja. O depoimento depende da política de uso das avaliações. Para ver o estado de cupom pausado, abra com ?pausado. Detalhes em site/PENDENCIAS.md.</span>
           </div>
         </div>
         <nav aria-label="Trilha">
@@ -259,7 +259,7 @@
           </div>
         </div>
         <div class="asa-hero__search" data-temporada data-promo="bemvindoasa" data-promo-nome="Primeira locação 15%" data-promo-carga>
-          <form class="asa-search site-booking" action="/reservas-online" method="get" data-booking data-origem="primeira_locacao" id="reservar" data-cupom-inicial="BEMVINDOASA" data-cupom-ok="BEMVINDOASA aplicado. Seu desconto de 15% já está no preço final." aria-label="Buscar carros disponíveis">
+          <form class="asa-search site-booking" action="/reservas-online" method="get" data-booking data-origem="primeira_locacao" id="reservar" data-cupom-inicial="BEMVINDOASA" data-cupom-ok="BEMVINDOASA aplicado. Seu desconto de 15% já aparece no resumo da reserva." aria-label="Buscar carros disponíveis">
             <div class="asa-search__row">
               <div class="asa-field">
                 <label class="asa-field__label" for="pl-local">Onde você vai retirar o carro?</label>
@@ -309,8 +309,8 @@
             <h2 id="passos-titulo">Como usar o cupom, do site ao <em>balcão</em></h2>
         <ol class="site-steps">
           <li><div><b>Busque o carro.</b><p>Escolha o aeroporto, as datas e os horários.</p></div></li>
-          <li><div><b>Aplique o cupom.</b><p>Em "Tenho um cupom", digite BEMVINDOASA e toque em "Aplicar". O desconto aparece no preço final.</p></div></li>
-          <li><div><b>Finalize a reserva.</b><p>Informe os dados do condutor e de quem vai pagar. Eles precisam ser as pessoas que vão estar no balcão.</p></div></li>
+          <li><div><b>Aplique o cupom.</b><p>Em "Tenho um cupom", digite BEMVINDOASA e toque em "Aplicar". O desconto aparece no resumo da reserva.</p></div></li>
+          <li><div><b>Finalize a reserva.</b><p>Informe os dados de quem vai dirigir e de quem vai pagar. Eles precisam ser as pessoas que vão estar no balcão.</p></div></li>
           <li><div><b>Retire no aeroporto.</b><p>Leve a CNH e o cartão de crédito físico no nome de quem paga. Em Recife, o carro sai do pátio do próprio aeroporto.</p></div></li>
         </ol>
           </div>
@@ -331,10 +331,10 @@
           <a href="/caucao-e-requisitos">Ver todos os requisitos e a caução</a>
         </div>
           <ul class="site-checklist">
-            <li>Condutor com <b>21 anos ou mais</b> e <b>CNH há pelo menos 2 anos</b>.</li>
-            <li><b>Cartão de crédito físico</b> no nome do condutor ou do responsável financeiro. Carteira digital e cartão virtual não servem para a caução.</li>
-            <li>Se quem paga não é quem dirige, o dono do cartão <b>precisa estar presente na retirada</b>.</li>
-            <li>A caução é uma <b>pré-autorização no cartão</b>, estornada por inteiro depois da devolução e da vistoria.</li>
+            <li>Condutor com <b>21 anos ou mais</b> e <b>CNH há pelo menos 2 anos</b>, válida até a data da devolução.</li>
+            <li><b>Cartão de crédito físico</b> no nome do titular da locação. Carteira digital e cartão virtual não servem para a caução.</li>
+            <li>Se quem paga não é quem dirige, o dono do cartão entra como titular da locação e precisa estar presente na retirada.</li>
+            <li>A caução é uma pré-autorização no cartão, desbloqueada na devolução.</li>
           </ul>
       </div>
     </section>
@@ -344,15 +344,15 @@
       <div class="asa-container">
         <h2 id="regras-titulo">Regras do <em>BEMVINDOASA</em></h2>
         <dl class="site-terms">
-              <div><dt>Desconto</dt><dd>15%. <span class="site-pending">[CONFIRMAR: sobre as diárias, sobre diárias e proteção ou sobre o total]</span></dd></div>
+              <div><dt>Desconto</dt><dd>15% sobre toda a locação.</dd></div>
               <div><dt>Uso</dt><dd>Uma vez, na primeira locação com a Asa. <span class="site-pending">[CONFIRMAR: vinculado ao CPF do condutor, ao do pagador ou ao e-mail?]</span></dd></div>
-              <div><dt>Onde reservar</dt><dd>Pelo site. <span class="site-pending">[CONFIRMAR: vale também no 0800 e no WhatsApp?]</span></dd></div>
+              <div><dt>Onde reservar</dt><dd>Pelo site ou pela central, no 0800 080 0015 (telefone e WhatsApp).</dd></div>
               <div><dt>Validade</dt><dd><span class="site-pending">[CONFIRMAR: validade]</span></dd></div>
               <div><dt>Categorias e praças</dt><dd><span class="site-pending">[CONFIRMAR: todas as categorias, em Recife e Fortaleza?]</span></dd></div>
-              <div><dt>Outras ofertas</dt><dd><span class="site-pending">[CONFIRMAR: acumula com outras ofertas, como a de mais um dia?]</span></dd></div>
+              <div><dt>Outras ofertas</dt><dd>Não soma com o desconto do pagamento antecipado (15% nas diárias): vale o maior.</dd></div>
               <div><dt>Diárias</dt><dd><span class="site-pending">[CONFIRMAR: mínimo ou máximo de diárias]</span></dd></div>
               <div><dt>Disponibilidade</dt><dd>Sujeito à disponibilidade de carros nas datas escolhidas.</dd></div>
-              <div><dt>Cancelamento</dt><dd>Grátis até 24h antes da retirada. <span class="site-pending">[CONFIRMAR: o cupom volta a valer se a reserva for cancelada?]</span></dd></div>
+              <div><dt>Cancelamento</dt><dd>Sem custo na reserva para pagar na retirada; com multa na reserva paga antes. <span class="site-pending">[CONFIRMAR: o cupom volta a valer se a reserva for cancelada?]</span></dd></div>
             </dl>
         <!-- O selo "Regras" da copy saiu: ficaria acima do H2, como sobretítulo. D1 vale para a linha de cancelamento. -->
       </div>
@@ -378,7 +378,7 @@
       </div>
     </section>
 
-    <!-- PROVA · preto · uma vez: as placas 4,7 e 9,4 e um depoimento sem card -->
+    <!-- PROVA · preto · uma vez: as placas 4,7 e 9,3 e um depoimento sem card -->
     <section class="asa-section asa-bg-dense site-proof-1" aria-labelledby="prova-titulo">
       <div class="asa-container">
         <div class="asa-section-head">
@@ -391,7 +391,7 @@
           <div>
             <div class="asa-proof__plates">
               <div class="asa-numberplate asa-numberplate--bare"><span class="asa-numberplate__value">4,7</span><span class="asa-numberplate__source">no Google</span></div>
-              <div class="asa-numberplate asa-numberplate--bare"><span class="asa-numberplate__value">9,4</span><span class="asa-numberplate__source">no Reclame Aqui</span></div>
+              <div class="asa-numberplate asa-numberplate--bare"><span class="asa-numberplate__value">9,3</span><span class="asa-numberplate__source">no Reclame Aqui</span></div>
             </div>
             <p class="site-proof__note">Dados do Google atualizados em <span class="site-pending">[CONFIRMAR: data, puxada da API]</span>.</p>
           </div>
@@ -426,7 +426,7 @@
             </details>
             <details class="asa-disclosure asa-disclosure--faq">
               <summary class="asa-disclosure__trigger">Posso usar o cupom para reservar para outra pessoa?<svg class="asa-icon asa-disclosure__icon--closed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="asa-icon asa-disclosure__icon--open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></summary>
-              <div class="asa-disclosure__body"><span class="site-pending">[CONFIRMAR: o cupom vale para reserva de terceiros?]</span> Em qualquer caso, a reserva precisa ter o nome correto do condutor e do responsável financeiro, e os dois precisam estar no balcão.</div>
+              <div class="asa-disclosure__body"><span class="site-pending">[CONFIRMAR: o cupom vale para reserva de terceiros?]</span> Em qualquer caso, a reserva precisa ter o nome correto de quem dirige e do dono do cartão, e os dois precisam estar no balcão.</div>
             </details>
             <details class="asa-disclosure asa-disclosure--faq">
               <summary class="asa-disclosure__trigger">O cupom não funcionou. O que faço?<svg class="asa-icon asa-disclosure__icon--closed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="asa-icon asa-disclosure__icon--open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></summary>
@@ -445,7 +445,7 @@
       <div class="asa-container asa-closing">
         <div class="asa-closing__copy">
           <h2 id="fim-titulo">Sua primeira locação começa <em>aqui</em></h2>
-          <p class="asa-lead">Com o BEMVINDOASA aplicado, o desconto de 15% já aparece no preço final.</p>
+          <p class="asa-lead">Com o BEMVINDOASA aplicado, o desconto de 15% já aparece no resumo da reserva.</p>
         </div>
         <div class="asa-closing__actions">
           <a class="asa-btn asa-btn--primary" href="#reservar" data-usar-cupom="BEMVINDOASA" data-promo-cta="bemvindoasa">Buscar carros com 15% OFF</a>
@@ -473,7 +473,7 @@
     <div class="asa-footer__inner">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <img src="/assets/img/lockup-branco.png" alt="Asa Rent a Car" width="961" height="371" loading="lazy" decoding="async">
+          <img src="/assets/img/lockup-branco.png" alt="Asa Locadora" width="961" height="371" loading="lazy" decoding="async">
           <p>Alugando mobilidade para quem busca liberdade. Frota nova, atendimento humanizado e diária de 27 horas. Em Recife e Fortaleza desde 2004.</p>
         </div>
         <div class="site-footer__contact">
@@ -535,7 +535,6 @@
           <a class="asa-footer__link" href="/ofertas">Ofertas</a>
           <a class="asa-footer__link" href="/blog">Blog</a>
           <a class="asa-footer__link" href="/contato">Contato</a>
-          <a class="asa-footer__link" href="/relacoes-com-investidores">Relações com investidores</a>
           <a class="asa-footer__link" href="/acessibilidade">Acessibilidade</a>
         </details>
       </div>
@@ -567,7 +566,7 @@
       <div class="asa-footer__bottom">
         <!-- CONFIRMAR: razão social e CNPJ. Há dois valores em conflito; nenhum é publicado até a confirmação. -->
         <ul class="asa-footer__legal">
-          <li>© 2026 Asa Rent a Car</li>
+          <li>© 2026 Asa Locadora</li>
           <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
           <li><a href="/politica-de-termos-e-condicoes">Termos e condições</a></li>
           <!-- "Configurar cookies" entra aqui junto com o banner de cookies (asa-consent). -->

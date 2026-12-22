@@ -25,8 +25,8 @@
     var fim = new Date(ini.getTime() + 3 * F.DIA);
     return {
       localizador: 'REC-7K4P2Q', pagamento: { cartao: 'credito_online', pix: 'pix_online', retirada: 'pagar_retirada' }[tipo] || 'credito_online',
-      busca: 'local=REC&retirada=' + fmt.toLocal(ini) + '&devolucao=' + fmt.toLocal(fim) + '&grupo=B&protecao=terceiros&cadeiras=1&responsavel=1',
-      primeiroNome: 'Ana', email: 'ana@exemplo.com.br', condutor: 'Ana Exemplo da Silva', cpfMeio: '456', adicional: '', responsavel: 'Carlos Exemplo da Silva', ajusteTarifa: 0, exemplo: true
+      busca: 'local=REC&retirada=' + fmt.toLocal(ini) + '&devolucao=' + fmt.toLocal(fim) + '&grupo=B&protecao=basica&cadeiras=1&titular=1',
+      primeiroNome: 'Ana', email: 'ana@exemplo.com.br', condutor: 'Ana Exemplo da Silva', cpfMeio: '456', adicional: '', responsavel: '', titular: 'Carlos Exemplo da Silva', ajusteTarifa: 0, exemplo: true
     };
   }
 
@@ -37,6 +37,7 @@
     var s = F.estado('?' + r.busca);
     if (!s.ok) { $('[data-sem-sessao]').hidden = false; return; }
     if (r.ajusteTarifa) s.grupo.tarifa += r.ajusteTarifa;
+    s.antecipado = F.antecipado(r.pagamento);
     var conta = F.calcular(s);
     $$('[data-reserva]').forEach(function (el) { el.hidden = false; });
     montar(s, conta);
@@ -111,7 +112,6 @@
 
   function montarVoucher(s, conta, status) {
     var c = s.upgrade || s.grupo, L = F.LOCAIS[s.local];
-    var cancel = new Date(s.ini.getTime() - F.DIA);
     var ad = conta.linhas.filter(function (l) { return /Cadeira|Condutor adicional|Responsável/.test(l.rotulo); }).map(function (l) { return l.rotulo.replace(/ \(.*\)$/, ''); });
     var linhas = [
       ['Localizador', r.localizador],
@@ -122,14 +122,15 @@
       ['Condutor', fmt.esc(r.condutor) + ' · CPF ***.' + r.cpfMeio + '.***-**']
     ];
     if (r.adicional) linhas.push(['Condutor adicional', fmt.esc(r.adicional)]);
+    if (r.titular) linhas.push(['Titular da locação', fmt.esc(r.titular) + ' · dono do cartão, precisa estar no balcão']);
     if (r.responsavel) linhas.push(['Responsável financeiro', fmt.esc(r.responsavel) + ' · precisa estar no balcão']);
     linhas.push(['Proteção', s.protecao.nome]);
     linhas.push(['Adicionais', ad.length ? ad.join(', ') : 'Nenhum']);
     linhas.push(['Taxa administrativa (12%)', fmt.real(conta.taxa)]);
-    if (conta.desconto) linhas.push(['Cupom ' + s.codigo, '− ' + fmt.real(conta.desconto)]);
+    if (conta.desconto) linhas.push([conta.descontoRotulo, '− ' + fmt.real(conta.desconto)]);
     $('[data-voucher]').innerHTML = '<dl class="site-voucher__list">' + linhas.map(function (l) { return '<div class="asa-summary__row"><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') +
       '<div class="asa-summary__row asa-summary__row--total"><dt>Preço final</dt><dd><span class="site-voucher__total">' + fmt.real(conta.total) + '</span> <span class="site-voucher__status">' + status + '</span></dd></div>' +
-      '<div class="asa-summary__row"><dt>Cancelamento</dt><dd>Grátis até ' + fmt.data(cancel) + ', ' + fmt.hora(cancel) + ' (24h antes da retirada)</dd></div></dl>';
+      '<div class="asa-summary__row"><dt>Cancelamento</dt><dd>' + (s.antecipado ? 'Multa de 30% com 48 horas ou mais de antecedência, 40% entre 24 e 48 horas e 70% com menos de 24 horas ou se você não comparecer' : 'Sem custo, porque você paga na retirada') + '</dd></div></dl>';
   }
 
   function montar(s, conta) {
@@ -138,12 +139,12 @@
     copiar($('[data-copiar-loc]'), $('[data-localizador]'), $('[data-loc-aviso]'), 'Localizador copiado.');
     $('[data-email]').textContent = r.email;
     $('[data-email-errado]').href = 'https://wa.me/5508000800015?text=' + encodeURIComponent('Olá! Fiz a reserva ' + r.localizador + ' e digitei o e-mail errado.');
-    if (r.responsavel) {
+    $('[data-caucao]').textContent = 'de ' + fmt.real(F.caucao((s.upgrade || s.grupo).g)) + ' (valor de referência do grupo)';
+    if (r.titular || r.responsavel) {
       var av = $('[data-resp-aviso]');
       av.hidden = false;
-      // Quem preencheu e é o responsável financeiro lê "você"; senão, o nome de quem precisa ir junto.
-      av.innerHTML = r.souResponsavel ? '<b>Você é o responsável financeiro: vá ao balcão na retirada, com seu cartão.</b>'
-        : '<b>' + fmt.esc(r.responsavel.split(/\s+/)[0]) + ' precisa ir ao balcão com você.</b>';
+      av.innerHTML = r.titular && !r.exemplo ? '<b>Você é o titular da locação: vá ao balcão na retirada, com documento e seu cartão.</b>'
+        : '<b>' + fmt.esc((r.titular || r.responsavel).split(/\s+/)[0]) + ' precisa ir ao balcão com você.</b>';
     }
     montarVoucher(s, conta, r.pagamento === 'pix_online' && !F.ler('asa-pix-pago-' + r.localizador) ? 'Aguardando o Pix' : STATUS[r.pagamento]);
 
@@ -155,7 +156,7 @@
     var rec = s.local === 'REC';
     $('[data-balcao-titulo]').innerHTML = 'Como achar a Asa no ' + L.nome.replace('Aeroporto', '<em>Aeroporto</em>');
     $('[data-balcao-texto]').innerHTML = rec
-      ? 'O balcão da Asa fica no <b>Portão A5 de Desembarque</b>. Depois de pegar as malas, siga para o Portão A5. Lá você faz o atendimento e pega o carro no pátio dentro do próprio aeroporto. Não precisa pegar van.'
+      ? 'O balcão da Asa fica no <b>Portão A5 de Desembarque</b>. Depois de pegar as malas, siga para o Portão A5. Lá você faz o atendimento e pega o carro no pátio dentro do próprio aeroporto.'
       : 'O balcão da Asa fica na <b>Área de Locadoras do Terminal de Desembarque</b>. Depois de pegar as malas, siga as placas de locadoras. <span class="site-pending">[CONFIRMAR: sinalização exata no terminal]</span>';
     $('[data-balcao-endereco]').textContent = L.endereco;
     $('[data-balcao-maps]').href = L.maps;
@@ -168,7 +169,7 @@
     if (window.ASA_URL) src = window.ASA_URL(src);
     foto.classList.add('site-foto');
     foto.removeAttribute('role');
-    foto.innerHTML = '<img src="' + src + '" alt="' + (rec ? 'Loja da Asa Rent a Car no Portão A5 de desembarque do Aeroporto do Recife' : 'Loja da Asa Rent a Car na Área de Locadoras do Aeroporto de Fortaleza') +
+    foto.innerHTML = '<img src="' + src + '" alt="' + (rec ? 'Loja da Asa Locadora no Portão A5 de desembarque do Aeroporto do Recife' : 'Loja da Asa Locadora na Área de Locadoras do Aeroporto de Fortaleza') +
       '" width="' + (rec ? 1024 : 1086) + '" height="' + (rec ? 1536 : 1448) + '" style="object-position:50% ' + (rec ? '13%' : '20%') + '" loading="lazy" decoding="async">';
 
     // WhatsApp já com o localizador.

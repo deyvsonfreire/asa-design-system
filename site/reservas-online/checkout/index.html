@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dados e pagamento | Reserva Asa Locadora</title>
-  <meta name="description" content="Informe os dados do condutor, escolha como pagar e confirme sua reserva na Asa. Cancelamento grátis até 24h antes da retirada.">
+  <meta name="description" content="Informe os dados do condutor, escolha como pagar e confirme sua reserva na Asa. Pagando na retirada, o cancelamento não tem custo.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://asalocadora.com.br/reservas-online/checkout">
   <link rel="preload" href="/assets/fonts/BROmny-BlackItalic.otf" as="font" type="font/otf" crossorigin>
@@ -66,7 +66,7 @@
   </div>
 
   <header class="asa-navbar site-navbar">
-    <a class="asa-navbar__brand" href="/" aria-label="Asa Rent a Car, página inicial">
+    <a class="asa-navbar__brand" href="/" aria-label="Asa Locadora, página inicial">
       <img src="/assets/img/lockup.png" alt="" width="961" height="371">
     </a>
 
@@ -154,7 +154,7 @@
   <div class="asa-navdrawer" id="menu-celular" data-state="closed">
     <div class="asa-navdrawer__surface" role="dialog" aria-modal="true" aria-label="Menu" inert>
       <div class="asa-navdrawer__header">
-        <img src="/assets/img/lockup.png" alt="Asa Rent a Car" width="961" height="371" style="height:22px;width:auto">
+        <img src="/assets/img/lockup.png" alt="Asa Locadora" width="961" height="371" style="height:22px;width:auto">
         <button class="asa-btn asa-btn--icon asa-btn--outline" type="button" aria-label="Fechar menu" data-drawer-fechar>
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -210,7 +210,7 @@
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <div class="asa-alert__body">
             <span class="asa-alert__title">Rascunho para revisão</span>
-            <span class="asa-alert__text">As formas de pagamento, as parcelas, o Pix, o gateway, o campo do voo e o da 1ª habilitação esperam confirmação e aparecem em laranja. Nada é enviado: o pagamento é simulado e o cartão não é guardado. Abra a partir da etapa 2, ou direto por /reservas-online/checkout?local=REC&retirada=2026-10-10T10:00&devolucao=2026-10-13T10:00&grupo=B&protecao=terceiros. Estados ao enviar: ?estado=recusado, preco, esgotado, erro e expirada. Detalhes em site/PENDENCIAS.md.</span>
+            <span class="asa-alert__text">Os juros do parcelamento, o prazo do Pix, o gateway, o campo do voo e o da 1ª habilitação esperam confirmação e aparecem em laranja. Nada é enviado: o pagamento é simulado e o cartão não é guardado. Abra a partir da etapa 2, ou direto por /reservas-online/checkout?local=REC&retirada=2026-10-10T10:00&devolucao=2026-10-13T10:00&grupo=B&protecao=basica. Estados ao enviar: ?estado=recusado, preco, esgotado, erro e expirada. Detalhes em site/PENDENCIAS.md.</span>
           </div>
         </div>
         <nav aria-label="Etapas da reserva">
@@ -244,7 +244,7 @@
 
             <div class="asa-alert asa-alert--info site-funnel__notice">
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <div class="asa-alert__body"><span class="asa-alert__title">Antes de preencher, confira</span><span class="asa-alert__text">Quem dirige precisa ter 21 anos ou mais e CNH há pelo menos 2 anos. A caução é feita num cartão de crédito físico no nome de quem paga, e essa pessoa precisa estar no balcão na retirada. <a href="/caucao-e-requisitos">Ver requisitos</a></span></div>
+          <div class="asa-alert__body"><span class="asa-alert__title">Antes de preencher, confira</span><span class="asa-alert__text">Quem dirige precisa ter 21 anos ou mais e CNH há pelo menos 2 anos, válida até a devolução. A caução é feita num cartão de crédito físico no nome de quem paga, e essa pessoa precisa estar no balcão na retirada. <a href="/caucao-e-requisitos">Ver requisitos</a></span></div>
         </div>
 
             <form class="site-form site-checkout" id="checkout" novalidate data-checkout>
@@ -262,7 +262,7 @@
                   <fieldset class="site-radios" aria-describedby="dono-erro">
                     <legend class="asa-field__label" id="dono-titulo">De quem é o cartão de crédito da caução?</legend>
                     <label class="asa-choice"><input class="asa-choice__input" type="radio" name="dono" value="condutor"><span class="asa-choice__text"><span class="asa-choice__title">Do condutor.</span><span class="asa-choice__note">Ele paga e leva o cartão dele.</span></span></label>
-                    <label class="asa-choice"><input class="asa-choice__input" type="radio" name="dono" value="meu"><span class="asa-choice__text"><span class="asa-choice__title">Meu.</span><span class="asa-choice__note">Você será o responsável financeiro.</span></span></label>
+                    <label class="asa-choice"><input class="asa-choice__input" type="radio" name="dono" value="meu"><span class="asa-choice__text"><span class="asa-choice__title">Meu.</span><span class="asa-choice__note">Você será o titular da locação.</span></span></label>
                     <p class="asa-field__error" id="dono-erro" hidden><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></p>
                   </fieldset>
                   <div data-meu-alerta hidden>
@@ -270,7 +270,7 @@
                       <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                       <div class="asa-alert__body">
                         <span class="asa-alert__title">Você precisa ir ao balcão na retirada</span>
-                        <span class="asa-alert__text">Com seu cartão de crédito físico. O adicional de responsável financeiro (R$ 14,90 por dia, valor do motor) entra no resumo.</span>
+                        <span class="asa-alert__text">Com documento e seu cartão de crédito físico. Você entra como titular da locação, sem adicional por isso. Quem dirige entra como condutor adicional (R$ 10,90 por dia, mais a taxa), que já aparece no resumo.</span>
                         <span class="site-alert__links"><button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-meu-manter>Entendi, manter</button><button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-meu-mudar>Voltar e mudar</button></span>
                       </div>
                     </div>
@@ -300,7 +300,7 @@
               <div class="asa-field">
                 <label class="asa-field__label" for="co-cnh">Data da 1ª habilitação</label>
                 <input class="asa-input" type="text" id="co-cnh" name="co-cnh" aria-describedby="co-cnh-erro co-cnh-ajuda" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" maxlength="10" data-mascara="data">
-                <p class="asa-field__help" id="co-cnh-ajuda">Está na CNH, no campo "1ª habilitação". Precisa ter 2 anos ou mais. <span class="site-pending">[CONFIRMAR: se o motor coleta este campo]</span></p>
+                <p class="asa-field__help" id="co-cnh-ajuda">Está na CNH, no campo "1ª habilitação". Precisa ter 2 anos ou mais. A CNH precisa estar válida até a data da devolução. <span class="site-pending">[CONFIRMAR: se o motor coleta este campo]</span></p>
                 <p class="asa-field__error" id="co-cnh-erro" hidden><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></p>
               </div>
               </div>
@@ -319,7 +319,7 @@
                 <div class="asa-field">
                   <label class="asa-field__label" for="co-voo">Número do voo de chegada (opcional)</label>
                   <input class="asa-input" type="text" id="co-voo" name="co-voo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" aria-describedby="co-voo-erro co-voo-ajuda">
-                  <p class="asa-field__help" id="co-voo-ajuda">Ajuda a equipe do balcão a saber quando você chega. <span class="site-pending">[CONFIRMAR: se o campo existe e se há tolerância de atraso; sem confirmação, o campo não vai ao ar]</span></p>
+                  <p class="asa-field__help" id="co-voo-ajuda">Com o número do voo, a reserva fica garantida se ele atrasar. <span class="site-pending">[CONFIRMAR com a TI: campo do voo no Sankhya; sem ele, o campo não vai ao ar]</span></p>
                   <p class="asa-field__error" id="co-voo-erro" hidden><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></p>
                 </div>
 
@@ -345,7 +345,7 @@
               <div class="asa-field">
                 <label class="asa-field__label" for="ad-cnh">Data da 1ª habilitação</label>
                 <input class="asa-input" type="text" id="ad-cnh" name="ad-cnh" aria-describedby="ad-cnh-erro ad-cnh-ajuda" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" maxlength="10" data-mascara="data">
-                <p class="asa-field__help" id="ad-cnh-ajuda">Está na CNH, no campo "1ª habilitação". Precisa ter 2 anos ou mais. <span class="site-pending">[CONFIRMAR: se o motor coleta este campo]</span></p>
+                <p class="asa-field__help" id="ad-cnh-ajuda">Está na CNH, no campo "1ª habilitação". Precisa ter 2 anos ou mais. A CNH precisa estar válida até a data da devolução. <span class="site-pending">[CONFIRMAR: se o motor coleta este campo]</span></p>
                 <p class="asa-field__error" id="ad-cnh-erro" hidden><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></p>
               </div>
               </div>
@@ -381,9 +381,9 @@
                 <h2 id="pagar-titulo" class="site-checkout__h">Como você quer <em>pagar</em>?</h2>
                 <div class="asa-alert asa-alert--warn">
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-          <div class="asa-alert__body"><span class="asa-alert__title">Caução: cartão de crédito físico, sempre</span><span class="asa-alert__text">Qualquer que seja a forma de pagamento, na retirada fica uma pré-autorização de <span class="site-pending">[CONFIRMAR: valor da caução]</span> no cartão de crédito físico de quem paga, estornada por inteiro depois da devolução e da vistoria. Carteira digital (Apple Pay, Google Wallet) e cartão virtual não servem.</span></div>
+          <div class="asa-alert__body"><span class="asa-alert__title">Caução: cartão de crédito físico, sempre</span><span class="asa-alert__text">Qualquer que seja a forma de pagamento, na retirada fica uma pré-autorização de <span data-caucao>R$ 800 ou mais, conforme o grupo,</span> no cartão de crédito físico de quem paga, desbloqueada na devolução. Carteira digital (Apple Pay, Google Wallet) e cartão virtual não servem.</span></div>
         </div>
-                <p class="site-checkout__pend"><span class="site-pending">[CONFIRMAR: quais formas o checkout online aceita e se existe "pagar na retirada"]</span></p>
+                <p class="site-funnel__lead">Pagando agora, no cartão ou no Pix, você tem 15% de desconto nas diárias. Ele não soma com o cupom de primeira locação: vale o maior desconto.</p>
                 <div class="site-pays" role="radiogroup" aria-labelledby="pagar-titulo" aria-describedby="pagamento-erro">
                 <div class="site-pay" data-pay="credito_online">
                   <label class="asa-choice asa-choice--card site-pay__choice">
@@ -417,7 +417,7 @@
               <div class="asa-field">
                 <label class="asa-field__label" for="ca-parc">Parcelas</label>
                 <select class="asa-select" id="ca-parc" name="parcelas"><option value="1">À vista</option></select>
-                <p class="asa-field__help"><span class="site-pending">[CONFIRMAR: número de parcelas e juros. Enquanto não houver, só "À vista".]</span></p>
+                <p class="asa-field__help">Em até 6x, com parcela mínima de R$ 100. <span class="site-pending">[CONFIRMAR: se há juros no parcelamento]</span></p>
               </div>
               <!-- Em produção, número, validade e código são os campos hospedados do gateway (PCI): a página da Asa nunca recebe esses dados. -->
                   </div>
@@ -429,7 +429,6 @@
                   </label>
                   <div class="site-pay__body" data-pay-corpo="pix_online" hidden>
               <p>O código Pix aparece na próxima tela, com prazo de <span class="site-pending">[CONFIRMAR: prazo]</span> para pagar. A reserva fica confirmada quando o pagamento cair.</p>
-              <!-- CONFIRMAR: desconto no Pix. Sem confirmação, não citar desconto. -->
                   </div>
                 </div>
                 <div class="site-pay" data-pay="pagar_retirada">
@@ -438,7 +437,7 @@
                     <span class="asa-choice__text"><span class="asa-choice__title">Pagar na retirada</span></span>
                   </label>
                   <div class="site-pay__body" data-pay-corpo="pagar_retirada" hidden>
-              <p>No balcão, você paga com cartão de crédito ou débito, Pix ou dinheiro. A caução continua no cartão de crédito físico.</p>
+              <p>No balcão, você paga com cartão de crédito ou débito, Pix ou dinheiro. O cancelamento não tem custo. A caução continua no cartão de crédito físico.</p>
                   </div>
                 </div>
                 </div>
@@ -452,7 +451,7 @@
                   <p class="asa-field__error" id="aceite-regras-erro" hidden><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></p>
                 </div>
                 <div class="site-consent">
-                  <label class="asa-choice"><input class="asa-choice__input" type="checkbox" name="aceite-requisitos" id="aceite-requisitos" aria-describedby="aceite-requisitos-erro"><span class="asa-choice__text"><span class="asa-choice__title">Confirmo que o condutor tem 21 anos ou mais, CNH há pelo menos 2 anos, e que o cartão de crédito físico de quem paga estará no balcão na retirada.</span></span></label>
+                  <label class="asa-choice"><input class="asa-choice__input" type="checkbox" name="aceite-requisitos" id="aceite-requisitos" aria-describedby="aceite-requisitos-erro"><span class="asa-choice__text"><span class="asa-choice__title">Confirmo que o condutor tem 21 anos ou mais, CNH há pelo menos 2 anos e válida até a devolução, e que o cartão de crédito físico de quem paga estará no balcão na retirada.</span></span></label>
                   <p class="asa-field__error" id="aceite-requisitos-erro" hidden><svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></p>
                 </div>
                 <div class="site-consent">
@@ -467,7 +466,7 @@
         <aside class="site-funnel__aside" aria-label="Resumo da reserva">
           <div class="asa-summary site-sum" id="resumo" data-resumo tabindex="-1" aria-live="polite" aria-atomic="false"></div>
           <div class="site-sum__actions">
-            <button class="asa-btn asa-btn--primary asa-btn--block" type="submit" form="checkout" data-enviar><span class="asa-btn__label" data-enviar-rotulo>Confirmar reserva</span><span class="asa-btn__loader" aria-hidden="true"><span></span><span></span><span></span></span></button><p class="site-sum__small" data-enviando hidden role="status">Não feche esta página.</p><p class="site-sum__small">Cancele grátis até 24h antes da retirada.</p><p class="site-sum__small">Pagamento processado por <span class="site-pending">[CONFIRMAR: nome do gateway e o selo que ele autoriza exibir]</span>. A Asa não guarda o número do seu cartão. <span class="site-pending">[CONFIRMAR com TI]</span></p>
+            <button class="asa-btn asa-btn--primary asa-btn--block" type="submit" form="checkout" data-enviar><span class="asa-btn__label" data-enviar-rotulo>Confirmar reserva</span><span class="asa-btn__loader" aria-hidden="true"><span></span><span></span><span></span></span></button><p class="site-sum__small" data-enviando hidden role="status">Não feche esta página.</p><p class="site-sum__small">Pagamento processado por <span class="site-pending">[CONFIRMAR: nome do gateway e o selo que ele autoriza exibir]</span>. A Asa não guarda o número do seu cartão. <span class="site-pending">[CONFIRMAR com TI]</span></p>
           </div>
         </aside>
         </div>
@@ -487,7 +486,7 @@
     <div class="asa-footer__inner">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <img src="/assets/img/lockup-branco.png" alt="Asa Rent a Car" width="961" height="371" loading="lazy" decoding="async">
+          <img src="/assets/img/lockup-branco.png" alt="Asa Locadora" width="961" height="371" loading="lazy" decoding="async">
           <p>Alugando mobilidade para quem busca liberdade. Frota nova, atendimento humanizado e diária de 27 horas. Em Recife e Fortaleza desde 2004.</p>
         </div>
         <div class="site-footer__contact">
@@ -549,7 +548,6 @@
           <a class="asa-footer__link" href="/ofertas">Ofertas</a>
           <a class="asa-footer__link" href="/blog">Blog</a>
           <a class="asa-footer__link" href="/contato">Contato</a>
-          <a class="asa-footer__link" href="/relacoes-com-investidores">Relações com investidores</a>
           <a class="asa-footer__link" href="/acessibilidade">Acessibilidade</a>
         </details>
       </div>
@@ -581,7 +579,7 @@
       <div class="asa-footer__bottom">
         <!-- CONFIRMAR: razão social e CNPJ. Há dois valores em conflito; nenhum é publicado até a confirmação. -->
         <ul class="asa-footer__legal">
-          <li>© 2026 Asa Rent a Car</li>
+          <li>© 2026 Asa Locadora</li>
           <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
           <li><a href="/politica-de-termos-e-condicoes">Termos e condições</a></li>
           <!-- "Configurar cookies" entra aqui junto com o banner de cookies (asa-consent). -->

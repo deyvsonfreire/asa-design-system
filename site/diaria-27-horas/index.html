@@ -79,7 +79,7 @@
   </div>
 
   <header class="asa-navbar site-navbar">
-    <a class="asa-navbar__brand" href="/" aria-label="Asa Rent a Car, página inicial">
+    <a class="asa-navbar__brand" href="/" aria-label="Asa Locadora, página inicial">
       <img src="/assets/img/lockup.png" alt="" width="961" height="371">
     </a>
 
@@ -167,7 +167,7 @@
   <div class="asa-navdrawer" id="menu-celular" data-state="closed">
     <div class="asa-navdrawer__surface" role="dialog" aria-modal="true" aria-label="Menu" inert>
       <div class="asa-navdrawer__header">
-        <img src="/assets/img/lockup.png" alt="Asa Rent a Car" width="961" height="371" style="height:22px;width:auto">
+        <img src="/assets/img/lockup.png" alt="Asa Locadora" width="961" height="371" style="height:22px;width:auto">
         <button class="asa-btn asa-btn--icon asa-btn--outline" type="button" aria-label="Fechar menu" data-drawer-fechar>
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -226,7 +226,7 @@
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <div class="asa-alert__body">
             <span class="asa-alert__title">Rascunho para revisão</span>
-            <span class="asa-alert__text">Falta confirmar como a tolerância funciona em locações de várias diárias, o que é cobrado depois das 27 horas e de onde parte a contagem. A dica de ajuste de horário na busca supõe a tolerância no fim do contrato. Detalhes em site/PENDENCIAS.md.</span>
+            <span class="asa-alert__text">Falta confirmar como a tolerância funciona em locações de várias diárias, o valor cobrado depois das 27 horas. A dica de ajuste de horário na busca supõe a tolerância no fim do contrato. Detalhes em site/PENDENCIAS.md.</span>
           </div>
         </div>
         <nav aria-label="Trilha">
@@ -307,7 +307,7 @@
             <p>O bate e volta é o caso em que a diária de 27 horas mais ajuda. Quem retira às 9h de segunda e tem voo de volta no começo da tarde de terça consegue devolver ao meio-dia pagando 1 diária. Com uma diária de 24 horas, a devolução teria que ser até as 9h.</p>
             <div class="asa-alert asa-alert--info">
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <div class="asa-alert__body"><span class="asa-alert__title">Locação de mais de um dia</span><span class="asa-alert__text">A tolerância de 3 horas vale no fim do contrato. Exemplo: 3 diárias retiradas na sexta às 10h podem ser devolvidas até segunda às 13h. <span class="site-pending">[CONFIRMAR: se em locações de várias diárias a tolerância é de 3 horas no fim do contrato ou de 3 horas por diária]</span></span></div>
+          <div class="asa-alert__body"><span class="asa-alert__title">Locação de mais de um dia</span><span class="asa-alert__text">A tolerância de 3 horas vale no fim do contrato. Exemplo: 3 diárias retiradas na sexta às 10h podem ser devolvidas até segunda às 13h.</span></div>
         </div>
           </div>
         </div>
@@ -326,8 +326,8 @@
             <dl class="asa-editorial__facts">
               <div><dt>Conte o tempo da devolução</dt><dd>A devolução inclui a vistoria do carro. Deixe essa folga antes do horário recomendado pela companhia aérea para o seu embarque. <span class="site-pending">[CONFIRMAR: tempo médio de devolução medido nos balcões, se for publicar número]</span></dd></div>
               <div><dt>Devolva no balcão do aeroporto</dt><dd>Em Recife, no Portão A5 de Desembarque. Em Fortaleza, na Área de Locadoras do Terminal de Desembarque. Os dois funcionam 24h.</dd></div>
-              <div><dt>Confira o horário da retirada no contrato</dt><dd>A contagem das 27 horas parte dele. <span class="site-pending">[CONFIRMAR: se a contagem parte do horário efetivo da retirada ou do horário reservado]</span></dd></div>
-              <div><dt>Vai passar do limite?</dt><dd>Avise pelo WhatsApp 0800 080 0015. <span class="site-pending">[CONFIRMAR: hora extra ou nova diária depois das 27 horas]</span> <span class="site-pending">Os termos de hoje cobram uma nova diária completa depois dos 180 minutos de cortesia. <span class="site-pending">[CONFIRMAR: regra dos termos publicados hoje no site]</span></span></dd></div>
+              <div><dt>Confira o horário da retirada no contrato</dt><dd>A contagem das 27 horas parte da abertura do contrato, no horário da loja.</dd></div>
+              <div><dt>Vai passar do limite?</dt><dd>Avise pelo WhatsApp 0800 080 0015. Depois das 3 horas de tolerância, é cobrada uma nova diária.</dd></div>
             </dl>
           </div>
         </div>
@@ -354,11 +354,11 @@
             </details>
             <details class="asa-disclosure asa-disclosure--faq" data-faq-id="depois-27h">
               <summary class="asa-disclosure__trigger">O que acontece se eu devolver depois das 27 horas?<svg class="asa-icon asa-disclosure__icon--closed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="asa-icon asa-disclosure__icon--open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></summary>
-              <div class="asa-disclosure__body"><span class="site-pending">[CONFIRMAR: valor da hora extra e a partir de quando vira nova diária]</span> <span class="site-pending">Os termos de hoje cobram uma nova diária completa depois dos 180 minutos de cortesia. <span class="site-pending">[CONFIRMAR: regra dos termos publicados hoje no site]</span></span></div>
+              <div class="asa-disclosure__body">Depois das 3 horas de tolerância, é cobrada uma nova diária.</div>
             </details>
             <details class="asa-disclosure asa-disclosure--faq" data-faq-id="voo-atrasado">
               <summary class="asa-disclosure__trigger">Meu voo atrasou na chegada. A contagem começa quando?<svg class="asa-icon asa-disclosure__icon--closed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="asa-icon asa-disclosure__icon--open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></summary>
-              <div class="asa-disclosure__body"><span class="site-pending">[CONFIRMAR: se as 27 horas contam a partir da retirada efetiva do carro]</span></div>
+              <div class="asa-disclosure__body">A contagem começa na abertura do contrato, no horário da loja.</div>
             </details>
             <details class="asa-disclosure asa-disclosure--faq" data-faq-id="km-livre">
               <summary class="asa-disclosure__trigger">A quilometragem também é livre?<svg class="asa-icon asa-disclosure__icon--closed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="asa-icon asa-disclosure__icon--open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></summary>
@@ -377,7 +377,7 @@
       <div class="asa-container asa-closing">
         <div class="asa-closing__copy">
           <h2 id="fim-titulo">Escolha o horário do seu voo e <em>reserve</em></h2>
-          <p class="asa-lead">O preço final na tela já inclui a proteção básica e a taxa administrativa.</p>
+          <p class="asa-lead">A busca mostra a diária. A Proteção Básica e a taxa de 12% entram no resumo.</p>
         </div>
         <div class="asa-closing__actions">
           <a class="asa-btn asa-btn--primary" href="#reservar">Ver carros disponíveis</a>
@@ -393,7 +393,7 @@
     <div class="asa-footer__inner">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <img src="/assets/img/lockup-branco.png" alt="Asa Rent a Car" width="961" height="371" loading="lazy" decoding="async">
+          <img src="/assets/img/lockup-branco.png" alt="Asa Locadora" width="961" height="371" loading="lazy" decoding="async">
           <p>Alugando mobilidade para quem busca liberdade. Frota nova, atendimento humanizado e diária de 27 horas. Em Recife e Fortaleza desde 2004.</p>
         </div>
         <div class="site-footer__contact">
@@ -455,7 +455,6 @@
           <a class="asa-footer__link" href="/ofertas">Ofertas</a>
           <a class="asa-footer__link" href="/blog">Blog</a>
           <a class="asa-footer__link" href="/contato">Contato</a>
-          <a class="asa-footer__link" href="/relacoes-com-investidores">Relações com investidores</a>
           <a class="asa-footer__link" href="/acessibilidade">Acessibilidade</a>
         </details>
       </div>
@@ -487,7 +486,7 @@
       <div class="asa-footer__bottom">
         <!-- CONFIRMAR: razão social e CNPJ. Há dois valores em conflito; nenhum é publicado até a confirmação. -->
         <ul class="asa-footer__legal">
-          <li>© 2026 Asa Rent a Car</li>
+          <li>© 2026 Asa Locadora</li>
           <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
           <li><a href="/politica-de-termos-e-condicoes">Termos e condições</a></li>
           <!-- "Configurar cookies" entra aqui junto com o banner de cookies (asa-consent). -->

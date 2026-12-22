@@ -118,7 +118,7 @@
   </div>
 
   <header class="asa-navbar site-navbar">
-    <a class="asa-navbar__brand" href="/" aria-label="Asa Rent a Car, página inicial">
+    <a class="asa-navbar__brand" href="/" aria-label="Asa Locadora, página inicial">
       <img src="/assets/img/lockup.png" alt="" width="961" height="371">
     </a>
 
@@ -206,7 +206,7 @@
   <div class="asa-navdrawer" id="menu-celular" data-state="closed">
     <div class="asa-navdrawer__surface" role="dialog" aria-modal="true" aria-label="Menu" inert>
       <div class="asa-navdrawer__header">
-        <img src="/assets/img/lockup.png" alt="Asa Rent a Car" width="961" height="371" style="height:22px;width:auto">
+        <img src="/assets/img/lockup.png" alt="Asa Locadora" width="961" height="371" style="height:22px;width:auto">
         <button class="asa-btn asa-btn--icon asa-btn--outline" type="button" aria-label="Fechar menu" data-drawer-fechar>
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -266,7 +266,7 @@
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <div class="asa-alert__body">
             <span class="asa-alert__title">Rascunho para revisão</span>
-            <span class="asa-alert__text">Onde a foto aparece como briefing, falta a foto própria; o depoimento espera autorização e o tamanho de mala de referência espera confirmação. Preços de exemplo do protótipo: ao mudar as datas na busca, a tabela mostra o preço final de cada grupo no período (?estado=carregando, erro e esgotado mostram os outros estados). Detalhes em site/PENDENCIAS.md.</span>
+            <span class="asa-alert__text">Onde a foto aparece como briefing, falta a foto própria; o depoimento espera autorização e o tamanho de mala de referência espera confirmação. Preços de exemplo do protótipo: ao mudar as datas na busca, a tabela mostra a diária de cada grupo (?estado=carregando, erro e esgotado mostram os outros estados). Detalhes em site/PENDENCIAS.md.</span>
           </div>
         </div>
         <nav aria-label="Trilha">
@@ -280,9 +280,9 @@
           <p class="asa-lead">Do Fiat Mobi à S10 4x4, todos com ar-condicionado e quilometragem livre. Você retira no balcão 24h dentro do aeroporto e devolve até 3 horas depois do horário da retirada, sem pagar outra diária.</p>
           <p class="site-hero__proof">
             <span class="asa-rating"><span class="asa-rating__value">4,7</span><span class="asa-rating__source">no Google</span></span>
-            <span class="asa-rating"><span class="asa-rating__value">9,4</span><span class="asa-rating__source">no Reclame Aqui</span></span><span class="site-hero__since">Na estrada desde 2004</span>
+            <span class="asa-rating"><span class="asa-rating__value">9,3</span><span class="asa-rating__source">no Reclame Aqui</span></span><span class="site-hero__since">Na estrada desde 2004</span>
           </p>
-          <!-- D4: a copy pede "{nota_google} no Google · {total_avaliacoes} avaliações"; as notas seguem o par 4,7 e 9,4 até a decisão. -->
+          <!-- D4: a copy pede "{nota_google} no Google · {total_avaliacoes} avaliações"; as notas seguem o par 4,7 e 9,3 até a decisão. -->
         </div>
         <div class="asa-hero__search">
           <form class="asa-search site-booking" action="/reservas-online" method="get" data-booking data-categoria="frota" data-origem="frota_hub" id="reservar" aria-label="Buscar carros disponíveis">
@@ -329,7 +329,7 @@
         <div class="asa-section-head">
           <div class="asa-section-head__copy">
             <h2 id="usos-titulo">Qual carro combina com a sua <em>viagem</em>?</h2>
-            <p class="asa-lead">Seis atalhos. Cada um abre a página da categoria com os grupos, as medidas e o preço final.</p>
+            <p class="asa-lead">Seis atalhos. Cada um abre a página da categoria com os grupos, as medidas e a diária.</p>
           </div>
         </div>
         <ul class="site-vehicles site-vehicles--usos">
@@ -408,7 +408,7 @@
         <div class="asa-section-head">
           <div class="asa-section-head__copy">
             <h2 id="tabela-titulo">Os 15 grupos da frota lado a <em>lado</em></h2>
-            <p class="asa-lead">Filtre por câmbio, lugares, malas, tipo ou tração. O preço final de cada grupo aparece quando você informa as datas na busca.</p>
+            <p class="asa-lead">Filtre por câmbio, lugares, malas, tipo ou tração. A diária de cada grupo aparece quando você informa as datas na busca.</p>
           </div>
         </div>
         <div class="site-ffilters" data-frota-filtros>
@@ -438,7 +438,7 @@
           <button class="asa-btn asa-btn--link asa-btn--sm" type="button" data-limpar hidden>Limpar filtros</button>
         </div>
         <p class="site-fleet-status" data-preco-status role="status" aria-live="polite"></p>
-        <div class="site-fleet-alert" data-frota-alerta data-msg-carregando="Buscando o preço final para as suas datas…" data-msg-esgotado="Os 15 grupos estão esgotados nessas datas. Tente outras datas ou fale com a gente no WhatsApp 0800 080 0015." data-esgotado-href="#reservar" data-esgotado-texto="Mudar datas"></div>
+        <div class="site-fleet-alert" data-frota-alerta data-msg-carregando="Buscando o preço para as suas datas…" data-msg-esgotado="Os 15 grupos estão esgotados nessas datas. Tente outras datas ou fale com a gente no WhatsApp 0800 080 0015." data-esgotado-href="#reservar" data-esgotado-texto="Mudar datas"></div>
         <div class="site-fleet-wrap">
           <table class="site-fleet" data-lista-frota>
             <caption class="site-sr">Os 15 grupos da frota Asa, com modelo de referência, tipo, câmbio, lugares, portas, malas e categoria</caption>
@@ -452,7 +452,7 @@
                 <th scope="col">Portas</th>
                 <th scope="col">Malas</th>
                 <th scope="col">Categoria</th>
-                <th scope="col">Preço final</th>
+                <th scope="col">Diária</th>
               </tr>
             </thead>
             <tbody>
@@ -465,7 +465,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">1–2<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/hatch-economico">Hatch econômico</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="A" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="A" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo A</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="A" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="A" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo A</span></a></td>
               </tr>
               <tr id="grupo-b" data-grupo-linha="B" data-cambio="manual" data-lugares="5" data-malas="2-3" data-tipo="hatch" data-tracao="">
                 <th scope="row" class="site-fleet__g">B</th>
@@ -476,7 +476,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/hatch-economico">Hatch econômico</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="B" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="B" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo B</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="B" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="B" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo B</span></a></td>
               </tr>
               <tr id="grupo-b-mais" data-grupo-linha="B+" data-cambio="manual" data-lugares="5" data-malas="2-3" data-tipo="hatch" data-tracao="">
                 <th scope="row" class="site-fleet__g">B+</th>
@@ -487,7 +487,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/hatch-economico">Hatch econômico</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="B+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="B+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo B+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="B+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="B+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo B+</span></a></td>
               </tr>
               <tr id="grupo-c-mais" data-grupo-linha="C+" data-cambio="manual" data-lugares="5" data-malas="2-3" data-tipo="seda" data-tracao="">
                 <th scope="row" class="site-fleet__g">C+</th>
@@ -498,7 +498,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/sedan">Sedã</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="C+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="C+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo C+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="C+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="C+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo C+</span></a></td>
               </tr>
               <tr id="grupo-d" data-grupo-linha="D" data-cambio="automatico" data-lugares="5" data-malas="1-2" data-tipo="hatch" data-tracao="">
                 <th scope="row" class="site-fleet__g">D</th>
@@ -509,7 +509,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">1–2<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="D" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="D" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo D</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="D" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="D" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo D</span></a></td>
               </tr>
               <tr id="grupo-d-mais" data-grupo-linha="D+" data-cambio="automatico" data-lugares="5" data-malas="2-3" data-tipo="hatch" data-tracao="">
                 <th scope="row" class="site-fleet__g">D+</th>
@@ -520,7 +520,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="D+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="D+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo D+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="D+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="D+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo D+</span></a></td>
               </tr>
               <tr id="grupo-e-mais" data-grupo-linha="E+" data-cambio="automatico" data-lugares="5" data-malas="2-3" data-tipo="seda" data-tracao="">
                 <th scope="row" class="site-fleet__g">E+</th>
@@ -531,7 +531,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/sedan">Sedã</a> · <a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="E+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="E+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo E+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="E+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="E+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo E+</span></a></td>
               </tr>
               <tr id="grupo-f-mais" data-grupo-linha="F+" data-cambio="automatico" data-lugares="7" data-malas="3-4" data-tipo="7-lugares" data-tracao="">
                 <th scope="row" class="site-fleet__g">F+</th>
@@ -542,7 +542,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">3–4<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/7-lugares">7 lugares</a> · <a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="F+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="F+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo F+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="F+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="F+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo F+</span></a></td>
               </tr>
               <tr id="grupo-g-mais" data-grupo-linha="G+" data-cambio="automatico" data-lugares="5" data-malas="2-3" data-tipo="suv" data-tracao="">
                 <th scope="row" class="site-fleet__g">G+</th>
@@ -553,7 +553,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/suv">SUV</a> · <a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="G+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="G+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo G+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="G+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="G+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo G+</span></a></td>
               </tr>
               <tr id="grupo-h" data-grupo-linha="H" data-cambio="manual" data-lugares="2" data-malas="3-4" data-tipo="picape" data-tracao="">
                 <th scope="row" class="site-fleet__g">H</th>
@@ -564,7 +564,7 @@
                 <td data-label="Portas">2<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">3–4<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/picape">Picape</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="H" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="H" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo H</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="H" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="H" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo H</span></a></td>
               </tr>
               <tr id="grupo-i-mais" data-grupo-linha="I+" data-cambio="automatico" data-lugares="7" data-malas="2-3" data-tipo="suv" data-tracao="">
                 <th scope="row" class="site-fleet__g">I+</th>
@@ -575,7 +575,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/suv">SUV</a> · <a href="/frota/7-lugares">7 lugares</a> · <a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="I+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="I+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo I+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="I+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="I+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo I+</span></a></td>
               </tr>
               <tr id="grupo-j-mais" data-grupo-linha="J+" data-cambio="automatico" data-lugares="5" data-malas="2-3" data-tipo="suv" data-tracao="">
                 <th scope="row" class="site-fleet__g">J+</th>
@@ -586,7 +586,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/suv">SUV</a> · <a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="J+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="J+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo J+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="J+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="J+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo J+</span></a></td>
               </tr>
               <tr id="grupo-n-mais" data-grupo-linha="N+" data-cambio="automatico" data-lugares="5" data-malas="2-3" data-tipo="seda" data-tracao="">
                 <th scope="row" class="site-fleet__g">N+</th>
@@ -597,7 +597,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">2–3<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/sedan">Sedã</a> · <a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="N+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="N+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo N+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="N+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="N+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo N+</span></a></td>
               </tr>
               <tr id="grupo-o-mais" data-grupo-linha="O+" data-cambio="automatico" data-lugares="5" data-malas="3-4" data-tipo="picape" data-tracao="4x4">
                 <th scope="row" class="site-fleet__g">O+</th>
@@ -608,7 +608,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">3–4<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/picape">Picape</a> · <a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="O+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="O+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo O+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="O+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="O+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo O+</span></a></td>
               </tr>
               <tr id="grupo-p-mais" data-grupo-linha="P+" data-cambio="automatico" data-lugares="5" data-malas="3-4" data-tipo="picape" data-tracao="4x4">
                 <th scope="row" class="site-fleet__g">P+</th>
@@ -619,7 +619,7 @@
                 <td data-label="Portas">4<span class="site-fleet__unit"> portas</span></td>
                 <td data-label="Malas">3–4<span class="site-fleet__unit"> malas</span></td>
                 <td class="site-fleet__cats" data-label="Categoria"><a href="/frota/picape">Picape</a> · <a href="/frota/automatico">Automático</a></td>
-                <td class="site-fleet__price" data-label="Preço final"><span class="site-fleet__value" data-preco="P+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="P+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo P+</span></a></td>
+                <td class="site-fleet__price" data-label="Diária"><span class="site-fleet__value" data-preco="P+" data-preco-modo="tabela"></span><a class="asa-btn asa-btn--link asa-btn--sm" href="#reservar" data-reservar-grupo="P+" data-rotulo-sem-datas="Ver preço" data-rotulo-com-datas="Reservar">Ver preço<span class="site-sr"> do grupo P+</span></a></td>
               </tr>
             </tbody>
           </table>
@@ -666,8 +666,8 @@
             <p>Vale em todas as categorias, da cidade à estrada.</p>
           </li>
           <li>
-            <h3>Preço final na tela</h3>
-            <p>O valor exibido já soma a proteção básica e a taxa administrativa. A diária aparece logo abaixo, em segundo plano.</p>
+            <h3>Total no resumo</h3>
+            <p>O card mostra a diária do grupo. No resumo, antes de confirmar, você vê o total com a Proteção Básica e a taxa de 12%.</p>
             <a href="/protecoes-e-taxas">Ver proteções e taxas</a>
           </li>
         </ul>
@@ -681,21 +681,21 @@
             <h2 id="levar-titulo">O que levar para retirar o <em>carro</em></h2>
             <div class="asa-alert asa-alert--warn">
           <svg class="asa-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-          <div class="asa-alert__body"><span class="asa-alert__title">Leve o cartão de crédito físico</span><span class="asa-alert__text">A caução é uma pré-autorização no cartão de crédito físico do condutor ou do responsável financeiro. Carteira digital e cartão virtual não servem.</span></div>
+          <div class="asa-alert__body"><span class="asa-alert__title">Leve o cartão de crédito físico</span><span class="asa-alert__text">A caução é uma pré-autorização no cartão de crédito físico do titular da locação. Carteira digital e cartão virtual não servem.</span></div>
         </div>
             <a href="/caucao-e-requisitos">Ver requisitos e caução</a>
           </div>
           <ul class="site-checklist">
-            <li><b>CNH de quem vai dirigir</b>, emitida há pelo menos 2 anos.</li>
+            <li><b>CNH de quem vai dirigir</b>, emitida há pelo menos 2 anos e válida até a devolução.</li>
             <li>Idade mínima de <b>21 anos</b>.</li>
-            <li><b>Cartão de crédito físico</b> no nome de quem dirige ou do responsável financeiro da reserva, para a pré-autorização (caução).</li>
-            <li>Se o cartão for de outra pessoa, <b>ela precisa estar no balcão</b> na hora da retirada.</li>
+            <li><b>Cartão de crédito físico</b> no nome do titular da locação, para a pré-autorização (caução).</li>
+            <li>Se o cartão for de outra pessoa, ela entra como titular da locação e <b>precisa estar no balcão</b> na hora da retirada.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- BALCÕES E PROVA · preto, uma vez · as duas praças em foto com o botão que preenche a busca, as placas 4,7 e 9,4 e o depoimento.
+    <!-- BALCÕES E PROVA · preto, uma vez · as duas praças em foto com o botão que preenche a busca, as placas 4,7 e 9,3 e o depoimento.
          A copy separava "Onde você retira" e "Quem já alugou" em duas faixas; aqui viram uma, a faixa preta da prova, como na home. -->
     <section class="asa-section asa-bg-dense" id="aeroportos" aria-labelledby="pracas-titulo">
       <div class="asa-container asa-proof">
@@ -704,9 +704,9 @@
         </div>
         <div class="asa-proof__places">
             <article class="asa-card-place">
-              <div class="asa-card-place__media"><div class="site-foto asa-photo" data-foto="B01"><img src="/site/img/lojas/loja-asa-aeroporto-recife.webp" alt="Loja da Asa Rent a Car no Aeroporto do Recife, com o letreiro iluminado, totens de autoatendimento, sofá amarelo e uma tela com a foto do Recife" width="1024" height="1536" loading="lazy" style="object-position:50% 13%" decoding="async"><!-- foto B01: Imagem do retrofit da loja de Recife, enviada pela Asa (Imagem da própria Asa). Briefing original: [ foto · balcão da Asa no Portão A5 do Aeroporto do Recife, com a sinalização visível ] --></div><span class="asa-card-place__chip">Recife</span></div>
+              <div class="asa-card-place__media"><div class="site-foto asa-photo" data-foto="B01"><img src="/site/img/lojas/loja-asa-aeroporto-recife.webp" alt="Loja da Asa Locadora no Aeroporto do Recife, com o letreiro iluminado, totens de autoatendimento, sofá amarelo e uma tela com a foto do Recife" width="1024" height="1536" loading="lazy" style="object-position:50% 13%" decoding="async"><!-- foto B01: Imagem do retrofit da loja de Recife, enviada pela Asa (Imagem da própria Asa). Briefing original: [ foto · balcão da Asa no Portão A5 do Aeroporto do Recife, com a sinalização visível ] --></div><span class="asa-card-place__chip">Recife</span></div>
               <h3 class="asa-card-place__title">Aeroporto do Recife (REC)</h3>
-              <p class="asa-card-place__text">Portão A5 de Desembarque do Aeroporto Internacional do Recife/Guararapes. O carro sai do pátio dentro do próprio aeroporto, sem van.</p>
+              <p class="asa-card-place__text">Portão A5 de Desembarque do Aeroporto Internacional do Recife/Guararapes. O carro sai do pátio dentro do próprio aeroporto.</p>
               <p class="asa-card-place__text">24 horas, todos os dias.</p>
               <div class="site-place__actions">
                 <button class="asa-btn asa-btn--outline site-btn--on-dark" type="button" data-local-busca="REC" data-conteudo="praca" data-item="recife">Reservar no Aeroporto do Recife</button>
@@ -714,7 +714,7 @@
               </div>
             </article>
             <article class="asa-card-place">
-              <div class="asa-card-place__media"><div class="site-foto asa-photo" data-foto="B03"><img src="/site/img/lojas/loja-asa-aeroporto-fortaleza.webp" alt="Loja da Asa Rent a Car no Aeroporto de Fortaleza, com o letreiro iluminado, totens de autoatendimento, sofá amarelo e uma tela com a foto de Fortaleza" width="1086" height="1448" loading="lazy" style="object-position:50% 20%" decoding="async"><!-- foto B03: Imagem do retrofit da loja de Fortaleza, enviada pela Asa (Imagem da própria Asa). Briefing original: [ foto · balcão da Asa na Área de Locadoras do Aeroporto de Fortaleza, com a sinalização visível ] --></div><span class="asa-card-place__chip">Fortaleza</span></div>
+              <div class="asa-card-place__media"><div class="site-foto asa-photo" data-foto="B03"><img src="/site/img/lojas/loja-asa-aeroporto-fortaleza.webp" alt="Loja da Asa Locadora no Aeroporto de Fortaleza, com o letreiro iluminado, totens de autoatendimento, sofá amarelo e uma tela com a foto de Fortaleza" width="1086" height="1448" loading="lazy" style="object-position:50% 20%" decoding="async"><!-- foto B03: Imagem do retrofit da loja de Fortaleza, enviada pela Asa (Imagem da própria Asa). Briefing original: [ foto · balcão da Asa na Área de Locadoras do Aeroporto de Fortaleza, com a sinalização visível ] --></div><span class="asa-card-place__chip">Fortaleza</span></div>
               <h3 class="asa-card-place__title">Aeroporto de Fortaleza (FOR)</h3>
               <p class="asa-card-place__text">Área de Locadoras do Terminal de Desembarque do Aeroporto Internacional Pinto Martins.</p>
               <p class="asa-card-place__text">24 horas, todos os dias.</p>
@@ -728,9 +728,9 @@
           <div>
             <div class="asa-proof__plates">
               <div class="asa-numberplate asa-numberplate--bare"><span class="asa-numberplate__value">4,7</span><span class="asa-numberplate__source">no Google</span></div>
-              <div class="asa-numberplate asa-numberplate--bare"><span class="asa-numberplate__value">9,4</span><span class="asa-numberplate__source">no Reclame Aqui</span></div>
+              <div class="asa-numberplate asa-numberplate--bare"><span class="asa-numberplate__value">9,3</span><span class="asa-numberplate__source">no Reclame Aqui</span></div>
             </div>
-            <!-- D4: a copy pede "{nota_google} no Google, com {total_avaliacoes} avaliações nos dois aeroportos"; segue o par 4,7 e 9,4. -->
+            <!-- D4: a copy pede "{nota_google} no Google, com {total_avaliacoes} avaliações nos dois aeroportos"; segue o par 4,7 e 9,3. -->
           </div>
           <div>
             <h3 class="site-sr">O que dizem os clientes da Asa no Google</h3>
@@ -776,7 +776,7 @@
             </details>
             <details class="asa-disclosure asa-disclosure--faq" data-faq-id="automatico-barato">
               <summary class="asa-disclosure__trigger">Qual o carro automático mais em conta?<svg class="asa-icon asa-disclosure__icon--closed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="asa-icon asa-disclosure__icon--open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></summary>
-              <div class="asa-disclosure__body">O grupo D (Citroën C3 1.6) abre a lista dos automáticos. Informe as datas para ver o preço final de cada grupo, porque o valor muda com o período. <span class="site-pending">[CONFIRMAR: se o D é de fato o automático de menor tarifa]</span> <a href="/frota/automatico">Ver carros automáticos</a></div>
+              <div class="asa-disclosure__body">O grupo D (Citroën C3 1.6) abre a lista dos automáticos. Informe as datas para ver a diária de cada grupo, porque o valor muda com o período. <span class="site-pending">[CONFIRMAR: se o D é de fato o automático de menor tarifa]</span> <a href="/frota/automatico">Ver carros automáticos</a></div>
             </details>
             <details class="asa-disclosure asa-disclosure--faq" data-faq-id="manuais">
               <summary class="asa-disclosure__trigger">Quais carros têm câmbio manual?<svg class="asa-icon asa-disclosure__icon--closed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="asa-icon asa-disclosure__icon--open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></summary>
@@ -788,7 +788,7 @@
             </details>
             <details class="asa-disclosure asa-disclosure--faq" data-faq-id="trocar">
               <summary class="asa-disclosure__trigger">Posso trocar de categoria depois de reservar?<svg class="asa-icon asa-disclosure__icon--closed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="asa-icon asa-disclosure__icon--open" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></summary>
-              <div class="asa-disclosure__body">Durante a reserva, o site pode oferecer um upgrade de categoria por um valor a mais na diária. Depois de concluída: <span class="site-pending">[CONFIRMAR: regra de troca de grupo e canal]</span>. O cancelamento é grátis até 24 horas antes da retirada.</div>
+              <div class="asa-disclosure__body">Durante a reserva, o site pode oferecer um upgrade de categoria por um valor a mais na diária. Depois de concluída: <span class="site-pending">[CONFIRMAR: regra de troca de grupo e canal]</span>. Na reserva para pagar na retirada, o cancelamento não tem custo.</div>
             </details>
           </div>
         </div>
@@ -799,8 +799,8 @@
     <section class="asa-section asa-section--short asa-bg-surface" aria-labelledby="fim-titulo" data-fim>
       <div class="asa-container asa-closing">
         <div class="asa-closing__copy">
-          <h2 id="fim-titulo">Escolheu o grupo? Veja o preço final para as suas <em>datas</em></h2>
-          <p class="asa-lead">Você vê o total com proteção básica e taxa antes de confirmar. Cancelamento grátis até 24 horas antes da retirada.</p>
+          <h2 id="fim-titulo">Escolheu o grupo? Veja o preço para as suas datas</h2>
+          <p class="asa-lead">Você vê o total com a Proteção Básica e a taxa de 12% antes de confirmar. Na reserva para pagar na retirada, o cancelamento não tem custo.</p>
         </div>
         <div class="asa-closing__actions">
           <a class="asa-btn asa-btn--primary" href="#reservar" data-ir-busca data-cta-categoria="frota" data-placement="fechamento">Ver carros disponíveis</a>
@@ -815,7 +815,7 @@
     <div class="asa-footer__inner">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <img src="/assets/img/lockup-branco.png" alt="Asa Rent a Car" width="961" height="371" loading="lazy" decoding="async">
+          <img src="/assets/img/lockup-branco.png" alt="Asa Locadora" width="961" height="371" loading="lazy" decoding="async">
           <p>Alugando mobilidade para quem busca liberdade. Frota nova, atendimento humanizado e diária de 27 horas. Em Recife e Fortaleza desde 2004.</p>
         </div>
         <div class="site-footer__contact">
@@ -877,7 +877,6 @@
           <a class="asa-footer__link" href="/ofertas">Ofertas</a>
           <a class="asa-footer__link" href="/blog">Blog</a>
           <a class="asa-footer__link" href="/contato">Contato</a>
-          <a class="asa-footer__link" href="/relacoes-com-investidores">Relações com investidores</a>
           <a class="asa-footer__link" href="/acessibilidade">Acessibilidade</a>
         </details>
       </div>
@@ -909,7 +908,7 @@
       <div class="asa-footer__bottom">
         <!-- CONFIRMAR: razão social e CNPJ. Há dois valores em conflito; nenhum é publicado até a confirmação. -->
         <ul class="asa-footer__legal">
-          <li>© 2026 Asa Rent a Car</li>
+          <li>© 2026 Asa Locadora</li>
           <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
           <li><a href="/politica-de-termos-e-condicoes">Termos e condições</a></li>
           <!-- "Configurar cookies" entra aqui junto com o banner de cookies (asa-consent). -->

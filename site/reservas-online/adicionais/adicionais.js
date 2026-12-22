@@ -101,7 +101,7 @@
     });
   }
 
-  /* ---------- Proteção: a Básica + Terceiros vem marcada (Q23) ----------
+  /* ---------- Proteção: a Básica vem marcada (RN07) ----------
      Cada card mostra só o valor por dia e o argumento; o total fica no resumo. */
   if (!s.protecao) s.protecao = F.PROTECOES.filter(function (p) { return p.id === F.PROTECAO_PADRAO; })[0];
   function protecoes() {
