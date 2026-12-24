@@ -7,7 +7,8 @@ sem redirecionar. Diferenças em relação ao site:
 
   - faixa no topo: versão de validação, sem reserva nem pagamento de verdade;
   - fora do Google: X-Robots-Tag, meta robots e robots.txt;
-  - ficam de fora os documentos de trabalho (.md, .csv, .json) e os parciais.
+  - ficam de fora os documentos de trabalho (.md, .csv, .json), os parciais e
+    a página de Relações com Investidores (decisão G17).
 
 Uso:
     python3 scripts/montar_validacao.py /destino/fora/do/repositorio
@@ -19,6 +20,7 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(RAIZ, "site")
+FORA = {"_parciais", "relacoes-com-investidores"}   # investidores: não publicar (G17)
 PUBLICA = (".css", ".js", ".webp", ".png", ".jpg", ".svg", ".otf", ".woff2")
 FAIXA = ('<div role="note" style="background:#141517;color:#fff;border-bottom:1px solid #fff;padding:8px 16px;text-align:center;font-size:14px;line-height:20px">'
          "<b>Versão de validação interna.</b> Reservas, pagamentos e candidaturas não são enviados. Não digite dados reais de cartão ou documento.</div>")
@@ -32,7 +34,7 @@ def main():
         sys.exit("O destino já existe: " + destino)
     n = 0
     for base, dirs, files in os.walk(SITE):
-        dirs[:] = [d for d in dirs if d != "_parciais"]
+        dirs[:] = [d for d in dirs if d not in FORA]
         rel = os.path.relpath(base, SITE).replace(os.sep, "/")
         rel = "" if rel == "." else rel
         for f in files:
