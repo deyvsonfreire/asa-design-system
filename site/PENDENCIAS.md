@@ -313,6 +313,21 @@ Também entraram em laranja: os documentos originais (CNH, RG e CPF) em Caução
 
 Razão social e CNPJ (D2), notas (D4), as decisões de marketing e comercial (D5 a D11), contatos e governança (E2 a E9), falta de carro do grupo (R8), ofertas e cupom (F1 a F5), número da assistência e fraudes (S2 a S9), terceirização (B2 a B4), vitrine e upgrade (seção 3e, F6, F8, F10), confirmação e Minha reserva (F13, F14, M1 a M3, M5), pré-cadastro (K1, K3), frota (V1 a V5, V7, V8, V10, V11), praças e destinos (P1, P4 a P6, G1 a G5, L1), cotação do mensal (MS3), imagens (seção 5) e técnico (seção 6). Também não dizem nada sobre pedágio, Pix, parcelamento ou o seguro do cartão de crédito.
 
+## 3l. Trabalhe conosco
+
+Protótipo de 24/12/2026, com 21 vagas fictícias, uma por caso (`vagas.json`, campo `caso`). Respostas do RH no mesmo dia: 4 etapas mais teste, banco de talentos por 12 meses, salário, benefícios e currículo obrigatório definidos por vaga, sem prazo de resposta prometido. O sistema do RH é outro projeto (`site/trabalhe-conosco/CONTRATO-SISTEMA.md`).
+
+| # | O que falta | Quem |
+|---|---|---|
+| V1 | ~~E-mail do RH para dúvidas de candidatos~~ Respondido em 24/12/2026: trabalheconosco@asalocadora.com.br | RH |
+| V2 | Vagas reais, com salário (valor, faixa ou não mostrar), benefícios e prazo | RH |
+| V3 | ~~Confirmar a frase "A Asa não cobra para participar da seleção"~~ Confirmado em 24/12/2026: nunca cobra | RH |
+| V4 | ~~Em que etapa o RH pede o laudo na vaga reservada para PCD~~ Respondido em 24/12/2026: depois da conversa com o RH | RH |
+| V5 | Prazo de guarda de quem se candidata a uma vaga e não é escolhido; texto da autorização de 12 meses; dados de menor de 18 anos e do responsável | Jurídico |
+| V6 | Incluir candidatos na Política de Privacidade (o formulário aponta para ela) | Jurídico |
+| V7 | Endereço que recebe a candidatura (`data-endpoint`) | Projeto do sistema de RH |
+| V8 | **Site no ar:** o link "Trabalhe conosco" leva à página da Sólides, com erro 404 em 24/12/2026, e o contrato acabou. Tirar o link já | Marketing |
+
 ## 4. Privacidade: dados que só a empresa sabe
 
 Todos estão marcados na página. O jurídico revisa o texto inteiro (J7).

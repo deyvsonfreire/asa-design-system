@@ -55,6 +55,7 @@ site/
 ├── briefing-fotos.csv    a mesma lista em planilha, com colunas de responsável, status e arquivo entregue
 ├── quem-somos/          marca: hero com foto, equipe, avaliações, missão (rascunho)
 ├── contato/             canais, atalhos, lojas com o NAP do Google e o formulário (rascunho)
+├── trabalhe-conosco/    vagas, página de cada vaga e banco de talentos; gerado por scripts/gerar_vagas.py (rascunho)
 ├── empresas/           B2B: casos, terceirização, setor público, formulário de proposta (empresas.js), prova (rascunho)
 ├── duvidas/            os sete temas numa faixa, com busca ao digitar (duvidas.js) e FAQPage só das respostas completas (rascunho)
 ├── diaria-27-horas/    a regra, a busca com a dica de horário-limite, exemplos com voo (rascunho)

@@ -2670,3 +2670,40 @@ body[data-page-type="lojas"] [hidden], body[data-page-type="aluguel-mensal"] [hi
    registrada ao "trio ícone + título + texto: nunca" de 05 Ícones. Feather
    1,5px, preto, 24px; relógio, desfazer e alfinete de mapa. */
 .site-fact__icon { display: block; width: 24px; height: 24px; margin-bottom: var(--asa-space-3); color: var(--asa-ink); }
+
+/* --------------------------------------------------------------------------
+   TRABALHE CONOSCO
+   Vagas em lista com divisores (card fica para o que se compara com preço),
+   filtros nativos e a página da vaga com as condições à direita.
+   -------------------------------------------------------------------------- */
+.site-jobfilters { display: grid; gap: var(--asa-space-4); margin-bottom: var(--asa-space-6); }
+.site-jobfilters[hidden] { display: none; }
+@media (min-width: 768px) { .site-jobfilters { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 840px; } }
+.site-jobs__count { margin: 0 0 var(--asa-space-4); color: var(--asa-ink-2); }
+.site-jobs { list-style: none; margin: 0; padding: 0; border-top: var(--asa-border-width) solid var(--asa-line); }
+.site-jobs > li { position: relative; display: grid; gap: var(--asa-space-2) var(--asa-space-7); padding: var(--asa-space-5) 0; border-bottom: 1px solid var(--asa-line-soft); }
+.site-jobs > li[hidden], .site-jobs[hidden], .site-jobs__empty[hidden] { display: none; }
+@media (min-width: 900px) { .site-jobs > li { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); align-items: start; } }
+.site-jobs h3 { margin: 0; }
+.site-jobs h3 a { color: var(--asa-ink); text-decoration: underline; text-decoration-color: var(--asa-line-strong); text-underline-offset: 4px; }
+.site-jobs h3 a::after { content: ""; position: absolute; inset: 0; }
+.site-jobs > li:hover h3 a { text-decoration-color: var(--asa-action); }
+.site-jobs p { margin: 0; color: var(--asa-ink-2); }
+.site-jobs .asa-tag { margin-top: var(--asa-space-2); }
+.site-jobs__empty p { color: var(--asa-ink-2); }
+.site-job { display: grid; gap: var(--asa-space-8); align-items: start; }
+@media (min-width: 1024px) { .site-job { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(48px, 6vw, 96px); } }
+.site-job__text h3 { margin-top: var(--asa-space-7); }
+.site-job__text ul { margin: var(--asa-space-4) 0 0; padding-left: 1.2em; color: var(--asa-ink-2); }
+.site-job__text li + li { margin-top: var(--asa-space-2); }
+.site-job__text > p { margin-top: var(--asa-space-7); }
+.site-job .site-terms { margin-top: 0; }
+@media (min-width: 768px) { .site-job .site-terms > div { grid-template-columns: 9em minmax(0, 1fr); } }
+.site-job-file { width: 100%; min-height: var(--asa-touch-min); padding: var(--asa-space-3); border: var(--asa-border-width) dashed var(--asa-line-strong); border-radius: var(--asa-radius); background: var(--asa-bg-elevated); font: inherit; font-size: var(--asa-fs-body-dense); color: var(--asa-ink-2); }
+.site-job-file::file-selector-button { margin-right: var(--asa-space-3); padding: var(--asa-space-2) var(--asa-space-4); border: var(--asa-border-width) solid var(--asa-ink); border-radius: var(--asa-radius); background: transparent; color: var(--asa-ink); font: inherit; font-weight: var(--asa-weight-bold); cursor: pointer; }
+.site-job-file:focus-visible { outline: 2px solid var(--asa-action-hover); outline-offset: 2px; }
+.site-job-file[aria-invalid="true"] { border-style: solid; border-color: var(--asa-action-hover); }
+[data-responsavel][hidden], .site-form[hidden] { display: none; }
+#candidatura, #vagas { scroll-margin-top: 96px; }
+.site-opening__meta + .asa-alert { margin-top: var(--asa-space-6); }
+#candidatura .site-form-done { margin-top: var(--asa-space-7); }

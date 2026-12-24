@@ -1,0 +1,977 @@
+{
+  "versao": "1.0",
+  "exemplo": true,
+  "atualizado_em": "2026-12-24",
+  "vagas": [
+    {
+      "codigo": "EX-001",
+      "caso": "CLT com salário fixo e uma pergunta",
+      "slug": "atendente-de-balcao-recife",
+      "titulo": "Atendente de balcão",
+      "area": "atendimento",
+      "cidade": "recife",
+      "local": "Loja do Aeroporto do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 2,
+      "turno": "Escala, com noites e fins de semana",
+      "periodo": null,
+      "resumo": "Receber o cliente no aeroporto, abrir o contrato e entregar a chave.",
+      "atividades": [
+        "Receber quem chega com ou sem reserva",
+        "Conferir documentos e abrir o contrato",
+        "Explicar proteções, caução e devolução",
+        "Registrar o atendimento no sistema"
+      ],
+      "requisitos": [
+        "Ensino médio completo",
+        "Facilidade para conversar com o público",
+        "Disponibilidade para escala"
+      ],
+      "desejaveis": [
+        "Inglês ou espanhol para atendimento"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 2000,
+        "max": 2000
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "escala",
+          "texto": "Você pode trabalhar em escala, com noites e fins de semana?",
+          "tipo": "sim_nao"
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-002",
+      "caso": "CLT com faixa salarial",
+      "slug": "atendente-de-balcao-fortaleza",
+      "titulo": "Atendente de balcão",
+      "area": "atendimento",
+      "cidade": "fortaleza",
+      "local": "Loja do Aeroporto de Fortaleza",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Escala, com noites e fins de semana",
+      "periodo": null,
+      "resumo": "Receber o cliente no aeroporto, abrir o contrato e entregar a chave.",
+      "atividades": [
+        "Receber quem chega com ou sem reserva",
+        "Conferir documentos e abrir o contrato",
+        "Explicar proteções, caução e devolução"
+      ],
+      "requisitos": [
+        "Ensino médio completo",
+        "Facilidade para conversar com o público",
+        "Disponibilidade para escala"
+      ],
+      "desejaveis": [
+        "Inglês ou espanhol para atendimento"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 2000,
+        "max": 2400
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "escala",
+          "texto": "Você pode trabalhar em escala, com noites e fins de semana?",
+          "tipo": "sim_nao"
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-003",
+      "caso": "CLT com várias vagas e duas perguntas",
+      "slug": "agente-de-patio-recife",
+      "titulo": "Agente de pátio",
+      "area": "patio",
+      "cidade": "recife",
+      "local": "Loja do Aeroporto do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 3,
+      "turno": "Escala, com noites e fins de semana",
+      "periodo": null,
+      "resumo": "Preparar, vistoriar e movimentar os carros antes da entrega e depois da devolução.",
+      "atividades": [
+        "Conferir o estado do carro na saída e na volta",
+        "Movimentar os carros no pátio",
+        "Avisar a equipe sobre avarias e manutenção"
+      ],
+      "requisitos": [
+        "CNH categoria B válida",
+        "Disponibilidade para escala"
+      ],
+      "desejaveis": [
+        "Prática com vistoria de veículos"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde"
+      ],
+      "salario": {
+        "min": 2100,
+        "max": 2100
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "cnh",
+          "texto": "Você tem CNH categoria B válida?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "escala",
+          "texto": "Você pode trabalhar em escala, com noites e fins de semana?",
+          "tipo": "sim_nao"
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-004",
+      "caso": "CLT com pergunta de múltipla escolha",
+      "slug": "lavador-de-veiculos-fortaleza",
+      "titulo": "Lavador de veículos",
+      "area": "patio",
+      "cidade": "fortaleza",
+      "local": "Loja do Aeroporto de Fortaleza",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 2,
+      "turno": "Turno da manhã ou da tarde",
+      "periodo": null,
+      "resumo": "Limpar os carros por dentro e por fora para a próxima locação.",
+      "atividades": [
+        "Lavar e aspirar os carros",
+        "Conferir objetos esquecidos e entregar à equipe",
+        "Cuidar dos produtos e do espaço de lavagem"
+      ],
+      "requisitos": [
+        "Disponibilidade para o turno escolhido"
+      ],
+      "desejaveis": [
+        "CNH categoria B"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição"
+      ],
+      "salario": {
+        "min": 2000,
+        "max": 2000
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "turno",
+          "texto": "Qual turno você prefere?",
+          "tipo": "opcoes",
+          "opcoes": [
+            "Manhã",
+            "Tarde",
+            "Tanto faz"
+          ]
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-005",
+      "caso": "CLT com salário não mostrado",
+      "slug": "mecanico-recife",
+      "titulo": "Mecânico",
+      "area": "patio",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Segunda a sexta, horário comercial",
+      "periodo": null,
+      "resumo": "Fazer a manutenção preventiva e corretiva da frota.",
+      "atividades": [
+        "Diagnosticar e reparar os carros",
+        "Registrar peças e serviços",
+        "Liberar o carro para uso depois do teste"
+      ],
+      "requisitos": [
+        "Conhecimento de mecânica de veículos leves",
+        "CNH categoria B válida"
+      ],
+      "desejaveis": [
+        "Curso técnico em mecânica"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": null,
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "cnh",
+          "texto": "Você tem CNH categoria B válida?",
+          "tipo": "sim_nao"
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-006",
+      "caso": "Currículo obrigatório e nenhuma pergunta",
+      "slug": "assistente-de-documentacao-recife",
+      "titulo": "Assistente de documentação de veículos",
+      "area": "administrativo",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Segunda a sexta, horário comercial",
+      "periodo": null,
+      "resumo": "Cuidar de licenciamento, regularização e cadastro dos carros.",
+      "atividades": [
+        "Acompanhar prazos de licenciamento",
+        "Cadastrar carros novos no sistema",
+        "Organizar documentos de compra e venda"
+      ],
+      "requisitos": [
+        "Ensino médio completo",
+        "Organização com prazos e planilhas"
+      ],
+      "desejaveis": [
+        "Conhecimento das rotinas do Detran"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 2200,
+        "max": 2200
+      },
+      "curriculo_obrigatorio": true,
+      "perguntas": [],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-007",
+      "caso": "Currículo obrigatório com faixa salarial",
+      "slug": "analista-financeiro-recife",
+      "titulo": "Analista financeiro",
+      "area": "administrativo",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Segunda a sexta, horário comercial",
+      "periodo": null,
+      "resumo": "Conferir recebimentos, conciliar contas e apoiar o fechamento do mês.",
+      "atividades": [
+        "Conciliar recebimentos por cartão e Pix",
+        "Acompanhar contas a pagar e a receber",
+        "Preparar relatórios do fechamento"
+      ],
+      "requisitos": [
+        "Superior completo ou cursando em Contábeis, Administração ou área próxima",
+        "Domínio de planilhas"
+      ],
+      "desejaveis": [
+        "Vivência com ERP"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 3500,
+        "max": 4500
+      },
+      "curriculo_obrigatorio": true,
+      "perguntas": [],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-008",
+      "caso": "CLT reservada para PCD",
+      "slug": "assistente-administrativo-pcd-recife",
+      "titulo": "Assistente administrativo",
+      "area": "administrativo",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "clt",
+      "pcd": "reservada",
+      "quantidade": 1,
+      "turno": "Segunda a sexta, horário comercial",
+      "periodo": null,
+      "resumo": "Apoiar cadastros, arquivos e atendimento interno.",
+      "atividades": [
+        "Atualizar cadastros no sistema",
+        "Organizar documentos digitais",
+        "Atender pedidos das outras áreas"
+      ],
+      "requisitos": [
+        "Ensino médio completo",
+        "Uso de e-mail e planilhas no dia a dia"
+      ],
+      "desejaveis": [],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 2100,
+        "max": 2100
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-009",
+      "caso": "Currículo obrigatório com três perguntas",
+      "slug": "consultor-comercial-fortaleza",
+      "titulo": "Consultor comercial",
+      "area": "comercial",
+      "cidade": "fortaleza",
+      "local": "Loja do Aeroporto de Fortaleza",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Segunda a sexta, horário comercial",
+      "periodo": null,
+      "resumo": "Atender empresas e montar propostas de locação.",
+      "atividades": [
+        "Visitar e atender empresas",
+        "Preparar propostas e acompanhar contratos",
+        "Registrar contatos no sistema"
+      ],
+      "requisitos": [
+        "CNH categoria B válida",
+        "Facilidade para negociar"
+      ],
+      "desejaveis": [
+        "Vivência com vendas para empresas"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 2500,
+        "max": 3500
+      },
+      "curriculo_obrigatorio": true,
+      "perguntas": [
+        {
+          "id": "cnh",
+          "texto": "Você tem CNH categoria B válida?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "viagem",
+          "texto": "Você pode viajar a trabalho?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "clientes",
+          "texto": "Com que tipo de cliente você já trabalhou?",
+          "tipo": "opcoes",
+          "opcoes": [
+            "Pessoas",
+            "Empresas",
+            "Os dois",
+            "Ainda não trabalhei com vendas"
+          ]
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-010",
+      "caso": "Estágio com currículo obrigatório",
+      "slug": "estagio-em-tecnologia-recife",
+      "titulo": "Estágio em tecnologia",
+      "area": "comercial",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "estagio",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Meio período, manhã ou tarde",
+      "periodo": null,
+      "resumo": "Apoiar o suporte interno e os sistemas da Asa.",
+      "atividades": [
+        "Atender chamados da equipe",
+        "Apoiar testes e cadastros nos sistemas",
+        "Escrever guias simples de uso"
+      ],
+      "requisitos": [
+        "Cursando superior ou técnico na área de tecnologia"
+      ],
+      "desejaveis": [
+        "Noções de banco de dados"
+      ],
+      "beneficios": [
+        "Vale-transporte"
+      ],
+      "salario": {
+        "min": 1200,
+        "max": 1200
+      },
+      "curriculo_obrigatorio": true,
+      "perguntas": [],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-011",
+      "caso": "Jovem aprendiz, com responsável se for menor de 18",
+      "slug": "jovem-aprendiz-administrativo-recife",
+      "titulo": "Jovem aprendiz administrativo",
+      "area": "administrativo",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "aprendiz",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Meio período, conforme o curso",
+      "periodo": null,
+      "resumo": "Aprender as rotinas do escritório com acompanhamento da equipe.",
+      "atividades": [
+        "Apoiar arquivos e cadastros",
+        "Participar do curso de aprendizagem",
+        "Acompanhar a rotina das áreas"
+      ],
+      "requisitos": [
+        "Idade dentro da regra do programa de aprendizagem",
+        "Estar matriculado na escola ou ter concluído o ensino médio"
+      ],
+      "desejaveis": [],
+      "beneficios": [
+        "Vale-transporte"
+      ],
+      "salario": null,
+      "curriculo_obrigatorio": false,
+      "perguntas": [],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-012",
+      "caso": "Temporário com período definido",
+      "slug": "atendente-temporario-alta-temporada-fortaleza",
+      "titulo": "Atendente temporário",
+      "area": "atendimento",
+      "cidade": "fortaleza",
+      "local": "Loja do Aeroporto de Fortaleza",
+      "tipo": "temporario",
+      "pcd": "aberta",
+      "quantidade": 3,
+      "turno": "Escala, com noites e fins de semana",
+      "periodo": "Julho de 2027",
+      "resumo": "Reforçar o balcão nos meses de maior movimento.",
+      "atividades": [
+        "Receber o cliente e localizar a reserva",
+        "Apoiar a abertura do contrato",
+        "Orientar o caminho até o carro"
+      ],
+      "requisitos": [
+        "Ensino médio completo",
+        "Disponibilidade durante todo o período"
+      ],
+      "desejaveis": [
+        "Prática com atendimento ao público"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição"
+      ],
+      "salario": {
+        "min": 2000,
+        "max": 2000
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "escala",
+          "texto": "Você pode trabalhar em escala, com noites e fins de semana?",
+          "tipo": "sim_nao"
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-06-10",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-013",
+      "caso": "Vaga encerrada pelo RH",
+      "slug": "atendente-de-central-recife",
+      "titulo": "Atendente da central de reservas",
+      "area": "atendimento",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Escala",
+      "periodo": null,
+      "resumo": "Atender por telefone e WhatsApp e cuidar das reservas.",
+      "atividades": [
+        "Responder pedidos de cotação",
+        "Fazer e alterar reservas"
+      ],
+      "requisitos": [
+        "Ensino médio completo",
+        "Boa escrita"
+      ],
+      "desejaveis": [],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 2000,
+        "max": 2000
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "escala",
+          "texto": "Você pode trabalhar em escala, com noites e fins de semana?",
+          "tipo": "sim_nao"
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2026-12-15",
+      "situacao": "encerrada"
+    },
+    {
+      "codigo": "EX-014",
+      "caso": "Estágio reservado para PCD, com currículo opcional",
+      "slug": "estagio-administrativo-pcd-fortaleza",
+      "titulo": "Estágio administrativo",
+      "area": "administrativo",
+      "cidade": "fortaleza",
+      "local": "Loja do Aeroporto de Fortaleza",
+      "tipo": "estagio",
+      "pcd": "reservada",
+      "quantidade": 1,
+      "turno": "Meio período, manhã ou tarde",
+      "periodo": null,
+      "resumo": "Apoiar cadastros, documentos e a rotina da loja.",
+      "atividades": [
+        "Organizar documentos digitais",
+        "Atualizar cadastros no sistema",
+        "Apoiar a equipe da loja"
+      ],
+      "requisitos": [
+        "Cursando superior ou técnico na área administrativa"
+      ],
+      "desejaveis": [
+        "Noções de planilhas"
+      ],
+      "beneficios": [
+        "Vale-transporte"
+      ],
+      "salario": {
+        "min": 1200,
+        "max": 1200
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-015",
+      "caso": "Jovem aprendiz reservado para PCD",
+      "slug": "jovem-aprendiz-atendimento-pcd-fortaleza",
+      "titulo": "Jovem aprendiz de atendimento",
+      "area": "atendimento",
+      "cidade": "fortaleza",
+      "local": "Loja do Aeroporto de Fortaleza",
+      "tipo": "aprendiz",
+      "pcd": "reservada",
+      "quantidade": 1,
+      "turno": "Meio período, conforme o curso",
+      "periodo": null,
+      "resumo": "Aprender o atendimento da loja com acompanhamento da equipe.",
+      "atividades": [
+        "Apoiar a recepção dos clientes",
+        "Participar do curso de aprendizagem",
+        "Ajudar na organização da loja"
+      ],
+      "requisitos": [
+        "Idade dentro da regra do programa de aprendizagem",
+        "Estar matriculado na escola ou ter concluído o ensino médio"
+      ],
+      "desejaveis": [],
+      "beneficios": [
+        "Vale-transporte"
+      ],
+      "salario": null,
+      "curriculo_obrigatorio": false,
+      "perguntas": [],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-016",
+      "caso": "Temporário reservado para PCD",
+      "slug": "auxiliar-de-patio-temporario-pcd-recife",
+      "titulo": "Auxiliar de pátio temporário",
+      "area": "patio",
+      "cidade": "recife",
+      "local": "Loja do Aeroporto do Recife",
+      "tipo": "temporario",
+      "pcd": "reservada",
+      "quantidade": 1,
+      "turno": "Escala, com noites e fins de semana",
+      "periodo": "Julho de 2027",
+      "resumo": "Apoiar a preparação dos carros nos meses de maior movimento.",
+      "atividades": [
+        "Conferir itens e limpeza dos carros",
+        "Avisar a equipe sobre avarias",
+        "Organizar chaves e etiquetas"
+      ],
+      "requisitos": [
+        "Disponibilidade durante todo o período"
+      ],
+      "desejaveis": [],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição"
+      ],
+      "salario": {
+        "min": 2000,
+        "max": 2000
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "escala",
+          "texto": "Você pode trabalhar em escala, com noites e fins de semana?",
+          "tipo": "sim_nao"
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-06-10",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-017",
+      "caso": "Vaga pausada pelo RH",
+      "slug": "consultor-comercial-recife",
+      "titulo": "Consultor comercial",
+      "area": "comercial",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Segunda a sexta, horário comercial",
+      "periodo": null,
+      "resumo": "Atender empresas e montar propostas de locação.",
+      "atividades": [
+        "Visitar e atender empresas",
+        "Preparar propostas e acompanhar contratos",
+        "Registrar contatos no sistema"
+      ],
+      "requisitos": [
+        "CNH categoria B válida",
+        "Facilidade para negociar"
+      ],
+      "desejaveis": [
+        "Vivência com vendas para empresas"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 2500,
+        "max": 3500
+      },
+      "curriculo_obrigatorio": true,
+      "perguntas": [
+        {
+          "id": "cnh",
+          "texto": "Você tem CNH categoria B válida?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "viagem",
+          "texto": "Você pode viajar a trabalho?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "clientes",
+          "texto": "Com que tipo de cliente você já trabalhou?",
+          "tipo": "opcoes",
+          "opcoes": [
+            "Pessoas",
+            "Empresas",
+            "Os dois",
+            "Ainda não trabalhei com vendas"
+          ]
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "pausada"
+    },
+    {
+      "codigo": "EX-018",
+      "caso": "Prazo vencido, ainda marcada como publicada",
+      "slug": "lavador-de-veiculos-recife",
+      "titulo": "Lavador de veículos",
+      "area": "patio",
+      "cidade": "recife",
+      "local": "Loja do Aeroporto do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 2,
+      "turno": "Turno da manhã ou da tarde",
+      "periodo": null,
+      "resumo": "Limpar os carros por dentro e por fora para a próxima locação.",
+      "atividades": [
+        "Lavar e aspirar os carros",
+        "Conferir objetos esquecidos e entregar à equipe",
+        "Cuidar dos produtos e do espaço de lavagem"
+      ],
+      "requisitos": [
+        "Disponibilidade para o turno escolhido"
+      ],
+      "desejaveis": [
+        "CNH categoria B"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição"
+      ],
+      "salario": {
+        "min": 2000,
+        "max": 2000
+      },
+      "curriculo_obrigatorio": false,
+      "perguntas": [
+        {
+          "id": "turno",
+          "texto": "Qual turno você prefere?",
+          "tipo": "opcoes",
+          "opcoes": [
+            "Manhã",
+            "Tarde",
+            "Tanto faz"
+          ]
+        }
+      ],
+      "publicada_em": "2026-12-01",
+      "inscricoes_ate": "2026-12-20",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-019",
+      "caso": "Vaga só com o mínimo: sem salário, benefícios, desejáveis ou perguntas",
+      "slug": "auxiliar-de-servicos-gerais-recife",
+      "titulo": "Auxiliar de serviços gerais",
+      "area": "administrativo",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 1,
+      "turno": "Segunda a sexta, horário comercial",
+      "periodo": null,
+      "resumo": "Cuidar da limpeza e da organização da unidade.",
+      "atividades": [
+        "Limpar e organizar os ambientes"
+      ],
+      "requisitos": [
+        "Disponibilidade para o horário"
+      ],
+      "desejaveis": [],
+      "beneficios": [],
+      "salario": null,
+      "curriculo_obrigatorio": false,
+      "perguntas": [],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-020",
+      "caso": "Vaga com tudo preenchido e título longo",
+      "slug": "analista-de-marketing-e-tecnologia-recife",
+      "titulo": "Analista de marketing digital, dados e tecnologia",
+      "area": "comercial",
+      "cidade": "recife",
+      "local": "Unidade administrativa do Recife",
+      "tipo": "clt",
+      "pcd": "aberta",
+      "quantidade": 2,
+      "turno": "Segunda a sexta, horário comercial",
+      "periodo": null,
+      "resumo": "Cuidar do site, das campanhas e dos relatórios de marketing.",
+      "atividades": [
+        "Atualizar páginas e ofertas do site",
+        "Acompanhar campanhas e relatórios",
+        "Conferir a medição do site",
+        "Apoiar o atendimento com materiais",
+        "Organizar pedidos das outras áreas"
+      ],
+      "requisitos": [
+        "Superior completo ou cursando em Marketing, Tecnologia ou área próxima",
+        "Domínio de planilhas",
+        "Boa escrita"
+      ],
+      "desejaveis": [
+        "Noções de HTML",
+        "Vivência com ferramentas de anúncio",
+        "Inglês para leitura"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição",
+        "Plano de saúde",
+        "Plano odontológico"
+      ],
+      "salario": {
+        "min": 4000,
+        "max": 5500
+      },
+      "curriculo_obrigatorio": true,
+      "perguntas": [
+        {
+          "id": "presencial",
+          "texto": "Você pode trabalhar presencialmente no Recife?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "portfolio",
+          "texto": "Você tem portfólio ou trabalhos para mostrar?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "foco",
+          "texto": "Em qual frente você tem mais prática?",
+          "tipo": "opcoes",
+          "opcoes": [
+            "Conteúdo",
+            "Campanhas",
+            "Dados",
+            "Tecnologia"
+          ]
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-01-31",
+      "situacao": "publicada"
+    },
+    {
+      "codigo": "EX-021",
+      "caso": "Temporário com currículo obrigatório",
+      "slug": "promotor-de-vendas-temporario-recife",
+      "titulo": "Promotor de vendas temporário",
+      "area": "comercial",
+      "cidade": "recife",
+      "local": "Loja do Aeroporto do Recife",
+      "tipo": "temporario",
+      "pcd": "aberta",
+      "quantidade": 2,
+      "turno": "Escala, com noites e fins de semana",
+      "periodo": "Julho de 2027",
+      "resumo": "Apresentar as ofertas da Asa a empresas e parceiros na alta temporada.",
+      "atividades": [
+        "Visitar parceiros da região",
+        "Apresentar condições e ofertas",
+        "Registrar os contatos"
+      ],
+      "requisitos": [
+        "Facilidade para conversar com o público",
+        "Disponibilidade durante todo o período"
+      ],
+      "desejaveis": [
+        "Prática com vendas"
+      ],
+      "beneficios": [
+        "Vale-transporte",
+        "Vale-alimentação ou refeição"
+      ],
+      "salario": {
+        "min": 2000,
+        "max": 2300
+      },
+      "curriculo_obrigatorio": true,
+      "perguntas": [
+        {
+          "id": "escala",
+          "texto": "Você pode trabalhar em escala, com noites e fins de semana?",
+          "tipo": "sim_nao"
+        }
+      ],
+      "publicada_em": "2026-12-24",
+      "inscricoes_ate": "2027-06-10",
+      "situacao": "publicada"
+    }
+  ]
+}
