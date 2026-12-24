@@ -1,0 +1,50 @@
+/* ORÇAMENTO VIVO · protótipo local da rota alternativa de reserva.
+   Só o que o funil (site.css) não tem. Nada daqui afeta as outras etapas. */
+.orc-trip .asa-search { padding: 0; background: transparent; }
+.orc-trip { display: grid; gap: var(--asa-space-3); }
+.orc-trip .asa-search__row { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .orc-trip .asa-search__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orc-trip .asa-search__row > :first-child { grid-column: 1 / -1; }
+}
+.orc-trip__msg, .orc-delta { margin: 0; font-size: var(--asa-fs-body-dense); max-width: none; }
+.orc-trip__msg { color: var(--asa-ink-2); }
+.orc-trip__msg[data-tipo="erro"] { color: var(--asa-action-hover); font-weight: var(--asa-weight-medium); }
+
+.orc-needs { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--asa-line-soft); }
+.orc-needs li { display: flex; align-items: center; justify-content: space-between; gap: var(--asa-space-4); min-height: 64px; border-top: 1px solid var(--asa-line-soft); }
+.orc-needs__label { font-weight: var(--asa-weight-medium); }
+.orc-needs__label small { display: block; font-size: var(--asa-fs-body-dense); font-weight: var(--asa-weight-regular); color: var(--asa-ink-3); }
+.orc-needs .site-qty { flex: none; gap: var(--asa-space-2); }
+.orc-needs label { flex: 1; cursor: pointer; }
+/* Altura reservada: a resposta aparece sem empurrar o carro para baixo. */
+.orc-delta { min-height: 40px; line-height: 20px; color: var(--asa-ink); font-weight: var(--asa-weight-medium); }
+
+.orc-car { display: grid; gap: var(--asa-space-4); padding: var(--asa-space-5); background: var(--asa-surface); color: var(--asa-ink); border-radius: var(--asa-radius); }
+.orc-car p { margin: 0; max-width: none; color: var(--asa-ink); }
+.orc-car__photo { background: var(--asa-white); border-radius: var(--asa-radius); aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; }
+.orc-car__photo img { width: 100%; height: 100%; object-fit: contain; }
+.orc-car__body { display: grid; gap: var(--asa-space-2); align-content: center; min-width: 0; }
+.orc-car__name { margin: 0; font-size: var(--asa-fs-title-fluid); line-height: 1.15; }
+.orc-car__specs { font-size: var(--asa-fs-body-dense); }
+.orc-car__total { font-size: clamp(36px, 10cqi, 52px); line-height: 1; font-weight: var(--asa-weight-black); font-style: italic; letter-spacing: var(--asa-tracking-price); font-variant-numeric: tabular-nums; margin-top: var(--asa-space-2) !important; }
+.orc-car__note { font-size: var(--asa-fs-body-dense); }
+@container (min-width: 600px) { .orc-car { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+.orc-others { border: var(--asa-border-width) solid var(--asa-line); border-radius: var(--asa-radius); }
+.orc-others summary { display: flex; align-items: center; min-height: 48px; padding: 0 var(--asa-space-4); font-weight: var(--asa-weight-medium); cursor: pointer; }
+.orc-others fieldset, .orc-choices { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--asa-space-3); }
+.orc-others fieldset { padding: 0 var(--asa-space-4) var(--asa-space-4); gap: var(--asa-space-2); }
+.orc-choices .asa-choice--card, .orc-others .asa-choice--card { justify-content: flex-start; background: var(--asa-bg-elevated); }
+/* A borda marcada tem 2px; o recuo compensa para a linha não pular. */
+.orc-choices .asa-choice--card:has(:checked), .orc-others .asa-choice--card:has(:checked) { padding: calc(var(--asa-space-3) - .5px) calc(var(--asa-space-4) - .5px); }
+.orc-choices .asa-choice__text, .orc-others .asa-choice__text { min-width: 0; }
+.orc-choices .asa-choice__note, .orc-others .asa-choice__note { font-size: var(--asa-fs-body-dense); }
+.orc-choices .asa-choice__title { font-size: var(--asa-fs-body); }
+
+.orc-save { display: grid; gap: var(--asa-space-2); }
+.orc-save p { margin: 0; font-size: var(--asa-fs-body-dense); color: var(--asa-ink-2); max-width: none; }
+.orc-save p:empty { display: none; }
+.orc-bar .site-sumbar__total { min-width: 0; }
+.orc-bar .site-sumbar__total span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orc-bar[hidden] { display: none; }
