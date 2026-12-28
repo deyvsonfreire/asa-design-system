@@ -1,11 +1,11 @@
-# Sistema de Design Asa Locadora · v3.3 (texto) sobre o visual v3.2
+# Sistema de Design Asa Locadora · v3.4 (visual da v3.2)
 
 A identidade da Asa Locadora (logo ASA RENT A CAR) em código. São duas coisas num pacote só:
 
 1. **Uma biblioteca CSS** (`css/`): quatro arquivos, sem build, sem dependência, portável para qualquer stack.
 2. **Uma documentação navegável** (16 páginas HTML) que consome essa mesma biblioteca. A documentação é também o teste de que a biblioteca funciona.
 
-A v3.2 (amarelo dominante) é a variante única, para todo produto e toda peça. A antiga v3.1 B2B (vermelho dominante) foi descontinuada em 21/10/2026 (M14). Os textos seguem a **v3.3** (21/10/2026), descrita abaixo.
+A v3.2 (amarelo dominante) é a variante única, para todo produto e toda peça. A antiga v3.1 B2B (vermelho dominante) foi descontinuada em 21/10/2026 (M14). A identidade vigente é a **v3.4** (14/12/2026): mantém o visual da v3.2 e os textos da v3.3, com as bibliotecas de ícones Sistema e Peças.
 
 ## Versão v3.3 de texto (21/10/2026)
 
@@ -20,7 +20,7 @@ Decisões aplicadas nesta cópia:
 - **Números oficiais**: Google 4,7 (Recife) e 4,9 (Fortaleza), Reclame Aqui 9,3, "desde 2004". Saíram 9,4, "+4.500", "mais de 3 mil avaliações", "mais de 20 anos" e a comparação com concorrentes.
 - **Dados inventados (06)**: "+1.200 reservas em 48h", "Clube Asa R$ 19/ano" e o depoimento "Retirei o carro em 10 minutos" viraram exemplos neutros (notas oficiais, comparação de proteções, depoimento real a copiar). "Portão A5" saiu.
 - **D19 · logo sobre amarelo**: versão colorida (símbolo vermelho + lettering preto). O contraste do símbolo sobre o amarelo (2,94:1) é exceção de marca registrada na v3.3. Ver `01-fundamentos.html#logo`.
-- **M14**: a variante v3.1 B2B (vermelho dominante, ação amarela, fundo #FFF2F2) foi extinta da documentação; a v3.2/v3.3 vale para tudo.
+- **M14**: a variante v3.1 B2B (vermelho dominante, ação amarela, fundo #FFF2F2) foi extinta da documentação; a identidade vigente vale para tudo.
 - **M15**: `03-cor.html#extensoes` lista as extensões de interface (#4A4C50, #5A5C60, #8A8C90/#A8AAAE, #A35200 sobre #FDF1E4, #EAB227, WhatsApp #25D366). A paleta oficial continua com 8 cores. O rodapé é Preto Profundo; vermelho é só ação.
 - **M16**: o contorno vermelho (`.asa-btn--action-outline`) é exceção de lista, documentada em 06 e 08; a opção marcada (`.asa-choice--accent`) voltou ao preto #141517.
 - **M17**: respiro de uma letra do lettering, mínimo impresso de 2,0 cm e mínimo digital de 24 px de altura do lockup (`01-fundamentos.html#logo`).
