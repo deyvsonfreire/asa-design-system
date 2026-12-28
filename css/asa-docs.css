@@ -905,3 +905,12 @@
   background: rgba(20, 21, 23, 0.08);
 }
 
+
+/* Fundo escuro da documentação: mesmo par de foco e link de asa-base.css. */
+.asa-doc-section--dense,
+.asa-doc-card--dense,
+.asa-demo--dense {
+  --asa-focus: var(--asa-ink-inverse);
+  --asa-link: var(--asa-surface);
+  --asa-link-hover: var(--asa-ink-inverse);
+}

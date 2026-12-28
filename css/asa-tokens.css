@@ -1,12 +1,12 @@
 /* ==========================================================================
    ASA LOCADORA: TOKENS (logo com lettering ASA RENT A CAR)
-   Sistema de Identidade v3.2 (visual) · v3.3 (texto, 21/10/2026) · amarelo dominante
+   Sistema de Identidade v3.4 (14/12/2026; visual da v3.2) · amarelo dominante
 
    Camada 1: primitivos, a escala bruta. NUNCA usar direto em componente.
    Camada 2: semânticos, o papel na interface. É o que componente consome.
 
    A antiga variante v3.1 (B2B, vermelho dominante) foi descontinuada em
-   21/10/2026 (decisão M14): a v3.2/v3.3 vale para tudo. A camada 2 continua
+   21/10/2026 (decisão M14): a identidade vigente vale para tudo. A camada 2 continua
    sendo o único lugar onde o papel de uma cor muda.
    ========================================================================== */
 
@@ -125,6 +125,16 @@
   --asa-line-soft:      rgba(20, 21, 23, .12);   /* divisor interno de card      */
   --asa-line-inverse:   rgba(255, 255, 255, .16);/* borda sobre escuro           */
   --asa-line-strong:    rgba(20, 21, 23, .30);   /* aresta de contato de sticky */
+  /* Contorno de controle (campo, caixa, rádio, chave). É ele que mostra onde
+     o controle está, então precisa de 3:1 (WCAG 1.4.11): 3,37:1 sobre branco e
+     3,06:1 sobre mist. --asa-line (1,34:1) serve só a card e divisor. */
+  --asa-line-control:   var(--asa-gray-dark-1);
+
+  /* Foco e link de texto. Mudam sozinhos sobre fundo escuro, porque o
+     vermelho-escuro dá 2,94:1 sobre preto (ver FUNDO ESCURO em asa-base.css). */
+  --asa-focus:          var(--asa-action-hover);
+  --asa-link:           var(--asa-action-hover);
+  --asa-link-hover:     var(--asa-action-hover);
 
   /* Canal de atenção. Sem ele, "esgotado", "restam 2", "documento recusado"
      e "campo inválido" disputariam o mesmo vermelho que é o orçamento do
@@ -159,14 +169,17 @@
 
   /* ========================================================================
      TIPOGRAFIA: 5 degraus, base 8. Nada entre eles.
+     Os valores são em rem (16px = 1rem) para acompanhar o tamanho de texto
+     escolhido no navegador. Os tamanhos da marca não mudam: 64, 32, 20, 16
+     e 12px no padrão.
      ======================================================================== */
 
-  --asa-fs-display:     64px;   --asa-lh-display:   60px;
-  --asa-fs-title:       32px;   --asa-lh-title:     36px;
-  --asa-fs-highlight:   20px;   --asa-lh-highlight: 28px;
-  --asa-fs-body:        16px;   --asa-lh-body:      26px;
-  --asa-fs-label:       12px;   --asa-lh-label:     16px;
-  --asa-fs-mono:        12px;   /* M18 (21/10/2026): era 11px; nenhum texto abaixo de 12px */
+  --asa-fs-display:     4rem;   --asa-lh-display:   3.75rem;
+  --asa-fs-title:       2rem;   --asa-lh-title:     2.25rem;
+  --asa-fs-highlight:   1.25rem;   --asa-lh-highlight: 1.75rem;
+  --asa-fs-body:        1rem;   --asa-lh-body:      1.625rem;
+  --asa-fs-label:       0.75rem;   --asa-lh-label:     1rem;
+  --asa-fs-mono:        0.75rem;   /* M18 (21/10/2026): era 11px; nenhum texto abaixo de 12px */
 
   /* Escala de UI. A escala acima é de CONTEÚDO, "nada entre eles".
      Componente de produto tem densidade que o conteúdo não tem (título de
@@ -176,22 +189,23 @@
      --asa-fs-mono também respeita o piso (12px desde a M18) e serve só ao
      rótulo mono decorativo de seção; texto de produto (tag, contagem,
      atributo) nunca usa --asa-fs-mono. */
-  --asa-fs-subtitle:    17px;   --asa-lh-subtitle:    24px;  /* título de card       */
-  --asa-fs-body-dense:  14px;   --asa-lh-body-dense:  20px;  /* botão, choice, denso, rótulo de campo */
-  --asa-fs-lead:        18px;   --asa-lh-lead:        28px;  /* lide de seção: a frase sob o H2 */
+  --asa-fs-subtitle:    1.0625rem;   --asa-lh-subtitle:    1.5rem;  /* título de card       */
+  --asa-fs-body-dense:  0.875rem;   --asa-lh-body-dense:  1.25rem;  /* botão, choice, denso, rótulo de campo */
+  --asa-fs-control:     1rem;    /* 16px: valor DENTRO do campo. Abaixo disso o iPhone dá zoom ao tocar */
+  --asa-fs-lead:        1.125rem;   --asa-lh-lead:        1.75rem;  /* lide de seção: a frase sob o H2 */
 
   /* Registro de NUMERAL: preço e nota, não conteúdo nem UI de chrome.
      .asa-price__value e .asa-numberplate usam clamp() fluido próprio; este
      é o mesmo registro na densidade de card, onde o valor precisa ser fixo,
      não fluido. */
-  --asa-fs-price-card:  24px;
+  --asa-fs-price-card:  1.5rem;
 
   /* Versões fluidas de display e título. Ancoradas em cqi, não em vw: dentro
      de um container travado em 1200px, vw continua crescendo e o display
      descola da medida de linha acima de ~1400px. Sem container ancestral,
      cqi cai no viewport pequeno e o comportamento é o de vw. */
-  --asa-fs-display-fluid: clamp(38px, 6.4cqi, 64px);
-  --asa-fs-title-fluid:   clamp(24px, 3.2cqi, 32px);
+  --asa-fs-display-fluid: clamp(2.375rem, 6.4cqi, 4rem);
+  --asa-fs-title-fluid:   clamp(1.5rem, 3.2cqi, 2rem);
 
   --asa-tracking-display: -.03em;   /* display (H1), Registro 1  */
   --asa-tracking-title:   -.01em;   /* título de seção, Registro 2 */

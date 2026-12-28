@@ -205,13 +205,24 @@ small,
 .asa-label-mono--ok        { color: var(--asa-ok); }
 
 a {
-  color: var(--asa-action-hover);
+  color: var(--asa-link);
   text-decoration: none;
   transition: color var(--asa-dur-fast) var(--asa-ease);
 }
 
+/* O vermelho de ação não entra em texto pequeno: 4,26:1 sobre mist. O hover
+   se marca com sublinhado, não com uma cor mais clara. */
 a:hover {
-  color: var(--asa-action);
+  color: var(--asa-link-hover);
+}
+
+/* Link no meio de texto corrido: sublinhado sempre. Só pela cor, ele se
+   confunde com o parágrafo (1,39:1 contra --asa-ink-2; WCAG 1.4.1). Vale para
+   link sem classe; :where() mantém o peso baixo e o componente decide o seu. */
+a:where(p *, dd *, td *, figcaption *, blockquote *):where(:not([class])),
+a:where(:not([class]):hover) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 img {
@@ -221,13 +232,45 @@ img {
 }
 
 /* --------------------------------------------------------------------------
+   FUNDO ESCURO
+   Sobre preto, foco branco (18,27:1) e link amarelo (11,44:1). Superfície
+   clara dentro do bloco escuro volta ao par claro.
+   -------------------------------------------------------------------------- */
+
+.asa-bg-dense,
+.asa-bg-deep,
+.asa-on-dark,
+.asa-footer,
+.asa-utilitybar,
+.asa-stickybar,
+.asa-numberplate {
+  --asa-focus: var(--asa-ink-inverse);
+  --asa-link: var(--asa-surface);
+  --asa-link-hover: var(--asa-ink-inverse);
+}
+
+.asa-bg-white,
+.asa-bg-mist,
+.asa-bg-surface,
+.asa-card,
+.asa-alert,
+.asa-search,
+.asa-popover,
+.asa-modal__surface,
+.asa-sheet__surface {
+  --asa-focus: var(--asa-action-hover);
+  --asa-link: var(--asa-action-hover);
+  --asa-link-hover: var(--asa-action-hover);
+}
+
+/* --------------------------------------------------------------------------
    FOCO
    A marca proíbe sombra em qualquer lugar, então elevação e foco não podem
    usar box-shadow. outline resolve os dois, e não é sombra.
    -------------------------------------------------------------------------- */
 
 :focus-visible {
-  outline: 2px solid var(--asa-action-hover);
+  outline: 2px solid var(--asa-focus);
   outline-offset: 2px;
   border-radius: var(--asa-radius);
 }
