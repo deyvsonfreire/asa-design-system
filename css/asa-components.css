@@ -80,8 +80,8 @@
    conversão. */
 .asa-btn--action-outline {
   background: transparent;
-  color: var(--asa-action);
-  border: 2px solid var(--asa-action);
+  color: var(--asa-action-hover);
+  border: 2px solid var(--asa-action-hover);
 }
 
 .asa-btn--action-outline:hover:not(:disabled),
@@ -126,6 +126,7 @@
 .asa-btn--link {
   display: inline-flex;
   min-height: auto;
+  position: relative;
   padding: 0;
   background: transparent;
   color: var(--asa-ink);
@@ -134,6 +135,9 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Área de toque de 24px sem mexer na altura da linha. */
+.asa-btn--link::after { content: ""; position: absolute; inset: -5px 0; }
 
 .asa-btn--link:hover:not(:disabled) { color: var(--asa-action-hover); }
 
@@ -150,7 +154,7 @@
    lateral, nunca a altura: o alvo de toque continua em 44px. */
 .asa-btn--sm {
   padding: 11px 14px;
-  font-size: 12px;
+  font-size: var(--asa-fs-label);
 }
 
 /* Desabilitado usa token literal, nunca opacity: a marca proíbe texto com
@@ -266,7 +270,7 @@
 }
 
 .asa-price__value {
-  font-size: clamp(38px, 4.4vw, 58px);
+  font-size: clamp(2.375rem, 4.4vw, 3.625rem);
   line-height: .9;
   font-weight: var(--asa-weight-black);
   font-style: italic;
@@ -329,7 +333,7 @@
 }
 
 .asa-numberplate__value {
-  font-size: clamp(58px, 8vw, 104px);
+  font-size: clamp(3.625rem, 8vw, 6.5rem);
   line-height: .8;
   font-weight: var(--asa-weight-black);
   font-style: italic;
@@ -338,7 +342,7 @@
 }
 
 .asa-numberplate__source {
-  font-size: clamp(14px, 1.4vw, 17px);
+  font-size: clamp(.875rem, 1.4vw, 1.0625rem);
   line-height: 1.3;
   color: var(--asa-ink-inverse);
   max-width: none;
@@ -556,10 +560,10 @@
   min-height: var(--asa-control-h);
   padding: 14px;
   background: var(--asa-bg-elevated);
-  border: var(--asa-border-width) solid var(--asa-line);
+  border: var(--asa-border-width) solid var(--asa-line-control);
   border-radius: var(--asa-radius);
   font-family: var(--asa-font);
-  font-size: var(--asa-fs-body-dense);
+  font-size: var(--asa-fs-control);
   line-height: 1.2;
   font-weight: var(--asa-weight-medium);
   color: var(--asa-ink);
@@ -572,7 +576,7 @@
 }
 
 .asa-input:hover:not(:disabled):not([aria-invalid="true"]) {
-  border-color: rgba(20, 21, 23, .3);
+  border-color: var(--asa-ink);
 }
 
 .asa-input:focus,
@@ -583,10 +587,8 @@
 }
 
 /* Preenchido: o valor em peso 500 já distingue de vazio (placeholder em 400).
-   A borda escurece um passo para marcar que o campo tem conteúdo. */
-.asa-input:not(:placeholder-shown) {
-  border-color: rgba(20, 21, 23, .28);
-}
+   O contorno é o mesmo nos dois: :placeholder-shown trata campo vazio SEM
+   placeholder como preenchido, e a lista ficava com bordas desiguais. */
 
 /* Erro NÃO pode depender só da cor da borda: o foco usa exatamente a mesma
    cor (--asa-action-hover, logo acima), então num campo focado E inválido
@@ -698,7 +700,7 @@
   height: 20px;
   margin: 2px 0 0;
   background: var(--asa-bg-elevated);
-  border: var(--asa-border-width) solid var(--asa-line);
+  border: var(--asa-border-width) solid var(--asa-line-control);
   cursor: pointer;
   display: grid;
   place-content: center;
@@ -808,7 +810,7 @@
   margin: 0;
   border-radius: 12px;
   background: var(--asa-disabled-bg);
-  border: var(--asa-border-width) solid var(--asa-line);
+  border: var(--asa-border-width) solid var(--asa-line-control);
   position: relative;
   cursor: pointer;
   transition: background-color var(--asa-dur-fast) var(--asa-ease);
@@ -823,7 +825,7 @@
   height: 17px;
   border-radius: var(--asa-radius-full);
   background: var(--asa-white);
-  border: 1px solid var(--asa-line);
+  border: 1px solid var(--asa-line-control);
   transition: transform var(--asa-dur-fast) var(--asa-ease);
 }
 
@@ -917,6 +919,7 @@
 
 .asa-search__tab {
   padding: 10px var(--asa-space-4);
+  min-height: var(--asa-touch-min);
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
@@ -1066,7 +1069,8 @@
 }
 
 .asa-datepicker__day {
-  aspect-ratio: 1;
+  width: 100%;
+  min-height: var(--asa-touch-min);
   display: grid;
   place-items: center;
   border: none;
@@ -1106,10 +1110,10 @@
   min-height: var(--asa-control-h);
   padding: 0 var(--asa-space-3);
   background: var(--asa-bg-elevated);
-  border: var(--asa-border-width) solid var(--asa-line);
+  border: var(--asa-border-width) solid var(--asa-line-control);
   border-radius: var(--asa-radius);
   font-family: var(--asa-font);
-  font-size: var(--asa-fs-body-dense);
+  font-size: var(--asa-fs-control);
   color: var(--asa-ink);
 }
 
@@ -1294,6 +1298,24 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--asa-dur-scene) var(--asa-ease);
+}
+
+/* Fechado sai da navegação por teclado e do leitor de tela. Só opacidade e
+   pointer-events deixavam o Tab entrar em algo invisível. O atraso segura a
+   peça na tela até a saída terminar; ao abrir, aparece na hora. */
+.asa-modal[data-state="closed"],
+.asa-sheet[data-state="closed"],
+.asa-navdrawer[data-state="closed"],
+.asa-disclosure[data-state="closed"] .asa-disclosure__panel {
+  visibility: hidden;
+  transition: visibility 0s var(--asa-dur-scene), max-height var(--asa-dur-scene) var(--asa-ease);
+}
+
+.asa-popover[data-state="closed"] {
+  visibility: hidden;
+  transition: opacity var(--asa-dur-fast) var(--asa-ease),
+              transform var(--asa-dur-fast) var(--asa-ease),
+              visibility 0s var(--asa-dur-fast);
 }
 
 .asa-overlay[data-state="open"] {
@@ -1860,7 +1882,7 @@
 
 .asa-resultbar__sort .asa-select {
   width: auto;
-  min-height: 36px;
+  min-height: var(--asa-touch-min);
   padding: 0 var(--asa-space-3);
 }
 
@@ -2433,6 +2455,7 @@
 
 .asa-footer__tab {
   padding: var(--asa-space-2) var(--asa-space-1) var(--asa-space-3);
+  min-height: var(--asa-touch-min);
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
@@ -2549,6 +2572,7 @@
 
 .asa-tabs__tab {
   padding: 10px var(--asa-space-4);
+  min-height: var(--asa-touch-min);
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
@@ -2685,6 +2709,10 @@ a.asa-tabs__tab:hover { color: var(--asa-ink); }
   color: var(--asa-ink);
   margin: 0;
 }
+
+/* Link solto de controle: sublinhado no hover (ver LINK em asa-base.css). */
+.asa-shelf__link:hover,
+.asa-card-store__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .asa-shelf__link {
   font-family: var(--asa-font);
@@ -3666,7 +3694,7 @@ a.asa-tabs__tab:hover { color: var(--asa-ink); }
 .asa-numberplate--bare { padding: 0; background: transparent; }
 
 .asa-numberplate--bare .asa-numberplate__value {
-  font-size: clamp(64px, 7vw, 96px);
+  font-size: clamp(4rem, 7vw, 6rem);
   line-height: .85;
   font-variant-numeric: tabular-nums;
 }
@@ -3764,4 +3792,24 @@ details.asa-disclosure[open] > .asa-disclosure__trigger .asa-disclosure__icon--o
 
 @media (min-width: 640px) {
   .asa-closing__actions { flex-direction: row; }
+}
+
+/* ==========================================================================
+   ALVO DE TOQUE
+   No dedo, link de lista ganha 44px de altura. No mouse a lista continua
+   compacta, acima do mínimo de 24px (WCAG 2.5.8).
+   ========================================================================== */
+@media (pointer: coarse), (max-width: 767px) {
+  .asa-footer__link,
+  .asa-toc__link,
+  .asa-breadcrumb__link,
+  .asa-shelf__link,
+  .asa-card-store__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--asa-touch-min);
+  }
+
+  .asa-footer__link,
+  .asa-toc__link { display: flex; }
 }
